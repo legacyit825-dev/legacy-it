@@ -10,6 +10,7 @@ const menuItems = [
   { key: "home", path: "/" },
   { key: "about", path: "/about" },
   { key: "services", path: "/services" },
+  { key: "portfolio", path: "/portfolio" },
   { key: "contact", path: "/contact" },
 ];
 

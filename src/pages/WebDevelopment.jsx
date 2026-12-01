@@ -67,19 +67,17 @@ export default function WebDevelopment() {
             {/* Mockup Header Bar */}
             <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-cyan-400" />
                 <span className="font-bold text-sm tracking-tight text-white">
-                  NextGen Enterprise Portal
+                  Corporate Web Portal
                 </span>
               </div>
               <span className="text-[11px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-500/20 px-2 py-0.5 rounded-full">
-                ● Production Ready
+                React + Vite Build
               </span>
             </div>
 
             {/* Mockup Hero Banner inside Preview */}
             <div className="p-5 rounded-xl bg-gradient-to-br from-[#12182c] to-[#0a0e1c] border border-white/[0.06] relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/10 blur-xl pointer-events-none" />
               <div className="text-[10px] font-mono text-cyan-400 uppercase tracking-widest mb-1">
                 RESPONSIVE WEB ARCHITECTURE
               </div>
@@ -87,15 +85,15 @@ export default function WebDevelopment() {
                 Scalable Digital Experiences for Growing Businesses
               </h4>
               <p className="text-xs text-slate-400 mb-4 line-clamp-2">
-                Modern, conversion-optimized interfaces engineered with robust React & Next.js frameworks.
+                Modern, conversion-optimized interfaces engineered with React &amp; Next.js frameworks.
               </p>
 
               <div className="flex items-center gap-3">
-                <span className="px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 text-xs font-bold inline-block shadow-[0_0_15px_rgba(6,182,212,0.3)]">
+                <span className="px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 text-xs font-bold inline-block">
                   Explore Platform
                 </span>
                 <span className="text-xs font-mono text-slate-400">
-                  ⚡ Modern Frameworks
+                  Component Architecture
                 </span>
               </div>
             </div>
@@ -168,7 +166,7 @@ export default function WebDevelopment() {
   const overviewParagraphs = [
     t(
       "serviceDetails.webDevelopment.overviewParagraphs.0",
-      "Your website is the digital storefront, primary marketing engine, and central credibility benchmark of your brand. In today's competitive landscape, visitors form an impression within milliseconds. A slow, outdated, or confusing website directly leaks leads, customers, and revenue."
+      "Your website serves as a central credibility benchmark and primary lead channel for your business. Visitors judge speed, layout clarity, and mobile usability within seconds."
     ),
     t(
       "serviceDetails.webDevelopment.overviewParagraphs.1",
@@ -244,7 +242,7 @@ export default function WebDevelopment() {
       ),
       description: t(
         "serviceDetails.webDevelopment.deliverables.2.description",
-        "Tailored web applications built from scratch to meet unique business workflows, interactive calculators, or client portal needs."
+        "Custom web applications built from scratch to meet specific business workflows, interactive calculators, or client portal needs."
       ),
       features: [
         t(
@@ -524,7 +522,6 @@ export default function WebDevelopment() {
         "serviceDetails.webDevelopment.seoDescription",
         "We create modern, responsive, and high-performing websites that help businesses establish their digital presence, connect with customers, and grow online."
       )}
-      eyebrow={t("serviceDetails.webDevelopment.eyebrow", "ENGINEERING & DIGITAL PRESENCE")}
       headlineStart={t(
         "serviceDetails.webDevelopment.headlineStart",
         "Websites That Build Trust"
@@ -558,7 +555,7 @@ export default function WebDevelopment() {
       faqs={faqs}
       ctaHeading={t(
         "serviceDetails.webDevelopment.ctaHeading",
-        "Ready to Build a Website That Moves Your Business Forward?"
+        "Ready to Build Your Website?"
       )}
       ctaDescription={t(
         "serviceDetails.webDevelopment.ctaDescription",

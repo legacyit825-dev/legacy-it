@@ -279,7 +279,7 @@ const Contact_form = () => {
           <p className="text-base sm:text-lg text-slate-300/85 font-normal leading-relaxed max-w-2xl mx-auto">
             {t(
               "contactPage.hero.description",
-              "Have an idea, a project, or a question? We'd love to hear from you. Let's explore how Legacy IT can help bring your digital vision to life."
+              "Have a project in mind or a question about our services? Send us a message and we will respond directly."
             )}
           </p>
         </div>
@@ -318,7 +318,6 @@ const Contact_form = () => {
               {/* Delivery Connection Indicator */}
               <div className="mb-6 flex flex-wrap items-center justify-between gap-3 p-3 sm:px-4 rounded-xl bg-white/[0.02] border border-white/[0.06] text-xs">
                 <div className="flex items-center gap-2 text-slate-300">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                   <span>
                     {t("contactPage.form.deliveryNotice", "Messages connected to:")}{" "}
                     <strong className="text-cyan-300 font-mono font-medium">
@@ -635,7 +634,7 @@ const Contact_form = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="group relative inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-sm sm:text-base font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 shadow-[0_0_25px_rgba(56,189,248,0.35)] hover:shadow-[0_0_45px_rgba(56,189,248,0.6)] hover:scale-[1.01] active:scale-[0.98] transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100 overflow-hidden cursor-pointer"
+                    className="group relative inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-sm sm:text-base font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 hover:scale-[1.01] active:scale-[0.98] transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100 cursor-pointer"
                   >
                     {loading ? (
                       <>
@@ -652,7 +651,6 @@ const Contact_form = () => {
                         <LuArrowRight className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                       </>
                     )}
-                    <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-in-out pointer-events-none" />
                   </button>
 
                   <p className="mt-3 text-xs text-slate-500">
@@ -911,13 +909,12 @@ const Contact_form = () => {
 
               <Link
                 to="/services"
-                className="group relative inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 shadow-[0_0_25px_rgba(56,189,248,0.35)] hover:shadow-[0_0_45px_rgba(56,189,248,0.6)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 overflow-hidden cursor-pointer"
+                className="group relative inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 cursor-pointer"
               >
                 <span className="relative z-10 font-bold tracking-tight">
                   {t("contactPage.cta.button", "Explore Our Services")}
                 </span>
                 <LuArrowRight className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-in-out pointer-events-none" />
               </Link>
             </div>
           </div>

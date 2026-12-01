@@ -27,9 +27,8 @@ export default function VideoEditing() {
       {/* Top Header & Track Selector */}
       <div className="flex items-center justify-between pb-4 border-b border-white/[0.08] mb-5">
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-cyan-400" />
           <span className="text-xs font-mono text-slate-300">
-            Professional NLE Timeline & 4K Monitor
+            Professional NLE Timeline &amp; 4K Monitor
           </span>
         </div>
 
@@ -212,7 +211,7 @@ export default function VideoEditing() {
     ),
     t(
       "serviceDetails.videoEditing.overviewParagraphs.1",
-      "At Legacy IT, we transform raw camera footage, screen captures, and creative ideas into polished, cinematic video assets. Whether you need viral vertical Reels and TikToks, detailed YouTube deep-dives, or high-caliber corporate presentations, we handle all facets of post-production."
+      "At Legacy IT, we edit raw camera footage, screen captures, and voiceovers into finished video assets — from vertical Reels and YouTube episodes to company introduction videos."
     ),
     t(
       "serviceDetails.videoEditing.overviewParagraphs.2",
@@ -634,7 +633,6 @@ export default function VideoEditing() {
         "serviceDetails.videoEditing.seoDescription",
         "We create engaging and professionally edited videos that tell your story, communicate your message, and help your brand connect with its audience."
       )}
-      eyebrow={t("serviceDetails.videoEditing.eyebrow", "POST-PRODUCTION & MOTION")}
       headlineStart={t(
         "serviceDetails.videoEditing.headlineStart",
         "Turn Your Ideas Into"

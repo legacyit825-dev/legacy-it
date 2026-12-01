@@ -1,0 +1,204 @@
+import React, { useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { LuSearch, LuSlidersHorizontal, LuX } from "react-icons/lu";
+import { modoraProducts } from "../data/products";
+import ModoraProductCard from "../components/ModoraProductCard";
+
+const CATEGORIES = ["All", "Clothing", "Accessories", "Footwear", "Lifestyle"];
+
+export default function ModoraShop() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [sortBy, setSortBy] = useState("featured");
+
+  const rawCategory = searchParams.get("category") || "All";
+  const selectedCategory = CATEGORIES.includes(rawCategory)
+    ? rawCategory
+    : "All";
+  const collectionFilter = searchParams.get("filter") || "all";
+  const searchQuery = searchParams.get("q") || "";
+
+  const updateUrlParams = (nextCategory, nextFilter, nextQuery) => {
+    const params = new URLSearchParams();
+    if (nextCategory && nextCategory !== "All") params.set("category", nextCategory);
+    if (nextFilter && nextFilter !== "all") params.set("filter", nextFilter);
+    if (nextQuery && nextQuery.trim()) params.set("q", nextQuery);
+    setSearchParams(params, { replace: true });
+  };
+
+  const handleCategoryChange = (cat) => {
+    updateUrlParams(cat, collectionFilter, searchQuery);
+  };
+
+  const handleCollectionChange = (filter) => {
+    updateUrlParams(selectedCategory, filter, searchQuery);
+  };
+
+  const handleSearchChange = (val) => {
+    updateUrlParams(selectedCategory, collectionFilter, val);
+  };
+
+  const resetFilters = () => {
+    setSortBy("featured");
+    setSearchParams({}, { replace: true });
+  };
+
+  const q = searchQuery.trim().toLowerCase();
+  const baseFiltered = modoraProducts.filter((product) => {
+    if (selectedCategory !== "All" && product.category !== selectedCategory) {
+      return false;
+    }
+    if (collectionFilter === "new" && !product.isNewArrival) {
+      return false;
+    }
+    if (collectionFilter === "featured" && !product.isFeatured) {
+      return false;
+    }
+    if (q) {
+      const haystack =
+        `${product.name} ${product.category} ${product.description}`.toLowerCase();
+      if (!haystack.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const filteredProducts =
+    sortBy === "price-asc"
+      ? [...baseFiltered].sort((a, b) => a.price - b.price)
+      : sortBy === "price-desc"
+      ? [...baseFiltered].sort((a, b) => b.price - a.price)
+      : sortBy === "newest"
+      ? [...baseFiltered].sort(
+          (a, b) => Number(b.isNewArrival) - Number(a.isNewArrival)
+        )
+      : baseFiltered;
+
+  const pageHeading =
+    collectionFilter === "new"
+      ? "New Arrivals"
+      : collectionFilter === "featured"
+      ? "Signature Collections"
+      : selectedCategory !== "All"
+      ? selectedCategory
+      : "All Products";
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16 modora-animate-in">
+      {/* Page Title */}
+      <div className="border-b border-[#E6DFD3] pb-8 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p className="text-[11px] uppercase tracking-[0.2em] text-[#8E7B62] font-medium mb-2">
+            MODORA Catalog
+          </p>
+          <h1 className="modora-serif text-3xl sm:text-5xl font-medium text-[#161513]">
+            {pageHeading}
+          </h1>
+        </div>
+        <p className="text-xs sm:text-sm text-[#6C665D]">
+          Showing <strong className="text-[#161513]">{filteredProducts.length}</strong>{" "}
+          {filteredProducts.length === 1 ? "piece" : "pieces"}
+        </p>
+      </div>
+
+      {/* Filter & Search Toolbar */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-10">
+        {/* Category Pills */}
+        <div className="flex flex-wrap items-center gap-2">
+          {CATEGORIES.map((cat) => {
+            const active = selectedCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => handleCategoryChange(cat)}
+                className={`px-4 py-2 text-xs uppercase tracking-[0.12em] font-medium transition-colors cursor-pointer border ${
+                  active
+                    ? "bg-[#161513] text-[#FAF8F5] border-[#161513]"
+                    : "bg-transparent text-[#6C665D] border-[#DFD7C9] hover:border-[#161513] hover:text-[#161513]"
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
+
+          {collectionFilter !== "all" && (
+            <button
+              type="button"
+              onClick={() => handleCollectionChange("all")}
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs bg-[#EFEAE2] text-[#161513] border border-[#D4C9B8] cursor-pointer"
+            >
+              <span>
+                {collectionFilter === "new" ? "New Arrivals" : "Signature Edit"}
+              </span>
+              <LuX className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
+
+        {/* Search + Sort */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div className="relative">
+            <LuSearch className="w-4 h-4 text-[#6C665D] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => handleSearchChange(e.target.value)}
+              placeholder="Search products..."
+              className="modora-input pl-9 pr-8 py-2 text-sm w-full sm:w-56"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => handleSearchChange("")}
+                aria-label="Clear search"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#6C665D] hover:text-[#161513] cursor-pointer"
+              >
+                <LuX className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+
+          <div className="relative flex items-center">
+            <LuSlidersHorizontal className="w-3.5 h-3.5 text-[#6C665D] absolute left-3 pointer-events-none" />
+            <select
+              aria-label="Sort products"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="modora-input pl-8 pr-8 py-2 text-sm cursor-pointer appearance-none bg-white"
+            >
+              <option value="featured">Sort: Featured</option>
+              <option value="newest">Sort: Newest</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      {/* Product Grid or Empty State */}
+      {filteredProducts.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
+          {filteredProducts.map((product) => (
+            <ModoraProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      ) : (
+        <div className="bg-[#F2EDE5] border border-[#E6DFD3] py-16 px-6 text-center max-w-lg mx-auto my-8">
+          <h2 className="modora-serif text-2xl font-medium text-[#161513] mb-2">
+            No matching pieces found
+          </h2>
+          <p className="text-sm text-[#6C665D] mb-6">
+            Try adjusting your category filter or clearing your search query.
+          </p>
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="modora-btn-primary px-6 py-2.5 text-xs uppercase tracking-[0.14em] font-semibold cursor-pointer"
+          >
+            Reset Filters
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

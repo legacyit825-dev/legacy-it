@@ -3,6 +3,7 @@
     "home": "Início",
     "about": "Sobre",
     "services": "Serviços",
+    "portfolio": "Portfólio",
     "contact": "Contato"
   },
   "slides": {
@@ -20,11 +21,12 @@
     "companyTitle": "EMPRESA",
     "servicesTitle": "NOSSOS SERVIÇOS",
     "contactTitle": "FALE CONOSCO",
-    "brandDescription": "Criamos experiências digitais e soluções tecnológicas inovadoras que impulsionam empresas a crescer, conectar e vencer no universo digital.",
+    "brandDescription": "Desenvolvemos sites, aplicativos móveis, design gráfico, conteúdo em vídeo e SEO para empresas.",
     "companyLinks": {
       "home": "Início",
       "about": "Sobre Nós",
       "services": "Serviços",
+      "portfolio": "Portfólio",
       "contact": "Contato",
       "privacyPolicy": "Política de Privacidade",
       "termsConditions": "Termos e Condições"
@@ -68,10 +70,10 @@
     "ourtitle": "Nossa abordagem",
     "ourvision": "Nossa visão",
     "ourmission": "Nossa missão",
-    "who": "A Legacy IT é uma empresa de soluções digitais com visão de futuro, comprometida em ajudar negócios a crescer por meio de tecnologia inovadora, design criativo e marketing digital estratégico. Trabalhamos em parceria com marcas de todos os tamanhos para criar experiências digitais significativas que geram resultados reais.",
+    "who": "A Legacy IT é uma empresa de soluções digitais que cria sites, design gráfico e marketing de busca para empresas.",
     "what": "Na Legacy IT, somos especializados em desenvolvimento web, design gráfico e marketing digital, oferecendo soluções que não são apenas visualmente atraentes, mas também orientadas ao desempenho. Nossos sites são projetados para melhorar a experiência do usuário e converter visitantes em clientes. Nosso trabalho de design fortalece a identidade da marca, enquanto nossas estratégias de marketing focam em engajamento, visibilidade e crescimento mensurável.",
     "our": "Acreditamos que grandes soluções digitais começam com a compreensão de nossos clientes. Cada projeto inicia com pesquisa, colaboração e comunicação clara. Ao combinar criatividade com conhecimento técnico e estratégias orientadas por dados, criamos soluções escaláveis adaptadas aos objetivos exclusivos de cada cliente.",
-    "mission": "Nossa missão é capacitar empresas por meio da entrega de soluções digitais confiáveis, inovadoras e escaláveis, ajudando marcas a se destacar em mercados competitivos e a construir conexões duradouras com seus públicos.",
+    "mission": "Nossa missão é entregar soluções digitais confiáveis e funcionais que ajudem empresas a operar e crescer online.",
     "vision": "Tornar-se um parceiro tecnológico global confiável, reconhecido por criatividade, qualidade e impacto mensurável."
   },
   "service": {
@@ -91,7 +93,7 @@
     "heading": "Por que nos escolher?",
     "headDesc": "Impulsione o seu negócio conosco",
     "title1": "Equipes Especializadas",
-    "desc1": "Nossa equipe é composta por profissionais altamente qualificados, com profundo conhecimento do setor e experiência prática, trabalhando de forma colaborativa para oferecer soluções inovadoras e confiáveis.",
+    "desc1": "Nossa equipe reúne desenvolvedores, designers e especialistas em marketing trabalhando juntos para entregar soluções confiáveis.",
     "title2": "Satisfação do Cliente",
     "desc2": "Priorizamos as necessidades dos nossos clientes ao oferecer serviços de alta qualidade, manter uma comunicação transparente e garantir suporte ágil para construir confiança e satisfação a longo prazo.",
     "title3": "Crescimento Empresarial",
@@ -144,18 +146,14 @@
   "hero": {
     "headline1": "Sua chance de existir",
     "headline2": "no mundo digital.",
-    "support": "Transformamos ideias em experiências digitais. De sites impressionantes a soluções de software poderosas, ajudamos empresas a construir sua presença, expandir seu alcance e prosperar na era digital.",
+    "support": "Projetamos e desenvolvemos sites, aplicativos móveis, design gráfico e campanhas de marketing digital para empresas.",
     "primaryCta": "Vamos construir juntos",
     "secondaryCta": "Explorar nossos serviços",
-    "badge1": "Arquitetura sob medida",
-    "badge2": "Soluções escaláveis",
-    "badge3": "Crecimiento digital",
     "scalable": "Soluções escaláveis"
   },
   "whatWeDo": {
-    "eyebrow": "NOSSA EXPERTISE",
     "heading": "Tudo o que você precisa para construir sua presença digital.",
-    "description": "Do seu primeiro site a soluções digitais completas, unimos tecnologia, criatividade e estratégia para impulsionar o seu negócio.",
+    "description": "Sites, aplicativos móveis, design gráfico, edição de vídeo e SEO desenvolvidos para as necessidades do seu negócio.",
     "whatWeOffer": "O QUE OFERECEMOS",
     "learnMore": "Saiba mais",
     "ctaHeading": "Tem uma ideia? Vamos realizá-la.",
@@ -189,7 +187,7 @@
       },
       "graphic-designing": {
         "title": "Design Gráfico",
-        "description": "Transformamos ideias em designs visuais marcantes que comunicam a identidade da sua marca, atraem atenção e deixam uma impressão duradoura.",
+        "description": "Criamos logotipos, identidades visuais, materiais impressos e gráficos digitais para empresas.",
         "offerings": [
           "Design de Logotipos",
           "Identidade Visual Completa",
@@ -233,14 +231,13 @@
     }
   },
   "whyLegacy": {
-    "eyebrow": "POR QUE A LEGACY IT",
-    "heading": "Tecnologia que move o seu negócio para a frente.",
-    "description": "Acreditamos que a tecnologia deve fazer mais do que resolver problemas. Ela deve criar oportunidades, simplificar operações e impulsionar o crescimento do seu negócio no mundo digital.",
+    "heading": "Tecnologia Prática para o Seu Negócio.",
+    "description": "Construímos software, sites e mídia para simplificar operações e apoiar o crescimento mensurável das empresas.",
     "cta": "Vamos trabalhar juntos",
     "reasons": {
       "modern-technology": {
         "title": "Tecnologia Moderna",
-        "description": "Utilizamos tecnologias modernas e boas práticas de desenvolvimento para entregar soluções confiáveis, escaláveis e prontas para o futuro."
+        "description": "Usamos tecnologias modernas e boas práticas de desenvolvimento para criar software confiável e de fácil manutenção."
       },
       "user-centered-approach": {
         "title": "Foco no Usuário",
@@ -258,20 +255,16 @@
   },
   "aboutPage": {
     "hero": {
-      "label": "CONHEÇA A LEGACY IT",
       "titleStart": "Criamos Experiências Digitais ",
-      "titleHighlight": "Que Movem Seu Negócio Para a Frente.",
-      "description": "A Legacy IT é uma empresa de soluções digitais que une tecnologia, criatividade e inovação para ajudar empresas a estabelecer e expandir sua presença digital.",
-      "scroll": "Role para explorar"
+      "titleHighlight": "Para Empresas Reais.",
+      "description": "A Legacy IT projeta e desenvolve sites, aplicativos móveis, design gráfico, edição de vídeo e SEO para empresas."
     },
     "whoWeAre": {
-      "label": "QUEM SOMOS",
       "heading": "Transformando Ideias em Possibilidades Digitais.",
-      "p1": "Na Legacy IT, acreditamos que toda empresa merece a oportunidade de prosperar no mundo digital.",
+      "p1": "Na Legacy IT, criamos sites, aplicativos e mídia digital prática para empresas de todos os tamanhos.",
       "p2": "Reunimos tecnologia moderna, design estratégico e soluções digitais práticas para ajudar negócios a construir sua presença online, otimizar processos e conectar-se com seus públicos.",
-      "p3": "Nosso foco é direto: compreender suas necessidades, criar soluções com propósito e ajudar você a avançar com segurança.",
-      "cta": "Explorar Nossos Serviços",
-      "clipBadge": "Vídeo da Empresa (26s)"
+      "p3": "Nosso foco é direto: entender seus requisitos e entregar um trabalho confiável no prazo.",
+      "cta": "Explorar Nossos Serviços"
     },
     "video": {
       "tabVideo": "Vídeo da Empresa",
@@ -286,15 +279,15 @@
       "missionText": "Capacitar empresas por meio de soluções digitais inovadoras, design intencional e tecnologia confiável que gere valor real.",
       "visionLabel": "NOSSA VISÃO",
       "visionTitle": "Visão",
-      "visionText": "Ser uma parceira de tecnologia digital de referência e confiança, ajudando empresas a abraçar a inovação e fortalecer sua presença no mundo digital."
+      "visionText": "Ser um parceiro tecnológico de confiança reconhecido por engenharia web confiável, design claro e entregas mensuráveis."
     },
     "values": {
-      "heading": "O Que Nos Move Para a Frente.",
+      "heading": "Como Trabalhamos",
       "subheading": "Nossos princípios guiam como pensamos, criamos, colaboramos e entregamos.",
       "items": {
         "innovation": {
-          "title": "Inovação",
-          "description": "Exploramos continuamente novas formas de usar a tecnologia para solucionar desafios reais."
+          "title": "Engenharia Prática",
+          "description": "Utilizamos tecnologias web e móveis consolidadas para construir software confiável e sustentável."
         },
         "quality": {
           "title": "Qualidade",
@@ -319,15 +312,13 @@
   },
   "servicesPage": {
     "hero": {
-      "eyebrow": "O QUE FAZEMOS",
       "titleStart": "Soluções Digitais",
       "titleHighlight": "Construídas Para a Sua Visão.",
-      "description": "Do design criativo a soluções robustas de software, ajudamos empresas a estabelecer sua presença digital, otimizar operações e desbloquear novas oportunidades por meio da tecnologia.",
+      "description": "Do design gráfico à engenharia de software, ajudamos empresas a construir sua presença online e atender seus clientes.",
       "primaryCta": "Discuta Seu Projeto",
       "secondaryCta": "Explore Nossos Serviços"
     },
     "services": {
-      "eyebrow": "NOSSA ESPECIALIDADE",
       "heading": "Tudo o Que Você Precisa Para Crescer no Mundo Digital.",
       "description": "Combinamos tecnologia, criatividade e estratégia para entregar soluções digitais que fazem a diferença.",
       "whatIncluded": "PRINCIPAIS ENTREGAS",
@@ -360,7 +351,7 @@
         },
         "graphic-designing": {
           "title": "Design Gráfico",
-          "description": "Transformamos ideias em designs visuais marcantes que comunicam a identidade da sua marca, atraem atenção e deixam uma impressão duradoura.",
+          "description": "Criamos logotipos, identidades visuais, materiais impressos e gráficos digitais para empresas.",
           "offerings": [
             "Design de Logotipos",
             "Identidade Visual Completa",
@@ -455,10 +446,9 @@
   },
   "contactPage": {
     "hero": {
-      "eyebrow": "ENTRE EM CONTATO",
       "titleStart": "Vamos Iniciar uma ",
       "titleHighlight": "Conversa.",
-      "description": "Tem uma ideia, um projeto ou uma dúvida? Adoraríamos ouvir você. Vamos descobrir como a Legacy IT pode dar vida à sua visão digital."
+      "description": "Tem um projeto em mente ou uma dúvida sobre nossos serviços? Envie uma mensagem e responderemos diretamente."
     },
     "form": {
       "heading": "Conte-nos Sobre Seu Projeto.",
@@ -494,7 +484,6 @@
       "captchaRequired": "Por favor, conclua a verificação de segurança para confirmar que não é um robô."
     },
     "info": {
-      "eyebrow": "DETALHES DE CONTATO",
       "heading": "Estamos Aqui Para Ajudar.",
       "description": "Seja para um novo site, software sob medida ou apenas trocar ideias sobre um projeto, entre em contato.",
       "whatsappTitle": "WhatsApp e Telefone",
@@ -503,8 +492,7 @@
       "emailSub": "Envie-nos detalhes do seu projeto",
       "addressTitle": "Endereço do Escritório",
       "addressSub": "Lalitpur, Nepal",
-      "openMaps": "Abrir no Google Maps",
-      "mapBadge": "MAPA DE LOCALIZAÇÃO"
+      "openMaps": "Abrir no Google Maps"
     },
     "social": {
       "heading": "Conecte-se Conosco.",
@@ -529,7 +517,6 @@
       "processHeading": "Do Conceito à Execução Bem-Sucedida.",
       "processSubtitle": "Uma metodologia clara e transparente em quatro etapas que garante qualidade e tranquilidade.",
       "stepPrefix": "PASSO",
-      "faqsBadge": "PERGUNTAS FREQUENTES",
       "faqsHeading": "Tudo o que Precisa de Saber.",
       "faqsSubtitle": "Respostas às dúvidas frequentes sobre o nosso fluxo de trabalho, entregáveis e contratação.",
       "readyHeading": "Pronto para Iniciar Seu Projeto?",
@@ -540,7 +527,6 @@
     "webDevelopment": {
       "seoTitle": "Design e Desenvolvimento de Websites",
       "seoDescription": "Criamos websites modernos, responsivos e de alto desempenho que ajudam as empresas a estabelecer a sua presença digital, conectar-se com clientes e crescer online.",
-      "eyebrow": "ENGENHARIA E PRESENÇA DIGITAL",
       "headlineStart": "Websites Que Geram Confiança",
       "headlineHighlight": "e Impulsionam o Crescimento.",
       "description": "Criamos websites modernos, responsivos e de alto desempenho que ajudam as empresas a estabelecer a sua presença digital, conectar-se com clientes e crescer online.",
@@ -564,7 +550,7 @@
       ],
       "overviewHeading": "Websites Criados Para um Impacto Real nos Negócios, Não Apenas Estética.",
       "overviewParagraphs": [
-        "O seu website é a montra digital, o motor principal de marketing e a referência central de credibilidade da sua marca. No mercado competitivo de hoje, os visitantes formam uma opinião em milissegundos. Um website lento, desatualizado ou confuso perde clientes potenciais e receitas diretamente.",
+        "Seu site é a referência central de credibilidade e captação de clientes da sua empresa. Visitantes avaliam velocidade, clareza e usabilidade móvel em segundos.",
         "Na Legacy IT, desenvolvemos soluções web que combinam tecnologia de ponta com design intuitivo centrado nas pessoas. De websites corporativos ultrarrápidos a lojas online completas, construímos plataformas limpas, escaláveis e de fácil manutenção que geram resultados concretos.",
         "Cada linha de código é otimizada para Core Web Vitals, indexação em pesquisas orgânicas e usabilidade móvel sem atrito em qualquer dispositivo e navegador."
       ],
@@ -592,7 +578,7 @@
         },
         {
           "title": "Desenvolvimento Web Personalizado",
-          "description": "Aplicações web sob medida desenvolvidas de raiz para fluxos de trabalho exclusivos, calculadoras interativas ou portais de clientes.",
+          "description": "Aplicações web personalizadas construídas do zero para fluxos de trabalho específicos, calculadoras ou portais de clientes.",
           "features": [
             "Frameworks Modernos React / Next.js",
             "Integrações de APIs REST e Webhooks",
@@ -708,13 +694,12 @@
           "answer": "Sim. Temos planos flexíveis de suporte contínuo com atualizações de segurança, cópias de segurança na nuvem, análises de velocidade e apoio técnico prioritário."
         }
       ],
-      "ctaHeading": "Pronto para Criar um Website que Impulsione o Seu Negócio?",
+      "ctaHeading": "Pronto para Construir Seu Site?",
       "ctaDescription": "Quer esteja a começar a sua primeira presença digital ou a renovar uma plataforma existente, a Legacy IT está pronta para colaborar consigo."
     },
     "mobileDevelopment": {
       "seoTitle": "Desenvolvimento de Aplicações Móveis",
       "seoDescription": "Desenvolvemos aplicações móveis modernas que ajudam as empresas a conectar-se com clientes através de experiências digitais intuitivas, confiáveis e envolventes.",
-      "eyebrow": "ENGENHARIA MOBILE E ECOSSISTEMAS",
       "headlineStart": "Experiências Móveis Poderosas,",
       "headlineHighlight": "Criadas Para os Seus Utilizadores.",
       "description": "Desenvolvemos aplicações móveis modernas que ajudam as empresas a conectar-se com clientes através de experiências digitais intuitivas, confiáveis e envolventes.",
@@ -738,7 +723,7 @@
       ],
       "overviewHeading": "Aplicações Móveis que Mantêm a Sua Marca no Bolso de Cada Cliente.",
       "overviewParagraphs": [
-        "Os consumidores atuais procuram experiências imediatas e pensadas para o toque em qualquer lugar. Uma aplicação dedicada proporciona uma ligação direta inigualável, notificações instantâneas e acesso a recursos de hardware que os sites comuns não conseguem oferecer.",
+        "Usuários esperam experiências móveis rápidas e adaptadas ao toque. Um aplicativo dedicado oferece contato direto, notificações push e recursos nativos do aparelho.",
         "Na Legacy IT, desenvolvemos aplicações móveis nativas e multiplataforma caracterizadas por grande fluidez, elegância visual e arquitetura de topo. Do lançamento de um MVP à escala corporativa, asseguramos todo o ciclo de vida do produto até à entrada em loja.",
         "Implementamos autenticação protegida na nuvem, conexões API de baixa latência, navegação gestual natural e suporte offline para que a aplicação funcione sempre, mesmo com oscilações de rede."
       ],
@@ -746,7 +731,7 @@
       "deliverables": [
         {
           "title": "Desenvolvimento de Aplicações Android",
-          "description": "Aplicações Android de alta performance desenvolvidas para operar com perfeição numa enorme diversidade de dispositivos, resoluções e versões de SO.",
+          "description": "Aplicativos Android desenvolvidos para desempenho consistente em celulares, tablets e diferentes resoluções.",
           "features": [
             "Padrões Modernos em Kotlin e Android SDK",
             "Arquitetura de Interface Material 3",
@@ -877,11 +862,10 @@
     },
     "graphicDesigning": {
       "seoTitle": "Design Gráfico Profissional",
-      "seoDescription": "Transformamos ideias em peças de design marcantes que comunicam a identidade da sua marca, atraem atenções e causam uma impressão duradoura.",
-      "eyebrow": "IDENTIDADE DE MARCA E DESIGN VISUAL",
+      "seoDescription": "Criamos logotipos, sistemas de marca, materiais impressos e gráficos digitais para empresas.",
       "headlineStart": "Designs Criativos Que Fazem",
       "headlineHighlight": "a Sua Marca Destacar-se.",
-      "description": "Transformamos ideias em peças de design marcantes que comunicam a identidade da sua marca, atraem atenções e causam uma impressão duradoura.",
+      "description": "Criamos logotipos, sistemas de marca, materiais impressos e gráficos digitais para empresas.",
       "highlights": [
         {
           "value": "300 DPI",
@@ -902,7 +886,7 @@
       ],
       "overviewHeading": "Design Visual que Constrói uma Autoridade de Marca Inesquecível.",
       "overviewParagraphs": [
-        "O design gráfico é a primeira ponte emocional entre a sua empresa e os clientes. Antes de alguém ler uma linha da sua mensagem comercial, o logótipo, a tipografia e a harmonia das cores já sinalizaram a seriedade, modernidade e excelência do seu negócio.",
+        "O design visual define como clientes em potencial percebem sua empresa antes de lerem qualquer texto, do logotipo e tipografia às cores e papelaria.",
         "Na Legacy IT, desenvolvemos identidades visuais consistentes que cortam o ruído de mercado. Não concebemos imagens avulsas; estruturamos universos de marca integrados que funcionam desde cartões de visita e estacionário até campanhas digitais e redes sociais.",
         "Cada peça é fornecida em resolução vetorial máxima, com ficheiros editáveis organizados, códigos de cor rigorosos e direitos de exploração comercial completos."
       ],
@@ -994,7 +978,7 @@
         {
           "number": "01",
           "title": "Diferenciação Estratégica de Marca",
-          "description": "Não usamos recursos genéricos. Cada linha é desenhada de forma personalizada para colocar a sua empresa à frente da concorrência."
+          "description": "Não usamos modelos genéricos. Cada peça é criada especificamente para as diretrizes da sua marca e público."
         },
         {
           "number": "02",
@@ -1062,7 +1046,6 @@
     "videoEditing": {
       "seoTitle": "Edição Profissional de Vídeo",
       "seoDescription": "Criamos vídeos envolventes e editados profissionalmente que contam a sua história, comunicam a sua mensagem e ligam a sua marca ao público.",
-      "eyebrow": "PÓS-PRODUÇÃO E MOTION DESIGN",
       "headlineStart": "Transforme as Suas Ideias em",
       "headlineHighlight": "Vídeos Que Valem a Pena Ver.",
       "description": "Criamos vídeos envolventes e editados profissionalmente que contam a sua história, comunicam a sua mensagem e ligam a sua marca ao público.",
@@ -1087,7 +1070,7 @@
       "overviewHeading": "Vídeos Projetados para Reter a Atenção e Maximizar o Tempo de Visualização.",
       "overviewParagraphs": [
         "O vídeo é indiscutivelmente o formato com maior capacidade de conversão no marketing moderno. Contudo, perante uma atenção que se dispersa em segundos, gravações sem edição perdem público instantaneamente. Para sobressair, os seus vídeos têm de captar a atenção desde o primeiro instante e manter um ritmo envolvente.",
-        "Na Legacy IT, transformamos filmagens em bruto, capturas de ecrã e guiões em conteúdos de vídeo cinematográficos. Quer necessite de Reels e TikToks virais, vídeos consistentes para o YouTube ou apresentações corporativas de excelência, asseguramos todas as fases de pós-produção.",
+        "Na Legacy IT, editamos filmagens de câmera, capturas de tela e locuções em vídeos finalizados para web e redes sociais.",
         "Da correção de cor rigorosa e títulos animados ao design de som cuidado e formatos adaptados a cada rede social, garantimos que os seus vídeos brilham em qualquer ecrã."
       ],
       "deliverablesHeading": "O Que Oferecemos em Edição de Vídeo",
@@ -1256,7 +1239,6 @@
     "digitalMarketing": {
       "seoTitle": "Marketing Digital e Otimização SEO",
       "seoDescription": "Ajudamos as empresas a consolidar a sua presença digital, alcançar o público certo e construir relações valiosas através de marketing digital e SEO.",
-      "eyebrow": "MARKETING DE PESQUISA E PERFORMANCE",
       "headlineStart": "Seja Descoberto. Vá Mais Longe.",
       "headlineHighlight": "Cresça Mais Depressa.",
       "description": "Ajudamos as empresas a consolidar a sua presença digital, alcançar o público certo e construir relações valiosas através de marketing digital e SEO.",
@@ -1441,7 +1423,6 @@
   "privacyPolicyPage": {
     "seoTitle": "Política de Privacidade",
     "seoDescription": "Saiba como a Legacy IT recolhe, utiliza e protege as informações quando visita o nosso website ou interage com os nossos serviços.",
-    "eyebrow": "INFORMAÇÃO LEGAL",
     "title": "Política de Privacidade",
     "intro": "Na Legacy IT respeitamos a sua privacidade e estamos empenhados em proteger os seus dados pessoais. Esta Política de Privacidade explica como recolhemos, utilizamos e salvaguardamos as informações quando visita o nosso website ou interage com os nossos serviços.",
     "lastUpdated": "Última Atualização: Novembro de 2026",
@@ -1569,7 +1550,6 @@
   "termsPage": {
     "seoTitle": "Termos e Condições",
     "seoDescription": "Consulte os Termos e Condições que regem a utilização do website da Legacy IT e a contratação de serviços digitais.",
-    "eyebrow": "INFORMAÇÃO LEGAL",
     "title": "Termos e Condições",
     "intro": "Bem-vindo à Legacy IT. Ao aceder ou utilizar o nosso website, concorda em cumprir estes Termos e Condições. Leia-os atentamente antes de utilizar o nosso website ou contratar os nossos serviços.",
     "lastUpdated": "Última Atualização: Novembro de 2026",
@@ -1710,5 +1690,218 @@
     "channelEmail": "E-mail Oficial",
     "connecting": "Conectando ao destinatário...",
     "cancel": "Cancelar"
+  },
+  "portfolioPage": {
+    "seoTitle": "Portfólio",
+    "seoDescription": "Explore o portfólio da Legacy IT com demonstrações web interativas, lojas e-commerce, conceitos móveis, identidade visual e edição de vídeo.",
+    "hero": {
+      "headline": "Sites, Lojas Virtuais e Produtos Digitais.",
+      "description": "Explore demonstrações interativas dos sites, lojas online e aplicativos que a Legacy IT constrói para empresas.",
+      "cta": "Explorar Nosso Trabalho"
+    },
+    "featured": {
+      "title": "Loja E-commerce Moderna",
+      "category": "Design e Desenvolvimento de E-commerce",
+      "description": "Uma experiência de compra online moderna projetada para tornar a descoberta de produtos, a navegação e a compra simples e agradáveis.",
+      "servicesLabel": "Serviços Prestados",
+      "services": [
+        "Design de Site",
+        "Desenvolvimento Frontend",
+        "Design Responsivo",
+        "UI/UX para E-commerce"
+      ],
+      "livePreview": "Prévia ao Vivo",
+      "viewDetails": "Ver Detalhes do Projeto",
+      "desktopLabel": "Visualização Desktop",
+      "mobileLabel": "Experiência Mobile",
+      "openView": "Abrir Visualização ao Vivo",
+      "previewTabs": {
+        "home": "Início",
+        "listing": "Catálogo",
+        "detail": "Detalhe do Produto",
+        "cart": "Carrinho"
+      }
+    },
+    "detail": {
+      "backToPortfolio": "Voltar ao Portfólio",
+      "overviewTitle": "Visão Geral do Projeto",
+      "objectivesTitle": "Objetivos do Projeto",
+      "servicesTitle": "Serviços Prestados",
+      "highlightsTitle": "Destaques do Design",
+      "techTitle": "Tecnologias Utilizadas",
+      "previewTitle": "Prévias Desktop e Mobile",
+      "desktopPreview": "Prévia Desktop",
+      "mobilePreview": "Prévia Mobile",
+      "livePreview": "Prévia ao Vivo",
+      "startSimilar": "Iniciar Projeto Semelhante",
+      "notFoundTitle": "Projeto Não Encontrado",
+      "notFoundDesc": "A demonstração de portfólio solicitada não pôde ser encontrada."
+    },
+    "projects": {
+      "modora-ecommerce": {
+        "title": "Loja E-commerce Moderna — MODORA",
+        "category": "Desenvolvimento Web",
+        "badge": "Demo Interativa ao Vivo",
+        "shortDesc": "Loja minimalista de moda e lifestyle com filtros ao vivo, seleção de variantes, carrinho persistente e checkout demonstrativo.",
+        "overview": "MODORA é uma demonstração interativa completa de comércio eletrônico criada para mostrar a capacidade da Legacy IT de desenvolver lojas online de padrão editorial. Com identidade visual própria e minimalista, visitantes podem navegar por categorias, filtrar preços, explorar detalhes de produtos e testar o fluxo completo de carrinho e checkout.",
+        "objectives": [
+          "Entregar uma experiência de navegação calma focada na fotografia dos produtos.",
+          "Tornar a filtragem, ordenação de preços e busca instantânea simples em qualquer tela.",
+          "Oferecer seleção de variantes e quantidades com carrinho persistente via localStorage.",
+          "Demonstrar um fluxo de checkout limpo com resumo transparente do pedido."
+        ],
+        "services": [
+          "Design de Site",
+          "Desenvolvimento Frontend",
+          "Design Responsivo",
+          "UI/UX para E-commerce"
+        ],
+        "highlights": [
+          "Tipografia editorial serif combinada com sans-serif moderna em tons neutros quentes",
+          "Adição rápida ao carrinho e contador ao vivo em todas as páginas da loja",
+          "Páginas de produto com galeria, tamanhos e recomendações relacionadas",
+          "Layout totalmente responsivo para desktop, tablet e celular"
+        ],
+        "technologies": [
+          "React 19",
+          "React Router",
+          "CSS Isolado e Tailwind",
+          "Context API e localStorage"
+        ]
+      },
+      "vertex-saas": {
+        "title": "Plataforma SaaS e Analítica Vertex",
+        "category": "Desenvolvimento Web",
+        "badge": "Demonstração Conceitual",
+        "shortDesc": "Experiência web B2B SaaS combinada com painel de telemetria limpo e arquitetura de planos interativa.",
+        "overview": "Conceito de plataforma web projetado para equipes de software que precisam comunicar fluxos complexos com clareza enquanto convertem clientes corporativos.",
+        "objectives": [
+          "Traduzir recursos técnicos em propostas de valor claras e escaneáveis.",
+          "Apresentar prévias de dados em tempo real sem poluição visual.",
+          "Garantir navegação rápida e responsiva em todos os dispositivos."
+        ],
+        "services": [
+          "Design de Site",
+          "Desenvolvimento Frontend",
+          "Arquitetura UI/UX",
+          "Otimização Responsiva"
+        ],
+        "highlights": [
+          "Sistema de componentes modular em superfícies escuras de alto contraste",
+          "Painéis interativos de indicadores e fluxos de trabalho",
+          "Hierarquia de navegação otimizada para geração de leads B2B"
+        ],
+        "technologies": [
+          "React",
+          "Tailwind CSS",
+          "Arquitetura de Grid Responsivo"
+        ]
+      },
+      "pulsepay-mobile": {
+        "title": "App Mobile Financeiro PulsePay",
+        "category": "Aplicativos Móveis",
+        "badge": "Demonstração Conceitual",
+        "shortDesc": "Interface mobile multiplataforma de banco e controle de gastos focada em rapidez, clareza e uso diário.",
+        "overview": "Conceito de aplicativo móvel focado em tornar intuitiva a gestão diária das finanças, com navegação acessível com uma mão, visualização imediata de saldos e análise de gastos.",
+        "objectives": [
+          "Reduzir etapas em transferências rápidas e pagamentos.",
+          "Exibir tendências semanais de gastos com hierarquia visual clara.",
+          "Manter consistência visual em iOS e Android."
+        ],
+        "services": [
+          "Design UI/UX Mobile",
+          "Arquitetura Multiplataforma",
+          "Prototipagem Interativa"
+        ],
+        "highlights": [
+          "Carrossel de cartões com controles instantâneos",
+          "Detalhamento de gastos por categoria e alertas",
+          "Navegação inferior ergonômica e estados de transação claros"
+        ],
+        "technologies": [
+          "React Native",
+          "TypeScript",
+          "Arquitetura API REST"
+        ]
+      },
+      "nomadtrail-mobile": {
+        "title": "Assistente de Viagem NomadTrail",
+        "category": "Aplicativos Móveis",
+        "badge": "Demonstração Conceitual",
+        "shortDesc": "Conceito de aplicativo de planejamento de viagens com roteiros diários, locais salvos e acesso offline a bilhetes.",
+        "overview": "Projetado para viajantes modernos que desejam tudo organizado em uma interface tranquila. O NomadTrail reúne voos, hospedagens e roteiros em uma linha do tempo cronológica.",
+        "objectives": [
+          "Consolidar roteiros de múltiplas paradas em uma linha do tempo clara.",
+          "Oferecer acesso rápido a cartões de embarque, mapas e reservas.",
+          "Criar uma linguagem visual inspiradora e funcional."
+        ],
+        "services": [
+          "Design de App Mobile",
+          "Mapeamento de Fluxos",
+          "Design System"
+        ],
+        "highlights": [
+          "Cartões cronológicos diários com previsão e transporte",
+          "Carteira rápida de bilhetes e check-ins",
+          "Guias de cidade com favoritos salvos"
+        ],
+        "technologies": [
+          "Flutter",
+          "Armazenamento Offline",
+          "Integração de Mapas SDK"
+        ]
+      },
+      "solis-brand": {
+        "title": "Identidade Visual Solis Atelier",
+        "category": "Design Gráfico",
+        "badge": "Demonstração Conceitual",
+        "shortDesc": "Conceito completo de identidade de marca com tipografia sob medida, embalagens, papelaria e criativos sociais.",
+        "overview": "Conceito completo de design gráfico e identidade de marca criado para um estúdio contemporâneo de lifestyle, unificando materiais impressos, embalagens e campanhas digitais.",
+        "objectives": [
+          "Criar um monograma geométrico e logotipo atemporal de alta escalabilidade.",
+          "Definir guia consistente de cores e tipografia para impresso e digital.",
+          "Entregar modelos prontos para campanhas sociais e papelaria."
+        ],
+        "services": [
+          "Design de Logotipo",
+          "Manual de Identidade Visual",
+          "Embalagens e Papelaria",
+          "Criativos para Redes Sociais"
+        ],
+        "highlights": [
+          "Logotipo serif equilibrado com emblema geométrico minimalista",
+          "Paleta neutra quente calibrada para impressão e tela",
+          "Grades consistentes para carrosséis e lookbooks"
+        ]
+      },
+      "horizon-showreel": {
+        "title": "Vídeo de Lançamento Horizon",
+        "category": "Edição de Vídeo",
+        "badge": "Demonstração Conceitual",
+        "shortDesc": "Conceito de vídeo promocional de alto impacto com tipografia cinética, ritmo dinâmico, color grading e sincronia sonora.",
+        "overview": "Conceito de edição promocional de 60 segundos demonstrando como a Legacy IT transforma filmagens brutas em uma história envolvente otimizada para web e redes sociais.",
+        "objectives": [
+          "Capturar a atenção nos três primeiros segundos com títulos cinéticos.",
+          "Sincronizar cortes dinâmicos com trilha sonora envolvente.",
+          "Entregar exportações para widescreen e feeds verticais."
+        ],
+        "services": [
+          "Edição de Vídeo Promocional",
+          "Motion Graphics e Texto Cinético",
+          "Correção e Graduação de Cor",
+          "Mixagem e Sincronia de Áudio"
+        ],
+        "highlights": [
+          "Títulos animados personalizados e transições tipográficas limpas",
+          "Color grading cinematográfico consistente em todas as cenas",
+          "Ritmo sincronizado às batidas para máxima retenção"
+        ]
+      }
+    },
+    "cta": {
+      "headline": "Tem uma Ideia que Vale a Pena Construir?",
+      "description": "Vamos criar algo significativo para o seu negócio. Conte-nos sobre o seu projeto e ajudaremos a torná-lo realidade.",
+      "button": "Iniciar Seu Projeto"
+    }
   }
 }

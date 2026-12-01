@@ -3,17 +3,15 @@
     "home": "Home",
     "about": "About",
     "services": "Services",
+    "portfolio": "Portfolio",
     "contact": "Contact"
   },
   "hero": {
     "headline1": "Your Chance to Exist",
     "headline2": "in the Digital World.",
-    "support": "We turn ideas into digital experiences. From stunning websites to powerful software solutions, we help businesses build their presence, grow their reach, and thrive in the digital era.",
+    "support": "We design and build websites, mobile applications, graphic assets, and digital marketing campaigns for businesses.",
     "primaryCta": "Let's Build Something",
     "secondaryCta": "Explore Our Services",
-    "badge1": "Bespoke Architecture",
-    "badge2": "Scalable Solutions",
-    "badge3": "Digital Growth",
     "scalable": "Scalable Solutions"
   },
   "slides": {
@@ -31,11 +29,12 @@
     "companyTitle": "COMPANY",
     "servicesTitle": "OUR SERVICES",
     "contactTitle": "GET IN TOUCH",
-    "brandDescription": "We build digital experiences and innovative technology solutions that help businesses grow, connect, and succeed in the digital world.",
+    "brandDescription": "We build websites, mobile applications, graphic design, video content, and SEO for businesses.",
     "companyLinks": {
       "home": "Home",
       "about": "About Us",
       "services": "Our Services",
+      "portfolio": "Portfolio",
       "contact": "Contact Us",
       "privacyPolicy": "Privacy Policy",
       "termsConditions": "Terms & Conditions"
@@ -79,7 +78,7 @@
     "ourtitle": "Our Approach",
     "ourvision": "Our Vision",
     "ourmission": "Our Mission",
-    "who": "Legacy IT is a forward-thinking digital solutions company committed to helping businesses grow through innovative technology, creative design, and strategic digital marketing. We partner with brands of all sizes to build meaningful digital experiences that drive real results.",
+    "who": "Legacy IT is a digital solutions company building websites, graphic design, and search marketing for businesses.",
     "what": "At Legacy IT, we specialize in web development, graphic design, and digital marketing—delivering solutions that are not only visually appealing but also performance-driven. Our websites are designed to enhance user experience and convert visitors into customers. Our design work strengthens brand identity, while our marketing strategies focus on engagement, visibility, and measurable growth.",
     "our": "We believe that great digital solutions start with understanding our clients. Every project begins with research, collaboration, and clear communication. By combining creativity with technical expertise and data-driven strategies, we create scalable solutions built for each client’s specific goals.",
     "mission": "Our mission is to deliver reliable, functional, and scalable digital solutions that help brands stand out in competitive markets and build lasting connections with their audiences.",
@@ -102,7 +101,7 @@
     "heading": "Why Choose Us!",
     "headDesc": "Enhance your buisness through us",
     "title1": "Expert Teams",
-    "desc1": "Our team consists of highly skilled professionals with deep industry knowledge and hands-on experience, working collaboratively to deliver innovative and reliable solutions.",
+    "desc1": "Our team consists of experienced developers, designers, and marketers working collaboratively to deliver reliable solutions.",
     "title2": "Customer Satisfaction",
     "desc2": "We prioritize our clients’ needs by delivering high-quality services, maintaining transparent communication, and ensuring timely support to build long-term trust and satisfaction.",
     "title3": "Business Growth",
@@ -153,9 +152,8 @@
     "desc3": "Ongoing support, updates, and optimization to ensure long-term software reliability."
   },
   "whatWeDo": {
-    "eyebrow": "OUR EXPERTISE",
     "heading": "Everything You Need to Build Your Digital Presence.",
-    "description": "From your first website to complete digital solutions, we bring technology, creativity, and strategy together to help your business move forward.",
+    "description": "Websites, mobile applications, graphic design, video editing, and SEO built for your business requirements.",
     "whatWeOffer": "WHAT WE OFFER",
     "learnMore": "Learn More",
     "ctaHeading": "Have an Idea? Let's Make It Happen.",
@@ -189,7 +187,7 @@
       },
       "graphic-designing": {
         "title": "Graphic Designing",
-        "description": "We turn ideas into compelling visual designs that communicate your brand identity, capture attention, and leave a lasting impression.",
+        "description": "We design logos, brand identities, print collateral, and digital graphics for businesses.",
         "offerings": [
           "Logo Design",
           "Brand Identity Design",
@@ -233,14 +231,13 @@
     }
   },
   "whyLegacy": {
-    "eyebrow": "WHY LEGACY IT",
-    "heading": "Technology That Moves Your Business Forward.",
-    "description": "We believe technology should do more than solve problems. It should create opportunities, simplify operations, and help businesses grow in an increasingly digital world.",
+    "heading": "Practical Technology for Business Operations.",
+    "description": "We build software, websites, and media designed to simplify operations and support measurable business growth.",
     "cta": "Let's Work Together",
     "reasons": {
       "modern-technology": {
         "title": "Modern Technology",
-        "description": "We use modern technologies and development practices to create reliable, scalable, and durable solutions."
+        "description": "We use modern technologies and development practices to build maintainable, scalable software."
       },
       "user-centered-approach": {
         "title": "User-Centered Approach",
@@ -258,20 +255,16 @@
   },
   "aboutPage": {
     "hero": {
-      "label": "GET TO KNOW US",
       "titleStart": "We Create Digital Experiences ",
-      "titleHighlight": "That Move Businesses Forward.",
-      "description": "Legacy IT is a digital solutions company combining technology, creativity, and innovation to help businesses establish and grow their digital presence.",
-      "scroll": "Scroll to explore"
+      "titleHighlight": "Built for Real Businesses.",
+      "description": "Legacy IT designs and builds websites, mobile apps, graphic design, video editing, and SEO for businesses."
     },
     "whoWeAre": {
-      "label": "WHO WE ARE",
       "heading": "Turning Ideas Into Digital Possibilities.",
-      "p1": "At Legacy IT, we believe every business deserves the opportunity to thrive in the digital world.",
+      "p1": "At Legacy IT, we build practical websites, apps, and digital media for businesses of all sizes.",
       "p2": "We bring together modern technology, thoughtful design, and practical digital solutions to help businesses build their online presence, improve operations, and connect with their audiences.",
-      "p3": "Our focus is simple: understand your needs, create meaningful solutions, and help you move forward with confidence.",
-      "cta": "Explore Our Services",
-      "clipBadge": "26s Company Reel Attached"
+      "p3": "Our focus is straightforward: understand your requirements and deliver reliable work on schedule.",
+      "cta": "Explore Our Services"
     },
     "video": {
       "tabVideo": "Company Video",
@@ -286,15 +279,15 @@
       "missionText": "To build dependable websites, applications, and visual media that help companies conduct business online.",
       "visionLabel": "OUR VISION",
       "visionTitle": "Vision",
-      "visionText": "To become a trusted digital technology partner, helping businesses embrace innovation and build a stronger presence in an evolving digital world."
+      "visionText": "To become a trusted technology partner known for reliable web engineering, design, and measurable delivery."
     },
     "values": {
-      "heading": "What Drives Us Forward.",
+      "heading": "How We Work",
       "subheading": "Our principles shape how we think, create, collaborate, and deliver.",
       "items": {
         "innovation": {
-          "title": "Innovation",
-          "description": "We continuously explore better ways to use technology to solve real-world challenges."
+          "title": "Practical Engineering",
+          "description": "We use proven web and mobile technologies to build reliable, maintainable software."
         },
         "quality": {
           "title": "Quality",
@@ -319,15 +312,13 @@
   },
   "servicesPage": {
     "hero": {
-      "eyebrow": "WHAT WE DO",
       "titleStart": "Digital Solutions",
       "titleHighlight": "Built Around Your Vision.",
-      "description": "From creative design to software engineering, we help businesses establish their digital presence, streamline operations, and reach new clients through technology.",
+      "description": "From graphic design to software engineering, we help businesses build their online presence, streamline operations, and reach customers.",
       "primaryCta": "Discuss Your Project",
       "secondaryCta": "Explore Our Services"
     },
     "services": {
-      "eyebrow": "OUR EXPERTISE",
       "heading": "Everything You Need to Grow in the Digital World.",
       "description": "We combine technology, creativity, and strategy to deliver digital solutions that make a difference.",
       "whatIncluded": "KEY DELIVERABLES",
@@ -360,7 +351,7 @@
         },
         "graphic-designing": {
           "title": "Graphic Designing",
-          "description": "We create clear visual designs that communicate your brand identity, capture attention, and leave a lasting impression.",
+          "description": "We design logos, brand identities, print collateral, and digital graphics for businesses.",
           "offerings": [
             "Logo Design",
             "Brand Identity Design",
@@ -455,10 +446,9 @@
   },
   "contactPage": {
     "hero": {
-      "eyebrow": "GET IN TOUCH",
       "titleStart": "Let's Start a ",
       "titleHighlight": "Conversation.",
-      "description": "Have an idea, a project, or a question? We'd love to hear from you. Let's explore how Legacy IT can help bring your digital vision to life."
+      "description": "Have a project in mind or a question about our services? Send us a message and we will respond directly."
     },
     "form": {
       "heading": "Tell Us About Your Project.",
@@ -494,7 +484,6 @@
       "captchaRequired": "Please complete the security check to confirm you are not a robot."
     },
     "info": {
-      "eyebrow": "CONTACT DETAILS",
       "heading": "We're Here to Help.",
       "description": "Whether you need a new website, custom software, or simply want to discuss an idea, feel free to reach out.",
       "whatsappTitle": "WhatsApp & Phone",
@@ -503,8 +492,7 @@
       "emailSub": "Send us detailed project briefs",
       "addressTitle": "Office Address",
       "addressSub": "Lalitpur, Nepal",
-      "openMaps": "Open in Google Maps",
-      "mapBadge": "LOCATION MAP"
+      "openMaps": "Open in Google Maps"
     },
     "social": {
       "heading": "Connect With Us.",
@@ -529,7 +517,6 @@
       "processHeading": "From Concept to Successful Execution.",
       "processSubtitle": "A clear, transparent four-stage methodology that guarantees quality and peace of mind.",
       "stepPrefix": "STEP",
-      "faqsBadge": "FREQUENTLY ASKED QUESTIONS",
       "faqsHeading": "Everything You Need to Know.",
       "faqsSubtitle": "Common questions answered about our workflow, deliverables, and service engagement.",
       "readyHeading": "Ready to Start Your Project?",
@@ -540,7 +527,6 @@
     "webDevelopment": {
       "seoTitle": "Website Design & Development",
       "seoDescription": "We create modern, responsive, and high-performing websites that help businesses establish their digital presence, connect with customers, and grow online.",
-      "eyebrow": "ENGINEERING & DIGITAL PRESENCE",
       "headlineStart": "Websites That Build Trust",
       "headlineHighlight": "and Drive Growth.",
       "description": "We create modern, responsive, and high-performing websites that help businesses establish their digital presence, connect with customers, and grow online.",
@@ -564,7 +550,7 @@
       ],
       "overviewHeading": "Websites Built for Real Business Impact, Not Just Aesthetics.",
       "overviewParagraphs": [
-        "Your website is the digital storefront, primary marketing engine, and central credibility benchmark of your brand. In today's competitive landscape, visitors form an impression within milliseconds. A slow, outdated, or confusing website directly leaks leads, customers, and revenue.",
+        "Your website serves as a central credibility benchmark and primary lead channel for your business. Visitors judge speed, layout clarity, and mobile usability within seconds.",
         "At Legacy IT, we engineer web solutions that combine modern web frameworks with clean, responsive design. From corporate websites to e-commerce platforms, we build clean, maintainable, and scalable systems that support business operations.",
         "Every line of code is optimized for Core Web Vitals, organic search discoverability, and frictionless mobile usability across every device and browser."
       ],
@@ -592,7 +578,7 @@
         },
         {
           "title": "Custom Website Development",
-          "description": "Custom web applications built from scratch to meet unique business workflows, interactive calculators, or client portal needs.",
+          "description": "Custom web applications built from scratch to meet specific business workflows, interactive calculators, or client portal needs.",
           "features": [
             "React / Next.js Custom Frameworks",
             "RESTful API & Webhook Integrations",
@@ -708,13 +694,12 @@
           "answer": "Yes. We offer flexible ongoing maintenance plans covering continuous security updates, cloud backups, performance audits, uptime monitoring, and priority technical assistance."
         }
       ],
-      "ctaHeading": "Ready to Build a Website That Moves Your Business Forward?",
+      "ctaHeading": "Ready to Build Your Website?",
       "ctaDescription": "Whether you're starting fresh with your first digital presence or redesigning an existing platform, Legacy IT is ready to help."
     },
     "mobileDevelopment": {
       "seoTitle": "Mobile Application Development",
       "seoDescription": "We develop modern mobile applications that help businesses connect with customers through intuitive, reliable, and engaging digital experiences.",
-      "eyebrow": "MOBILE ENGINEERING & ECOSYSTEMS",
       "headlineStart": "Powerful Mobile Experiences,",
       "headlineHighlight": "Built for Your Users.",
       "description": "We develop modern mobile applications that help businesses connect with customers through intuitive, reliable, and engaging digital experiences.",
@@ -738,7 +723,7 @@
       ],
       "overviewHeading": "Mobile Apps That Keep Your Brand in Every Customer's Pocket.",
       "overviewParagraphs": [
-        "Modern consumers expect immediate, touch-optimized experiences wherever they are. A dedicated mobile application offers unprecedented direct engagement, instantaneous push communication, and deep hardware access that mobile websites simply cannot duplicate.",
+        "Customers expect responsive, touch-friendly mobile experiences. A dedicated mobile application provides direct engagement, push notifications, and native device capabilities that mobile browsers cannot match.",
         "At Legacy IT, we build fluid native and cross-platform mobile applications that prioritize speed, visual elegance, and rock-solid architectural stability. Whether you are launching an early-stage MVP or an enterprise consumer application, we handle the entire product lifecycle from user flows to store publication.",
         "We implement secure cloud authentication, low-latency API connections, intuitive gesture navigation, and robust offline architectures so your app performs effortlessly under any network condition."
       ],
@@ -746,7 +731,7 @@
       "deliverables": [
         {
           "title": "Android Application Development",
-          "description": "High-performance Android applications built to look and perform brilliantly across thousands of device types, screen resolutions, and OS versions.",
+          "description": "Android applications built for consistent performance across Android phones, tablets, screen resolutions, and OS versions.",
           "features": [
             "Modern Kotlin & Android SDK Standards",
             "Material 3 UI Architecture",
@@ -877,11 +862,10 @@
     },
     "graphicDesigning": {
       "seoTitle": "Graphic Designing",
-      "seoDescription": "We craft clear, professional visual designs that communicate your brand identity, capture attention, and build trust.",
-      "eyebrow": "BRAND IDENTITY & VISUAL DESIGN",
+      "seoDescription": "We design logos, brand systems, print materials, and digital graphics for businesses.",
       "headlineStart": "Creative Designs That Make",
       "headlineHighlight": "Your Brand Stand Out.",
-      "description": "We craft clear, professional visual designs that communicate your brand identity, capture attention, and build trust.",
+      "description": "We design logos, brand systems, print materials, and digital graphics for businesses.",
       "highlights": [
         {
           "value": "300 DPI",
@@ -902,7 +886,7 @@
       ],
       "overviewHeading": "Visual Design That Builds Unforgettable Brand Authority.",
       "overviewParagraphs": [
-        "Visual design is the immediate emotional bridge between your company and your prospective clients. Before someone reads a single line of your sales copy, your logo, typography, color harmony, and visual collateral have already signaled whether you are trustworthy, innovative, and premium.",
+        "Visual design shapes how prospective clients perceive your company before they read a single line of copy — from your logo and typography to your color system and print collateral.",
         "At Legacy IT, we craft cohesive visual design systems. We don't just produce isolated graphics; we build comprehensive visual identities that translate consistently from print collateral to digital advertisements and social campaigns.",
         "Every asset is delivered in full vector resolution with organized source files, exact color values, and complete commercial usage rights."
       ],
@@ -930,7 +914,7 @@
         },
         {
           "title": "Social Media Graphics",
-          "description": "High-engagement templates and graphics formatted for Instagram, LinkedIn, Facebook, and X to maintain consistent branding across feeds.",
+          "description": "Reusable templates and graphics formatted for Instagram, LinkedIn, Facebook, and X to maintain consistent branding across feeds.",
           "features": [
             "Carousel Post Templates",
             "Story & Reel Cover Graphics",
@@ -980,7 +964,7 @@
         },
         {
           "title": "Digital Advertising Creatives",
-          "description": "Click-optimized banner ads, display ads, and promotional creatives formatted for Google Display Network and Meta advertising.",
+          "description": "Banner ads, display ads, and promotional creatives sized for Google Display Network and Meta advertising.",
           "features": [
             "Standard IAB Display Ad Sizes",
             "High-Contrast Value Projections",
@@ -994,7 +978,7 @@
         {
           "number": "01",
           "title": "Strategic Brand Distinction",
-          "description": "We avoid generic templates. Every design is created from scratch to clearly communicate your business identity."
+          "description": "We don't use generic clip art. Every design is custom-built around your brand guidelines and target audience."
         },
         {
           "number": "02",
@@ -1062,7 +1046,6 @@
     "videoEditing": {
       "seoTitle": "Video Editing",
       "seoDescription": "We create engaging and professionally edited videos that tell your story, communicate your message, and help your brand connect with its audience.",
-      "eyebrow": "POST-PRODUCTION & MOTION",
       "headlineStart": "Turn Your Ideas Into",
       "headlineHighlight": "Videos Worth Watching.",
       "description": "We create engaging and professionally edited videos that tell your story, communicate your message, and help your brand connect with its audience.",
@@ -1087,7 +1070,7 @@
       "overviewHeading": "Videos Engineered to Stop the Scroll and Maximize Watch Time.",
       "overviewParagraphs": [
         "Video is undisputed as the highest-converting medium across digital marketing. However, with attention spans measured in seconds, unedited or sluggish footage loses viewers almost instantly. To win, your videos must hook audiences immediately, maintain crisp rhythmic pacing, and deliver a crystal-clear message.",
-        "At Legacy IT, we edit raw camera footage, screen captures, and creative assets into polished video deliverables. Whether you need short-form vertical Reels and TikToks, detailed YouTube videos, or corporate presentations, we handle all facets of post-production.",
+        "At Legacy IT, we edit raw camera footage, screen captures, and voiceovers into finished video assets — from vertical Reels and YouTube episodes to company introduction videos.",
         "From professional color grading and custom kinetic typography to multi-track sound design and multi-platform aspect ratio exports, we ensure your videos command attention across every screen."
       ],
       "deliverablesHeading": "What We Offer in Video Editing",
@@ -1104,7 +1087,7 @@
         },
         {
           "title": "Social Media Reels & Shorts",
-          "description": "Fast-paced vertical videos (9:16) optimized for Instagram Reels, YouTube Shorts, and TikTok with punchy captions and dynamic hooks.",
+          "description": "Short vertical videos (9:16) formatted for Instagram Reels, YouTube Shorts, and TikTok with readable captions and clean pacing.",
           "features": [
             "First 3-Second Retention Hooks",
             "Animated Stylized Captions",
@@ -1256,7 +1239,6 @@
     "digitalMarketing": {
       "seoTitle": "Digital Marketing & SEO",
       "seoDescription": "We help businesses strengthen their online presence, reach the right audience, and build meaningful connections through digital marketing and search engine optimization.",
-      "eyebrow": "SEARCH & PERFORMANCE MARKETING",
       "headlineStart": "Get Discovered. Reach Further.",
       "headlineHighlight": "Grow Faster.",
       "description": "We help businesses strengthen their online presence, reach the right audience, and build meaningful connections through digital marketing and search engine optimization.",
@@ -1441,7 +1423,6 @@
   "privacyPolicyPage": {
     "seoTitle": "Privacy Policy",
     "seoDescription": "Learn how Legacy IT collects, uses, and safeguards information when you visit our website or interact with our services.",
-    "eyebrow": "LEGAL INFORMATION",
     "title": "Privacy Policy",
     "intro": "At Legacy IT, we respect your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, and safeguard information when you visit our website or interact with our services.",
     "lastUpdated": "Last Updated: November 2026",
@@ -1569,7 +1550,6 @@
   "termsPage": {
     "seoTitle": "Terms & Conditions",
     "seoDescription": "Read the Terms & Conditions governing your use of the Legacy IT website and digital service engagements.",
-    "eyebrow": "LEGAL INFORMATION",
     "title": "Terms & Conditions",
     "intro": "Welcome to Legacy IT. By accessing or using our website, you agree to comply with these Terms & Conditions. Please read them carefully before using our website or engaging with our services.",
     "lastUpdated": "Last Updated: November 2026",
@@ -1710,5 +1690,218 @@
     "channelEmail": "Official Mail",
     "connecting": "Connecting to recipient...",
     "cancel": "Cancel"
+  },
+  "portfolioPage": {
+    "seoTitle": "Portfolio",
+    "seoDescription": "Explore Legacy IT's portfolio of interactive web demonstrations, e-commerce storefronts, mobile UI concepts, brand identities, and video production.",
+    "hero": {
+      "headline": "Websites, Storefronts, and Digital Products.",
+      "description": "Explore interactive demonstrations of the websites, online stores, and applications Legacy IT builds for businesses.",
+      "cta": "Explore Our Work"
+    },
+    "featured": {
+      "title": "Modern E-commerce Store",
+      "category": "E-commerce Website Design & Development",
+      "description": "A modern online shopping experience designed to make product discovery, browsing, and purchasing simple and enjoyable.",
+      "servicesLabel": "Services Provided",
+      "services": [
+        "Website Design",
+        "Frontend Development",
+        "Responsive Design",
+        "E-commerce UI/UX"
+      ],
+      "livePreview": "Live Preview",
+      "viewDetails": "View Project Details",
+      "desktopLabel": "Desktop Storefront",
+      "mobileLabel": "Mobile Experience",
+      "openView": "Open Live View",
+      "previewTabs": {
+        "home": "Homepage",
+        "listing": "Product Listing",
+        "detail": "Product Detail",
+        "cart": "Shopping Cart"
+      }
+    },
+    "detail": {
+      "backToPortfolio": "Back to Portfolio",
+      "overviewTitle": "Project Overview",
+      "objectivesTitle": "Project Objectives",
+      "servicesTitle": "Services Provided",
+      "highlightsTitle": "Design Highlights",
+      "techTitle": "Technology Used",
+      "previewTitle": "Desktop & Mobile Previews",
+      "desktopPreview": "Desktop Preview",
+      "mobilePreview": "Mobile Preview",
+      "livePreview": "Live Preview",
+      "startSimilar": "Start a Similar Project",
+      "notFoundTitle": "Project Not Found",
+      "notFoundDesc": "The portfolio demonstration you requested could not be found."
+    },
+    "projects": {
+      "modora-ecommerce": {
+        "title": "Modern E-commerce Store — MODORA",
+        "category": "Website Development",
+        "badge": "Interactive Live Demo",
+        "shortDesc": "Minimalist fashion & lifestyle storefront with live filtering, variant selection, persistent shopping bag, and checkout demonstration.",
+        "overview": "MODORA is a full interactive e-commerce demonstration built to showcase Legacy IT's ability to craft high-converting, editorial-grade online stores. Featuring an independent warm minimalist visual identity, visitors can browse categories, search and sort products, inspect multi-angle product details, manage quantities in a persistent shopping bag, and walk through a complete checkout flow.",
+        "objectives": [
+          "Deliver a calm, editorial browsing experience focused on product photography and clarity.",
+          "Make category filtering, price sorting, and instant search effortless on desktop and mobile.",
+          "Provide variant and quantity selection with persistent localStorage cart state.",
+          "Demonstrate a clean, distraction-free checkout flow with transparent order summaries."
+        ],
+        "services": [
+          "Website Design",
+          "Frontend Development",
+          "Responsive Design",
+          "E-commerce UI/UX"
+        ],
+        "highlights": [
+          "Editorial serif and modern sans-serif typographic pairing on warm off-white surfaces",
+          "Interactive product quick-add and live shopping bag counter across every route",
+          "Dedicated product detail views with size/color selectors and related recommendations",
+          "Fully responsive layout tuned for desktop, tablet, and mobile viewports"
+        ],
+        "technologies": [
+          "React 19",
+          "React Router",
+          "Scoped CSS & Tailwind",
+          "Context API & localStorage"
+        ]
+      },
+      "vertex-saas": {
+        "title": "Vertex Analytics & SaaS Platform",
+        "category": "Website Development",
+        "badge": "Concept Demonstration",
+        "shortDesc": "Enterprise B2B SaaS marketing experience paired with a clean telemetry workspace and interactive pricing architecture.",
+        "overview": "A concept web platform designed for software-as-a-service teams that need to explain complex workflows clearly while converting enterprise visitors. Built with modular landing sections, crisp data visualization cards, and frictionless demo booking.",
+        "objectives": [
+          "Translate technical product capabilities into clear, scannable value propositions.",
+          "Present real-time analytics previews without visual clutter.",
+          "Ensure fast, responsive navigation across marketing and documentation views."
+        ],
+        "services": [
+          "Website Design",
+          "Frontend Development",
+          "UI/UX Architecture",
+          "Responsive Optimization"
+        ],
+        "highlights": [
+          "Modular component system with high-contrast dark slate surfaces",
+          "Interactive KPI and workflow preview panels",
+          "Accessible navigation hierarchy optimized for B2B lead conversion"
+        ],
+        "technologies": [
+          "React",
+          "Tailwind CSS",
+          "Responsive Grid Architecture"
+        ]
+      },
+      "pulsepay-mobile": {
+        "title": "PulsePay Mobile Finance App",
+        "category": "Mobile Applications",
+        "badge": "Concept Demonstration",
+        "shortDesc": "Cross-platform mobile banking and expense tracking interface engineered for speed, security clarity, and daily usability.",
+        "overview": "A mobile application concept focused on making everyday money management intuitive. Designed around thumb-friendly navigation, instant balance visibility, and clean categorical spending insights.",
+        "objectives": [
+          "Reduce friction for quick peer-to-peer transfers and bill payments.",
+          "Surface weekly spending trends with clear visual hierarchy.",
+          "Maintain consistent visual polish across iOS and Android form factors."
+        ],
+        "services": [
+          "Mobile UI/UX Design",
+          "Cross-Platform App Architecture",
+          "Interactive Prototyping"
+        ],
+        "highlights": [
+          "Card carousel with instant freeze/limit controls",
+          "Color-coded spending breakdown and budget alerts",
+          "One-handed bottom navigation and clear transaction states"
+        ],
+        "technologies": [
+          "React Native",
+          "TypeScript",
+          "REST API Architecture"
+        ]
+      },
+      "nomadtrail-mobile": {
+        "title": "NomadTrail Itinerary Companion",
+        "category": "Mobile Applications",
+        "badge": "Concept Demonstration",
+        "shortDesc": "Sleek travel planning mobile app concept combining day-by-day trip timelines, saved spots, and offline boarding access.",
+        "overview": "Designed for modern travelers who want everything in one calm interface. NomadTrail organizes flights, stays, and neighborhood discoveries into a chronological timeline with quick offline access.",
+        "objectives": [
+          "Consolidate multi-stop travel itineraries into an at-a-glance mobile timeline.",
+          "Provide rapid access to tickets, maps, and booking references.",
+          "Design an inspiring yet practical mobile visual language."
+        ],
+        "services": [
+          "Mobile App Design",
+          "User Flow Mapping",
+          "Design System Creation"
+        ],
+        "highlights": [
+          "Chronological day cards with weather and transit cues",
+          "Quick-access pass wallet for flights and hotel check-ins",
+          "Curated city guide cards with saved favorites"
+        ],
+        "technologies": [
+          "Flutter",
+          "Local Offline Storage",
+          "Map SDK Integration"
+        ]
+      },
+      "solis-brand": {
+        "title": "Solis Atelier Visual Brand System",
+        "category": "Graphic Designing",
+        "badge": "Concept Demonstration",
+        "shortDesc": "Comprehensive brand identity concept encompassing bespoke typography, packaging direction, stationery, and social assets.",
+        "overview": "A complete graphic design and brand identity concept crafted for a contemporary lifestyle studio. The system establishes unmistakable recognition across print collateral, tactile packaging, and digital social campaigns.",
+        "objectives": [
+          "Create a timeless geometric monogram and wordmark with strong scalability.",
+          "Define a cohesive color and typography guide for print and digital channels.",
+          "Deliver ready-to-deploy templates for social campaigns and brand stationery."
+        ],
+        "services": [
+          "Logo & Wordmark Design",
+          "Brand Identity Guidelines",
+          "Packaging & Stationery Design",
+          "Social Media Creatives"
+        ],
+        "highlights": [
+          "Balanced primary serif wordmark paired with minimalist geometric emblem",
+          "Tactile warm neutral palette calibrated for embossed print and web",
+          "Consistent grid templates for Instagram carousels and lookbooks"
+        ]
+      },
+      "horizon-showreel": {
+        "title": "Horizon Product Launch Edit",
+        "category": "Video Editing",
+        "badge": "Concept Demonstration",
+        "shortDesc": "High-energy promotional video concept combining kinetic typography, rhythmic pacing, color grading, and crisp audio sync.",
+        "overview": "A 60-second promotional video editing concept built to demonstrate how Legacy IT turns raw product footage into a compelling launch story optimized for web hero banners and social reels.",
+        "objectives": [
+          "Hook viewer attention within the first three seconds using kinetic motion titles.",
+          "Synchronize dynamic cuts and speed ramps with an atmospheric soundtrack.",
+          "Deliver multi-aspect exports formatted for widescreen web and vertical social feeds."
+        ],
+        "services": [
+          "Promotional Video Editing",
+          "Motion Graphics & Kinetic Text",
+          "Color Grading",
+          "Audio Mixing & Sync"
+        ],
+        "highlights": [
+          "Custom animated lower-thirds and clean typographic transitions",
+          "Consistent cinematic teal-and-slate color grade across all scenes",
+          "Frame-accurate rhythm synced to beat markers for maximum retention"
+        ]
+      }
+    },
+    "cta": {
+      "headline": "Have an Idea Worth Building?",
+      "description": "Let's create something meaningful for your business. Tell us about your project and we'll help bring it to life.",
+      "button": "Start Your Project"
+    }
   }
 }

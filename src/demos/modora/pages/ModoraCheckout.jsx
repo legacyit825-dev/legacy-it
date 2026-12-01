@@ -1,0 +1,416 @@
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  LuArrowLeft,
+  LuCircleCheck,
+  LuInfo,
+  LuShieldCheck,
+  LuCreditCard,
+  LuWallet,
+  LuBanknote,
+} from "react-icons/lu";
+import { useModoraCart } from "../context/ModoraCartContext";
+
+export default function ModoraCheckout() {
+  const { items, subtotal, shipping, total, clearCart } = useModoraCart();
+
+  const [customer, setCustomer] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    address: "",
+    city: "",
+    postalCode: "",
+    country: "United States",
+  });
+  const [paymentMethod, setPaymentMethod] = useState("card-demo");
+  const [orderConfirmation, setOrderConfirmation] = useState(null);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setCustomer((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handlePlaceDemoOrder = (e) => {
+    e.preventDefault();
+    const reference = `MOD-${Math.floor(100000 + Math.random() * 900000)}`;
+    setOrderConfirmation({
+      reference,
+      customerName: customer.fullName,
+      customerEmail: customer.email,
+      totalPaid: total,
+      paymentMethod,
+      itemCount: items.reduce((acc, i) => acc + i.quantity, 0),
+    });
+    clearCart();
+  };
+
+  if (orderConfirmation) {
+    return (
+      <div className="max-w-2xl mx-auto px-4 sm:px-8 py-16 sm:py-24 modora-animate-in">
+        <div className="bg-[#F2EDE5] border border-[#DCD3C4] p-8 sm:p-12 text-center">
+          <div className="w-14 h-14 rounded-full bg-[#161513] text-[#FAF8F5] flex items-center justify-center mx-auto mb-6">
+            <LuCircleCheck className="w-7 h-7" />
+          </div>
+          <p className="text-[11px] uppercase tracking-[0.2em] text-[#8E7B62] font-semibold mb-2">
+            Demo Order Completed
+          </p>
+          <h1 className="modora-serif text-3xl sm:text-4xl font-medium text-[#161513] mb-3">
+            Thank you, {orderConfirmation.customerName}
+          </h1>
+          <p className="text-sm text-[#5E584F] leading-relaxed mb-7">
+            This is a simulated order confirmation for the{" "}
+            <strong>MODORA</strong> e-commerce storefront demonstration by Legacy IT. No
+            real payment was processed and no order was dispatched.
+          </p>
+
+          <div className="bg-[#FAF8F5] border border-[#E6DFD3] p-5 text-left text-xs space-y-2.5 mb-8">
+            <div className="flex justify-between">
+              <span className="text-[#6C665D]">Demo Reference:</span>
+              <span className="font-mono font-semibold text-[#161513]">
+                {orderConfirmation.reference}
+              </span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-[#6C665D]">Confirmation Sent To (Simulated):</span>
+              <span className="font-medium text-[#161513]">
+                {orderConfirmation.customerEmail}
+              </span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-[#6C665D]">Items Ordered:</span>
+              <span className="font-medium text-[#161513]">
+                {orderConfirmation.itemCount}
+              </span>
+            </div>
+            <div className="flex justify-between pt-2 border-t border-[#E6DFD3]">
+              <span className="text-[#6C665D]">Demo Order Total:</span>
+              <span className="font-semibold text-[#161513]">
+                ${orderConfirmation.totalPaid}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Link
+              to="/portfolio/ecommerce-demo/shop"
+              className="modora-btn-primary px-7 py-3 text-xs uppercase tracking-[0.16em] font-semibold"
+            >
+              Continue Browsing Store
+            </Link>
+            <Link
+              to="/portfolio"
+              className="modora-btn-outline px-7 py-3 text-xs uppercase tracking-[0.16em] font-medium"
+            >
+              Back to Legacy IT Portfolio
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16 modora-animate-in">
+      {/* Clear Demonstration Notice */}
+      <div className="bg-[#EFEAE2] border border-[#D4C9B8] px-5 py-4 mb-10 flex items-start gap-3">
+        <LuInfo className="w-5 h-5 text-[#8E7B62] shrink-0 mt-0.5" />
+        <div className="text-xs sm:text-sm text-[#161513]">
+          <strong className="font-semibold">Checkout Interface Demonstration Only:</strong>{" "}
+          This page illustrates MODORA&apos;s user experience and layout. Do not enter real
+          payment card credentials — no payments or real transactions are processed.
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between border-b border-[#E6DFD3] pb-6 mb-10">
+        <div>
+          <p className="text-[11px] uppercase tracking-[0.2em] text-[#8E7B62] font-medium mb-1">
+            MODORA Checkout
+          </p>
+          <h1 className="modora-serif text-3xl sm:text-4xl font-medium text-[#161513]">
+            Complete Demo Order
+          </h1>
+        </div>
+        <Link
+          to="/portfolio/ecommerce-demo/cart"
+          className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-[#6C665D] hover:text-[#161513]"
+        >
+          <LuArrowLeft className="w-3.5 h-3.5" />
+          <span>Return to Bag</span>
+        </Link>
+      </div>
+
+      {items.length === 0 ? (
+        <div className="bg-[#F2EDE5] border border-[#E6DFD3] p-12 text-center max-w-lg mx-auto">
+          <h2 className="modora-serif text-2xl font-medium text-[#161513] mb-2">
+            Your bag is currently empty
+          </h2>
+          <p className="text-sm text-[#6C665D] mb-6">
+            Add at least one piece from the catalog to preview the checkout experience.
+          </p>
+          <Link
+            to="/portfolio/ecommerce-demo/shop"
+            className="modora-btn-primary inline-block px-7 py-3 text-xs uppercase tracking-[0.16em] font-semibold"
+          >
+            Browse Catalog
+          </Link>
+        </div>
+      ) : (
+        <form
+          onSubmit={handlePlaceDemoOrder}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12"
+        >
+          {/* Left: Form Sections */}
+          <div className="lg:col-span-7 space-y-10">
+            {/* 1. Customer Information */}
+            <section>
+              <h2 className="modora-serif text-2xl font-medium text-[#161513] mb-5">
+                1. Customer Information
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="sm:col-span-2">
+                  <label className="block text-xs uppercase tracking-[0.12em] text-[#6C665D] mb-1.5">
+                    Full Name
+                  </label>
+                  <input
+                    type="text"
+                    name="fullName"
+                    required
+                    value={customer.fullName}
+                    onChange={handleChange}
+                    placeholder="Alex Morgan"
+                    className="modora-input w-full px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs uppercase tracking-[0.12em] text-[#6C665D] mb-1.5">
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    value={customer.email}
+                    onChange={handleChange}
+                    placeholder="alex@example.com"
+                    className="modora-input w-full px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs uppercase tracking-[0.12em] text-[#6C665D] mb-1.5">
+                    Phone Number
+                  </label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    required
+                    value={customer.phone}
+                    onChange={handleChange}
+                    placeholder="+1 (555) 019-2834"
+                    className="modora-input w-full px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+              </div>
+            </section>
+
+            {/* 2. Shipping Address */}
+            <section className="pt-8 border-t border-[#E6DFD3]">
+              <h2 className="modora-serif text-2xl font-medium text-[#161513] mb-5">
+                2. Shipping Address
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="sm:col-span-2">
+                  <label className="block text-xs uppercase tracking-[0.12em] text-[#6C665D] mb-1.5">
+                    Street Address
+                  </label>
+                  <input
+                    type="text"
+                    name="address"
+                    required
+                    value={customer.address}
+                    onChange={handleChange}
+                    placeholder="420 Mercer Street, Apt 4B"
+                    className="modora-input w-full px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs uppercase tracking-[0.12em] text-[#6C665D] mb-1.5">
+                    City
+                  </label>
+                  <input
+                    type="text"
+                    name="city"
+                    required
+                    value={customer.city}
+                    onChange={handleChange}
+                    placeholder="New York"
+                    className="modora-input w-full px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs uppercase tracking-[0.12em] text-[#6C665D] mb-1.5">
+                    Postal Code
+                  </label>
+                  <input
+                    type="text"
+                    name="postalCode"
+                    required
+                    value={customer.postalCode}
+                    onChange={handleChange}
+                    placeholder="10013"
+                    className="modora-input w-full px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="block text-xs uppercase tracking-[0.12em] text-[#6C665D] mb-1.5">
+                    Country / Region
+                  </label>
+                  <select
+                    name="country"
+                    value={customer.country}
+                    onChange={handleChange}
+                    className="modora-input w-full px-3.5 py-2.5 text-sm bg-white"
+                  >
+                    <option value="United States">United States</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Nepal">Nepal</option>
+                    <option value="Spain">Spain</option>
+                    <option value="Portugal">Portugal</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            {/* 3. Payment Method Selection (Demo UI Only) */}
+            <section className="pt-8 border-t border-[#E6DFD3]">
+              <h2 className="modora-serif text-2xl font-medium text-[#161513] mb-2">
+                3. Payment Method (Demo Selection)
+              </h2>
+              <p className="text-xs text-[#6C665D] mb-5">
+                Select a simulated payment option below. No card numbers or sensitive
+                financial data are collected.
+              </p>
+
+              <div className="space-y-3">
+                {[
+                  {
+                    id: "card-demo",
+                    title: "Credit / Debit Card (Simulated)",
+                    subtitle: "Demonstrates card checkout integration UI",
+                    icon: LuCreditCard,
+                  },
+                  {
+                    id: "wallet-demo",
+                    title: "Express Digital Wallet (Simulated)",
+                    subtitle: "One-tap digital wallet selection flow",
+                    icon: LuWallet,
+                  },
+                  {
+                    id: "cod-demo",
+                    title: "Cash on Delivery (Simulated)",
+                    subtitle: "Pay upon courier arrival",
+                    icon: LuBanknote,
+                  },
+                ].map((option) => {
+                  const Icon = option.icon;
+                  const active = paymentMethod === option.id;
+                  return (
+                    <label
+                      key={option.id}
+                      className={`flex items-start gap-3.5 p-4 border cursor-pointer transition-colors ${
+                        active
+                          ? "border-[#161513] bg-[#F2EDE5]"
+                          : "border-[#E6DFD3] bg-white hover:border-[#B8A68E]"
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="paymentMethod"
+                        value={option.id}
+                        checked={active}
+                        onChange={(e) => setPaymentMethod(e.target.value)}
+                        className="mt-1 accent-[#161513]"
+                      />
+                      <Icon className="w-5 h-5 text-[#161513] shrink-0 mt-0.5" />
+                      <div>
+                        <p className="text-sm font-medium text-[#161513]">
+                          {option.title}
+                        </p>
+                        <p className="text-xs text-[#6C665D]">{option.subtitle}</p>
+                      </div>
+                    </label>
+                  );
+                })}
+              </div>
+            </section>
+          </div>
+
+          {/* Right: Order Summary */}
+          <div className="lg:col-span-5">
+            <div className="bg-[#F2EDE5] border border-[#E6DFD3] p-6 sm:p-8 sticky top-24">
+              <h2 className="modora-serif text-2xl font-medium text-[#161513] mb-6">
+                Order Summary
+              </h2>
+
+              <div className="space-y-4 max-h-80 overflow-y-auto pr-1 pb-5 border-b border-[#DCD3C4]">
+                {items.map((item) => (
+                  <div key={item.cartKey} className="flex items-center gap-3.5">
+                    <div className="w-14 aspect-[3/4] bg-[#FAF8F5] shrink-0 overflow-hidden">
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium text-[#161513] truncate">
+                        {item.name}
+                      </p>
+                      <p className="text-xs text-[#6C665D]">
+                        {item.size} · {item.color} · Qty {item.quantity}
+                      </p>
+                    </div>
+                    <p className="text-sm font-medium text-[#161513] shrink-0">
+                      ${item.price * item.quantity}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="space-y-2.5 text-sm py-5 border-b border-[#DCD3C4]">
+                <div className="flex justify-between text-[#5E584F]">
+                  <span>Subtotal</span>
+                  <span className="font-medium text-[#161513]">${subtotal}</span>
+                </div>
+                <div className="flex justify-between text-[#5E584F]">
+                  <span>Shipping</span>
+                  <span className="font-medium text-[#161513]">
+                    {shipping === 0 ? "Complimentary" : `$${shipping}`}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex justify-between items-baseline py-5 text-base font-semibold text-[#161513]">
+                <span>Total</span>
+                <span>${total}</span>
+              </div>
+
+              <button
+                type="submit"
+                className="modora-btn-primary w-full py-4 px-6 text-xs uppercase tracking-[0.16em] font-semibold cursor-pointer"
+              >
+                Place Demo Order
+              </button>
+
+              <div className="mt-4 flex items-center justify-center gap-2 text-[11px] text-[#6C665D]">
+                <LuShieldCheck className="w-4 h-4 text-[#8E7B62]" />
+                <span>Simulated Demo Checkout — No Real Charge</span>
+              </div>
+            </div>
+          </div>
+        </form>
+      )}
+    </div>
+  );
+}

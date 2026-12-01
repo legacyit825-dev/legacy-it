@@ -25,7 +25,7 @@ const reasons = [
     icon: LuTerminal,
     title: "Modern Technology",
     description:
-      "We use modern technologies and development practices to create reliable, scalable, and future-ready solutions.",
+      "We use modern technologies and development practices to build maintainable, scalable software.",
   },
   {
     number: "03",
@@ -91,7 +91,7 @@ export default function Background({ title, content }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           
           {/* =========================================================================
-              LEFT COLUMN: Eyebrow, Main Heading, Supporting Text, CTA Button
+              LEFT COLUMN: Main Heading, Supporting Text, CTA Button
               ========================================================================= */}
           <div
             ref={leftAnim.ref}
@@ -102,7 +102,7 @@ export default function Background({ title, content }) {
             {/* Main Heading */}
             <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-[-0.03em] leading-[1.15] mb-6">
               <span className="bg-gradient-to-b from-white via-slate-100 to-slate-300/90 bg-clip-text text-transparent">
-                {title || t("whyLegacy.heading", "Technology That Moves Your Business Forward.")}
+                {title || t("whyLegacy.heading", "Practical Technology for Business Operations.")}
               </span>
             </h2>
 
@@ -111,21 +111,19 @@ export default function Background({ title, content }) {
               {content ||
                 t(
                   "whyLegacy.description",
-                  "We believe technology should do more than solve problems. It should create opportunities, simplify operations, and help businesses grow in an increasingly digital world."
+                  "We build software, websites, and media designed to simplify operations and support measurable business growth."
                 )}
             </p>
 
             {/* CTA Button */}
             <Link
               to="/contact"
-              className="group relative inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 shadow-[0_0_25px_rgba(56,189,248,0.3)] hover:shadow-[0_0_40px_rgba(56,189,248,0.55)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 overflow-hidden cursor-pointer"
+              className="group relative inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 cursor-pointer"
             >
               <span className="relative z-10 font-bold tracking-tight">
                 {t("whyLegacy.cta", "Let's Work Together")}
               </span>
               <LuArrowRight className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-              {/* Reflective light sweep */}
-              <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-in-out pointer-events-none" />
             </Link>
           </div>
 
@@ -143,15 +141,12 @@ export default function Background({ title, content }) {
               return (
                 <div
                   key={reason.id}
-                  className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0c1020]/65 hover:bg-[#0f152a]/90 backdrop-blur-md p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/40 hover:shadow-[0_10px_35px_rgba(6,182,212,0.1)] overflow-hidden"
+                  className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0c1020]/65 hover:bg-[#0f152a]/90 backdrop-blur-md p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/40 overflow-hidden"
                 >
-                  {/* Subtle top-right ambient glow on hover */}
-                  <div className="absolute -top-20 -right-20 w-40 h-40 rounded-full bg-cyan-500/10 group-hover:bg-cyan-500/20 blur-2xl transition-all duration-500 pointer-events-none" />
-
                   <div>
                     {/* Header: Icon & Monospace Number */}
                     <div className="flex items-center justify-between mb-5">
-                      <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-white/[0.04] border border-white/10 group-hover:border-cyan-400/30 group-hover:bg-cyan-950/40 text-cyan-400 group-hover:text-cyan-300 transition-all duration-300 shadow-[0_0_12px_rgba(6,182,212,0.08)]">
+                      <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-white/[0.04] border border-white/10 group-hover:border-cyan-400/30 group-hover:bg-cyan-950/40 text-cyan-400 group-hover:text-cyan-300 transition-all duration-300">
                         <Icon className="w-5 h-5 stroke-[1.9]" />
                       </div>
                       <span className="font-mono text-xs font-semibold tracking-widest text-slate-500 group-hover:text-cyan-400 transition-colors duration-200">
@@ -171,14 +166,6 @@ export default function Background({ title, content }) {
                         reason.description
                       )}
                     </p>
-                  </div>
-
-                  {/* Bottom Minimalist Accent Line */}
-                  <div className="mt-6 pt-4 border-t border-white/[0.05] flex items-center justify-between">
-                    <span className="text-[11px] font-mono tracking-wider text-slate-500 uppercase">
-                      LEGACY // PILLAR {reason.number}
-                    </span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-500/30 group-hover:bg-cyan-400 transition-colors" />
                   </div>
                 </div>
               );

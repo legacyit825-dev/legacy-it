@@ -64,7 +64,7 @@ const servicesList = [
     icon: LuPalette,
     title: "Graphic Designing",
     description:
-      "We transform ideas into compelling visual designs that communicate your brand identity, capture attention, and leave a lasting impression.",
+      "We design logos, brand identities, print collateral, and digital graphics for businesses.",
     offerings: [
       "Logo Design",
       "Brand Identity Design",
@@ -262,7 +262,7 @@ export default function Services() {
           <p className="text-base sm:text-lg md:text-xl text-slate-300/85 font-normal leading-relaxed max-w-2xl mx-auto mb-10">
             {t(
               "servicesPage.hero.description",
-              "From creative design to powerful software solutions, we help businesses establish their digital presence, streamline operations, and unlock new opportunities through technology."
+              "From graphic design to software engineering, we help businesses build their online presence, streamline operations, and reach customers."
             )}
           </p>
 
@@ -270,13 +270,12 @@ export default function Services() {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
             <Link
               to="/contact"
-              className="group relative inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-sm sm:text-base font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 shadow-[0_0_25px_rgba(56,189,248,0.35)] hover:shadow-[0_0_45px_rgba(56,189,248,0.6)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 overflow-hidden cursor-pointer"
+              className="group relative inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-sm sm:text-base font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 cursor-pointer"
             >
               <span className="relative z-10 font-bold tracking-tight">
                 {t("servicesPage.hero.primaryCta", "Discuss Your Project")}
               </span>
               <LuArrowRight className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-              <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-in-out pointer-events-none" />
             </Link>
 
             <button
@@ -331,11 +330,8 @@ export default function Services() {
               return (
                 <div
                   key={service.id}
-                  className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0c1020]/70 hover:bg-[#0f152a]/95 backdrop-blur-md p-7 sm:p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-cyan-500/40 hover:shadow-[0_12px_40px_rgba(6,182,212,0.12)] overflow-hidden"
+                  className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0c1020]/70 hover:bg-[#0f152a]/95 backdrop-blur-md p-7 sm:p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-cyan-500/40 overflow-hidden"
                 >
-                  {/* Subtle Top-Right Ambient Glow */}
-                  <div className="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-cyan-500/10 group-hover:bg-cyan-500/20 blur-2xl transition-all duration-500 pointer-events-none" />
-
                   <div>
                     {/* Top Row: Icon + Category Badge */}
                     <div className="flex items-center justify-between mb-6">
@@ -435,14 +431,12 @@ export default function Services() {
               return (
                 <div
                   key={r.id}
-                  className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0c1020]/65 hover:bg-[#0f152a]/90 backdrop-blur-md p-7 sm:p-8 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/40 hover:shadow-[0_10px_35px_rgba(6,182,212,0.1)] overflow-hidden"
+                  className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0c1020]/65 hover:bg-[#0f152a]/90 backdrop-blur-md p-7 sm:p-8 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/40 overflow-hidden"
                 >
-                  <div className="absolute -top-20 -right-20 w-40 h-40 rounded-full bg-cyan-500/10 group-hover:bg-cyan-500/20 blur-2xl transition-all duration-500 pointer-events-none" />
-
                   <div>
                     {/* Top row: Icon & Number */}
                     <div className="flex items-center justify-between mb-5">
-                      <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-white/[0.04] border border-white/10 group-hover:border-cyan-400/30 group-hover:bg-cyan-950/40 text-cyan-400 group-hover:text-cyan-300 transition-all duration-300 shadow-[0_0_12px_rgba(6,182,212,0.08)]">
+                      <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-white/[0.04] border border-white/10 group-hover:border-cyan-400/30 group-hover:bg-cyan-950/40 text-cyan-400 group-hover:text-cyan-300 transition-all duration-300">
                         <Icon className="w-5 h-5 stroke-[1.9]" />
                       </div>
                       <span className="font-mono text-xs font-semibold tracking-widest text-slate-500 group-hover:text-cyan-400 transition-colors duration-200">
@@ -459,14 +453,6 @@ export default function Services() {
                     <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-normal">
                       {t(`servicesPage.why.items.${r.id}.description`, r.description)}
                     </p>
-                  </div>
-
-                  {/* Minimalist Bottom Line */}
-                  <div className="mt-6 pt-4 border-t border-white/[0.05] flex items-center justify-between">
-                    <span className="text-[11px] font-mono tracking-wider text-slate-500 uppercase">
-                      PRINCIPLE // {r.number}
-                    </span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-500/30 group-hover:bg-cyan-400 transition-colors" />
                   </div>
                 </div>
               );
@@ -582,7 +568,7 @@ export default function Services() {
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <Link
                   to="/contact"
-                  className="group relative inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-sm sm:text-base font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 shadow-[0_0_25px_rgba(56,189,248,0.35)] hover:shadow-[0_0_45px_rgba(56,189,248,0.6)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 overflow-hidden cursor-pointer"
+                  className="group relative inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-sm sm:text-base font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 cursor-pointer"
                 >
                   <span className="relative z-10 font-bold tracking-tight">
                     {t(
@@ -591,7 +577,6 @@ export default function Services() {
                     )}
                   </span>
                   <LuArrowRight className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-in-out pointer-events-none" />
                 </Link>
 
                 <Link

@@ -1,0 +1,79 @@
+/* Scoped styles for the MODORA E-Commerce Demo Store.
+   All rules are isolated under .modora-root so Legacy IT dark theme never bleeds in. */
+
+.modora-root {
+  --modora-bg: #faf8f5;
+  --modora-surface: #f2ede5;
+  --modora-card: #ffffff;
+  --modora-border: #e6dfd3;
+  --modora-ink: #161513;
+  --modora-muted: #6c665d;
+  --modora-accent: #b8a68e;
+  --modora-accent-dark: #8e7b62;
+
+  background-color: var(--modora-bg);
+  color: var(--modora-ink);
+  color-scheme: light;
+  font-family: "Inter", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modora-serif {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+.modora-btn-primary {
+  background-color: var(--modora-ink);
+  color: #faf8f5;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.modora-btn-primary:hover {
+  background-color: #2f2d29;
+}
+
+.modora-btn-outline {
+  border: 1px solid var(--modora-ink);
+  color: var(--modora-ink);
+  background-color: transparent;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.modora-btn-outline:hover {
+  background-color: var(--modora-ink);
+  color: #faf8f5;
+}
+
+.modora-input {
+  background-color: #ffffff;
+  border: 1px solid var(--modora-border);
+  color: var(--modora-ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.modora-input:focus {
+  outline: none;
+  border-color: var(--modora-ink);
+  box-shadow: 0 0 0 1px var(--modora-ink);
+}
+
+.modora-input::placeholder {
+  color: #9c9489;
+}
+
+@keyframes modora-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modora-animate-in {
+  animation: modora-fade-up 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}

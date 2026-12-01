@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { HiArrowRight, HiSparkles } from "react-icons/hi2";
+import { HiArrowRight } from "react-icons/hi2";
 
 export default function Hero() {
   const { t } = useTranslation();
@@ -103,7 +103,7 @@ export default function Hero() {
           <p className="text-base sm:text-lg lg:text-xl text-slate-300/85 font-normal leading-relaxed max-w-xl mb-9">
             {t(
               "hero.support",
-              "We turn ideas into digital experiences. From stunning websites to powerful software solutions, we help businesses build their presence, grow their reach, and thrive in the digital era."
+              "We design and build websites, mobile applications, graphic assets, and digital marketing campaigns for businesses."
             )}
           </p>
 
@@ -112,14 +112,12 @@ export default function Hero() {
             {/* Primary CTA */}
             <Link
               to="/contact"
-              className="group relative inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-sm sm:text-base font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 shadow-[0_0_25px_rgba(56,189,248,0.35)] hover:shadow-[0_0_45px_rgba(56,189,248,0.6)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 overflow-hidden cursor-pointer"
+              className="group relative inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-sm sm:text-base font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 cursor-pointer"
             >
               <span className="relative z-10 font-bold tracking-tight">
                 {t("hero.primaryCta", "Let's Build Something")}
               </span>
               <HiArrowRight className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-              {/* Internal reflective sweep effect on hover */}
-              <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-in-out pointer-events-none" />
             </Link>
 
             {/* Secondary CTA */}
@@ -128,7 +126,6 @@ export default function Hero() {
               className="group inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-sm sm:text-base font-medium text-slate-200 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-cyan-500/40 backdrop-blur-md transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
             >
               <span>{t("hero.secondaryCta", "Explore Our Services")}</span>
-              <HiSparkles className="w-4 h-4 text-cyan-400 group-hover:rotate-12 transition-transform duration-300" />
             </Link>
           </div>
         </div>
@@ -145,7 +142,7 @@ export default function Hero() {
             }}
           >
             {/* Ambient Radial Halo behind the 3D geometry */}
-            <div className="absolute inset-8 rounded-full bg-gradient-to-tr from-cyan-500/20 via-sky-400/10 to-violet-600/20 blur-3xl animate-pulse-soft pointer-events-none" />
+            <div className="absolute inset-8 rounded-full bg-gradient-to-tr from-cyan-500/15 via-sky-400/10 to-violet-600/15 blur-3xl pointer-events-none" />
 
             {/* Central Precision SVG Visual: 3D Isometric Core + Connectivity Arcs */}
             <svg

@@ -28,9 +28,8 @@ export default function MobileDevelopment() {
       {/* Top Controller */}
       <div className="flex items-center justify-between pb-4 border-b border-white/[0.08] mb-6">
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
           <span className="text-xs font-mono text-slate-300">
-            iOS & Android Mobile Simulator
+            iOS &amp; Android Mobile Simulator
           </span>
         </div>
         <div className="flex items-center gap-1.5 bg-black/40 p-1 rounded-lg border border-white/10 text-xs">
@@ -198,7 +197,7 @@ export default function MobileDevelopment() {
   const overviewParagraphs = [
     t(
       "serviceDetails.mobileDevelopment.overviewParagraphs.0",
-      "Modern consumers expect immediate, touch-optimized experiences wherever they are. A dedicated mobile application offers unprecedented direct engagement, instantaneous push communication, and deep hardware access that mobile websites simply cannot duplicate."
+      "Customers expect responsive, touch-friendly mobile experiences. A dedicated mobile application provides direct engagement, push notifications, and native device capabilities that mobile browsers cannot match."
     ),
     t(
       "serviceDetails.mobileDevelopment.overviewParagraphs.1",
@@ -219,7 +218,7 @@ export default function MobileDevelopment() {
       ),
       description: t(
         "serviceDetails.mobileDevelopment.deliverables.0.description",
-        "High-performance Android applications built to look and perform brilliantly across thousands of device types, screen resolutions, and OS versions."
+        "Android applications built for consistent performance across Android phones, tablets, screen resolutions, and OS versions."
       ),
       features: [
         t(
@@ -539,10 +538,6 @@ export default function MobileDevelopment() {
       seoDescription={t(
         "serviceDetails.mobileDevelopment.seoDescription",
         "We develop modern mobile applications that help businesses connect with customers through intuitive, reliable, and engaging digital experiences."
-      )}
-      eyebrow={t(
-        "serviceDetails.mobileDevelopment.eyebrow",
-        "MOBILE ENGINEERING & ECOSYSTEMS"
       )}
       headlineStart={t(
         "serviceDetails.mobileDevelopment.headlineStart",

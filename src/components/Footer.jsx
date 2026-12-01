@@ -16,6 +16,7 @@ const companyLinks = [
   { key: "home", label: "Home", path: "/" },
   { key: "about", label: "About Us", path: "/about" },
   { key: "services", label: "Our Services", path: "/services" },
+  { key: "portfolio", label: "Portfolio", path: "/portfolio" },
   { key: "contact", label: "Contact Us", path: "/contact" },
   { key: "privacyPolicy", label: "Privacy Policy", path: "/privacy-policy" },
   { key: "termsConditions", label: "Terms & Conditions", path: "/terms-and-conditions" },
@@ -85,7 +86,7 @@ export default function Footer() {
             <p className="text-sm text-slate-400 leading-relaxed mt-5 sm:mt-6 max-w-sm">
               {t(
                 "footer.brandDescription",
-                "We build digital experiences and innovative technology solutions that help businesses grow, connect, and succeed in the digital world."
+                "We build websites, mobile applications, graphic design, video content, and SEO for businesses."
               )}
             </p>
 

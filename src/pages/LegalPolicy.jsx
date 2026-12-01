@@ -107,10 +107,9 @@ export default function LegalPolicy() {
             </p>
 
             {/* Last Updated date */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono text-slate-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
-              <span>{t("privacyPolicyPage.lastUpdated", "Last Updated: November 2026")}</span>
-            </div>
+            <p className="text-xs font-mono text-slate-400">
+              {t("privacyPolicyPage.lastUpdated", "Last Updated: November 2026")}
+            </p>
           </div>
         </section>
 

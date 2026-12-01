@@ -51,7 +51,7 @@ const services = [
     icon: LuPalette,
     title: "Graphic Designing",
     description:
-      "We transform ideas into compelling visual designs that communicate your brand identity, capture attention, and leave a lasting impression.",
+      "We design logos, brand identities, print collateral, and digital graphics for businesses.",
     offerings: [
       "Logo Design",
       "Brand Identity Design",
@@ -173,7 +173,7 @@ export default function ServiceSection() {
           <p className="text-base sm:text-lg text-slate-400 font-normal leading-relaxed max-w-2xl mx-auto">
             {t(
               "whatWeDo.description",
-              "From your first website to complete digital solutions, we bring technology, creativity, and strategy together to help your business move forward."
+              "Websites, mobile applications, graphic design, video editing, and SEO built for your business requirements."
             )}
           </p>
         </div>
@@ -192,11 +192,8 @@ export default function ServiceSection() {
             return (
               <div
                 key={service.id}
-                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0c1020]/70 hover:bg-[#0f152a]/90 backdrop-blur-md p-7 sm:p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-cyan-500/40 hover:shadow-[0_12px_40px_rgba(6,182,212,0.12)] overflow-hidden"
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0c1020]/70 hover:bg-[#0f152a]/90 backdrop-blur-md p-7 sm:p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-cyan-500/40 overflow-hidden"
               >
-                {/* Subtle Top-Right Ambient Glow on Card Hover */}
-                <div className="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-cyan-500/10 group-hover:bg-cyan-500/20 blur-2xl transition-all duration-500 pointer-events-none" />
-
                 <div>
                   {/* Service Icon */}
                   <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-white/[0.05] border border-white/10 group-hover:border-cyan-400/40 group-hover:bg-cyan-950/40 text-cyan-400 group-hover:text-cyan-300 shadow-[0_0_15px_rgba(6,182,212,0.1)] transition-all duration-300 mb-6 group-hover:scale-105">
@@ -270,12 +267,12 @@ export default function ServiceSection() {
             <span className="text-sm text-slate-300 font-medium">
               {t(
                 "whatWeDo.ctaPrompt",
-                "Need a tailored package combining multiple services?"
+                "Need a package combining multiple services?"
               )}
             </span>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 to-sky-400 hover:from-cyan-300 hover:to-sky-300 transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:scale-105 cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 to-sky-400 hover:from-cyan-300 hover:to-sky-300 transition-all hover:scale-105 cursor-pointer"
             >
               <span>{t("whatWeDo.ctaButton", "Discuss Your Project")}</span>
               <LuArrowRight className="w-3.5 h-3.5" />

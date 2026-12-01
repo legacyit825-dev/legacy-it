@@ -27,9 +27,8 @@ export default function DigitalMarketing() {
       {/* Top Header & Switcher */}
       <div className="flex items-center justify-between pb-4 border-b border-white/[0.08] mb-5">
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
           <span className="text-xs font-mono text-slate-300">
-            SEO & Growth Marketing Analytics
+            SEO &amp; Growth Marketing Analytics
           </span>
         </div>
 
@@ -123,7 +122,7 @@ export default function DigitalMarketing() {
               <div className="flex-1 bg-cyan-950/80 border-t border-cyan-500/50 rounded-t h-[60%]" />
               <div className="flex-1 bg-cyan-900/80 border-t border-cyan-400/60 rounded-t h-[72%]" />
               <div className="flex-1 bg-cyan-800/80 border-t border-cyan-300/80 rounded-t h-[86%]" />
-              <div className="flex-1 bg-gradient-to-t from-cyan-600 to-sky-400 rounded-t h-[100%] shadow-[0_0_15px_rgba(34,211,238,0.4)]" />
+              <div className="flex-1 bg-gradient-to-t from-cyan-600 to-sky-400 rounded-t h-[100%]" />
             </div>
 
             <div className="flex justify-between text-[10px] font-mono text-slate-400 pt-1 border-t border-white/[0.06]">
@@ -145,15 +144,15 @@ export default function DigitalMarketing() {
               <span>OPTIMIZATION STATUS</span>
             </div>
             <div className="flex justify-between items-center py-1">
-              <span className="text-white font-medium">Enterprise Technology Solutions</span>
+              <span className="text-white font-medium">Local Business Website</span>
               <span className="px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 font-mono text-[10px] font-bold">
-                Fully Optimized
+                Technical Audit
               </span>
             </div>
             <div className="flex justify-between items-center py-1">
-              <span className="text-white font-medium">Bespoke Software Development Agency</span>
+              <span className="text-white font-medium">Service Landing Pages</span>
               <span className="px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 font-mono text-[10px] font-bold">
-                Target Keyword Mapped
+                Keyword Structure
               </span>
             </div>
             <div className="flex justify-between items-center py-1">
@@ -608,10 +607,6 @@ export default function DigitalMarketing() {
       seoDescription={t(
         "serviceDetails.digitalMarketing.seoDescription",
         "We help businesses strengthen their online presence, reach the right audience, and build meaningful connections through digital marketing and search engine optimization."
-      )}
-      eyebrow={t(
-        "serviceDetails.digitalMarketing.eyebrow",
-        "SEARCH & PERFORMANCE MARKETING"
       )}
       headlineStart={t(
         "serviceDetails.digitalMarketing.headlineStart",

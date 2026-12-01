@@ -111,7 +111,7 @@ export const ContactSecurityProvider = ({ children }) => {
           role="dialog"
           aria-modal="true"
           aria-labelledby="security-modal-title"
-          className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md transition-opacity duration-300 animate-fadeIn"
+          className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md transition-opacity duration-300"
           onClick={(e) => {
             if (e.target === e.currentTarget && !verifying) closeGate();
           }}
@@ -132,9 +132,9 @@ export const ContactSecurityProvider = ({ children }) => {
             </button>
 
             {/* Header Icon */}
-            <div className="relative mx-auto mb-4 w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500/20 via-sky-500/10 to-blue-500/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.25)]">
+            <div className="relative mx-auto mb-4 w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500/20 via-sky-500/10 to-blue-500/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
               {verified ? (
-                <LuCircleCheck className="w-7 h-7 text-emerald-400 animate-bounce" />
+                <LuCircleCheck className="w-7 h-7 text-emerald-400" />
               ) : (
                 <LuShieldCheck className="w-7 h-7 text-cyan-400" />
               )}

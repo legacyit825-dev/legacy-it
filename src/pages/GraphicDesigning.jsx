@@ -29,9 +29,8 @@ export default function GraphicDesigning() {
       {/* Top Controls */}
       <div className="flex items-center justify-between pb-4 border-b border-white/[0.08] mb-5">
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-cyan-400" />
           <span className="text-xs font-mono text-slate-300">
-            Brand Identity & Design System
+            Brand Identity &amp; Design System
           </span>
         </div>
         <div className="flex items-center gap-1.5 bg-black/40 p-1 rounded-lg border border-white/10 text-xs">
@@ -140,8 +139,7 @@ export default function GraphicDesigning() {
             <div className="p-5 rounded-2xl bg-gradient-to-br from-[#10152e] via-[#090d1f] to-[#04060e] border border-cyan-500/25 relative overflow-hidden shadow-lg">
               <div className="flex items-center justify-between mb-3 text-xs">
                 <span className="font-bold text-white flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-cyan-400" />
-                  Instagram Feed & Story Ad
+                  Instagram Feed &amp; Story Ad
                 </span>
                 <span className="text-[10px] font-mono text-cyan-300 bg-cyan-950/60 px-2 py-0.5 rounded border border-cyan-500/20">
                   1080 x 1080 (1:1)
@@ -152,12 +150,12 @@ export default function GraphicDesigning() {
                   DESIGN ASSETS
                 </span>
                 <h5 className="text-lg font-black text-white leading-tight mb-2">
-                  Professional Brand & Marketing Graphics
+                  Professional Brand &amp; Marketing Graphics
                 </h5>
                 <p className="text-xs text-slate-300 max-w-sm mx-auto mb-4">
                   High-resolution vector assets formatted for print, digital campaigns, and social media.
                 </p>
-                <span className="inline-block px-4 py-1.5 rounded-full bg-cyan-400 text-slate-950 text-xs font-bold shadow-[0_0_15px_rgba(34,211,238,0.4)]">
+                <span className="inline-block px-4 py-1.5 rounded-full bg-cyan-400 text-slate-950 text-xs font-bold">
                   Vector Ready
                 </span>
               </div>
@@ -300,7 +298,7 @@ export default function GraphicDesigning() {
       ),
       description: t(
         "serviceDetails.graphicDesigning.deliverables.2.description",
-        "High-engagement templates and graphics tailored for Instagram, LinkedIn, Facebook, and X to maintain consistent branding across feeds."
+        "Reusable templates and graphics formatted for Instagram, LinkedIn, Facebook, and X to maintain consistent branding across feeds."
       ),
       features: [
         t(
@@ -445,7 +443,7 @@ export default function GraphicDesigning() {
       ),
       description: t(
         "serviceDetails.graphicDesigning.deliverables.7.description",
-        "Click-optimized banner ads, display ads, and promotional creatives tailored for Google Display Network and Meta advertising."
+        "Banner ads, display ads, and promotional creatives sized for Google Display Network and Meta advertising."
       ),
       features: [
         t(
@@ -478,7 +476,7 @@ export default function GraphicDesigning() {
       ),
       description: t(
         "serviceDetails.graphicDesigning.whyReasons.0.description",
-        "We don't do generic clip art. Every design is custom tailored to position your business as a leader in your sector."
+        "We don't use generic clip art. Every design is custom-built around your brand guidelines and target audience."
       ),
     },
     {
@@ -616,11 +614,7 @@ export default function GraphicDesigning() {
       seoTitle={t("serviceDetails.graphicDesigning.seoTitle", "Graphic Designing")}
       seoDescription={t(
         "serviceDetails.graphicDesigning.seoDescription",
-        "We transform ideas into compelling visual designs that communicate your brand identity, capture attention, and leave a lasting impression."
-      )}
-      eyebrow={t(
-        "serviceDetails.graphicDesigning.eyebrow",
-        "BRAND IDENTITY & VISUAL DESIGN"
+        "We design logos, brand systems, print materials, and digital graphics for businesses."
       )}
       headlineStart={t(
         "serviceDetails.graphicDesigning.headlineStart",
@@ -632,7 +626,7 @@ export default function GraphicDesigning() {
       )}
       description={t(
         "serviceDetails.graphicDesigning.description",
-        "We transform ideas into compelling visual designs that communicate your brand identity, capture attention, and leave a lasting impression."
+        "We design logos, brand systems, print materials, and digital graphics for businesses."
       )}
       heroHighlights={heroHighlights}
       overviewHeading={t(

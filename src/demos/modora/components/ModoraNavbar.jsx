@@ -1,0 +1,308 @@
+import React, { useState } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import {
+  LuSearch,
+  LuUser,
+  LuShoppingBag,
+  LuMenu,
+  LuX,
+  LuArrowLeft,
+} from "react-icons/lu";
+import { useModoraCart } from "../context/ModoraCartContext";
+
+export default function ModoraNavbar() {
+  const { itemCount } = useModoraCart();
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [accountModalOpen, setAccountModalOpen] = useState(false);
+
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    const trimmed = searchQuery.trim();
+    setSearchOpen(false);
+    setMobileMenuOpen(false);
+    if (trimmed) {
+      navigate(`/portfolio/ecommerce-demo/shop?q=${encodeURIComponent(trimmed)}`);
+    } else {
+      navigate("/portfolio/ecommerce-demo/shop");
+    }
+  };
+
+  const isFilterActive = (filterParam) => {
+    if (!location.pathname.endsWith("/shop")) return false;
+    const params = new URLSearchParams(location.search);
+    return params.get("filter") === filterParam;
+  };
+
+  const isPlainShopActive = () => {
+    if (!location.pathname.endsWith("/shop")) return false;
+    const params = new URLSearchParams(location.search);
+    return !params.get("filter");
+  };
+
+  return (
+    <>
+      {/* Top Demo Strip connecting smoothly back to Legacy IT Portfolio */}
+      <div className="bg-[#161513] text-[#FAF8F5] text-[11px] sm:text-xs tracking-wide px-4 sm:px-8 py-2 flex items-center justify-between border-b border-white/10">
+        <div className="flex items-center gap-2 truncate">
+          <span className="truncate text-[#E6DFD3]">
+            Interactive E-Commerce Demo by <strong className="font-semibold text-white">Legacy IT</strong>
+          </span>
+        </div>
+        <Link
+          to="/portfolio"
+          className="inline-flex items-center gap-1.5 text-[#FAF8F5] hover:text-[#D6CBB8] transition-colors shrink-0 font-medium"
+        >
+          <LuArrowLeft className="w-3.5 h-3.5" />
+          <span>Back to Portfolio</span>
+        </Link>
+      </div>
+
+      {/* Main MODORA Header */}
+      <header className="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E6DFD3]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+          {/* Mobile Menu Trigger */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label="Toggle navigation"
+            className="lg:hidden p-2 -ml-2 text-[#161513] hover:text-[#6C665D] transition-colors cursor-pointer"
+          >
+            {mobileMenuOpen ? <LuX className="w-5 h-5" /> : <LuMenu className="w-5 h-5" />}
+          </button>
+
+          {/* Left Desktop Links */}
+          <nav className="hidden lg:flex items-center gap-7 text-[13px] tracking-[0.06em] uppercase font-medium">
+            <NavLink
+              to="/portfolio/ecommerce-demo"
+              end
+              className={({ isActive }) =>
+                `py-1 transition-colors ${
+                  isActive
+                    ? "text-[#161513] border-b border-[#161513]"
+                    : "text-[#6C665D] hover:text-[#161513]"
+                }`
+              }
+            >
+              Home
+            </NavLink>
+            <Link
+              to="/portfolio/ecommerce-demo/shop"
+              className={`py-1 transition-colors ${
+                isPlainShopActive()
+                  ? "text-[#161513] border-b border-[#161513]"
+                  : "text-[#6C665D] hover:text-[#161513]"
+              }`}
+            >
+              Shop
+            </Link>
+            <Link
+              to="/portfolio/ecommerce-demo/shop?filter=new"
+              className={`py-1 transition-colors ${
+                isFilterActive("new")
+                  ? "text-[#161513] border-b border-[#161513]"
+                  : "text-[#6C665D] hover:text-[#161513]"
+              }`}
+            >
+              New Arrivals
+            </Link>
+            <Link
+              to="/portfolio/ecommerce-demo/shop?filter=featured"
+              className={`py-1 transition-colors ${
+                isFilterActive("featured")
+                  ? "text-[#161513] border-b border-[#161513]"
+                  : "text-[#6C665D] hover:text-[#161513]"
+              }`}
+            >
+              Collections
+            </Link>
+          </nav>
+
+          {/* Center Brand Wordmark */}
+          <Link
+            to="/portfolio/ecommerce-demo"
+            className="modora-serif text-2xl sm:text-3xl font-semibold tracking-[0.18em] text-[#161513] select-none"
+          >
+            MODORA
+          </Link>
+
+          {/* Right Utility Actions */}
+          <div className="flex items-center gap-3 sm:gap-5">
+            <button
+              type="button"
+              onClick={() => setSearchOpen((prev) => !prev)}
+              aria-label="Search store"
+              className="p-2 text-[#161513] hover:text-[#6C665D] transition-colors cursor-pointer"
+            >
+              <LuSearch className="w-[18px] h-[18px]" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setAccountModalOpen(true)}
+              aria-label="Demo account"
+              className="hidden sm:inline-flex p-2 text-[#161513] hover:text-[#6C665D] transition-colors cursor-pointer"
+            >
+              <LuUser className="w-[18px] h-[18px]" />
+            </button>
+
+            <Link
+              to="/portfolio/ecommerce-demo/cart"
+              aria-label="Shopping bag"
+              className="relative inline-flex items-center gap-1.5 p-2 text-[#161513] hover:text-[#6C665D] transition-colors"
+            >
+              <LuShoppingBag className="w-[18px] h-[18px]" />
+              <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#161513] text-[#FAF8F5] text-[10px] font-semibold">
+                {itemCount}
+              </span>
+            </Link>
+          </div>
+        </div>
+
+        {/* Expandable Search Bar */}
+        {searchOpen && (
+          <div className="border-t border-[#E6DFD3] bg-[#F5F1EB] px-4 sm:px-8 py-3.5">
+            <form
+              onSubmit={handleSearchSubmit}
+              className="max-w-3xl mx-auto flex items-center gap-3"
+            >
+              <LuSearch className="w-4 h-4 text-[#6C665D] shrink-0" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search coats, cashmere, footwear, ceramics..."
+                autoFocus
+                className="w-full bg-transparent text-sm text-[#161513] placeholder:text-[#8C8478] focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="modora-btn-primary px-4 py-1.5 text-xs uppercase tracking-wider font-medium cursor-pointer shrink-0"
+              >
+                Search
+              </button>
+              <button
+                type="button"
+                onClick={() => setSearchOpen(false)}
+                aria-label="Close search"
+                className="p-1 text-[#6C665D] hover:text-[#161513] cursor-pointer"
+              >
+                <LuX className="w-4 h-4" />
+              </button>
+            </form>
+          </div>
+        )}
+
+        {/* Mobile Drawer */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden border-t border-[#E6DFD3] bg-[#FAF8F5] px-6 py-6 space-y-4">
+            <nav className="flex flex-col space-y-3 text-sm uppercase tracking-[0.08em] font-medium">
+              <Link
+                to="/portfolio/ecommerce-demo"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1.5 text-[#161513]"
+              >
+                Home
+              </Link>
+              <Link
+                to="/portfolio/ecommerce-demo/shop"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1.5 text-[#161513]"
+              >
+                Shop All
+              </Link>
+              <Link
+                to="/portfolio/ecommerce-demo/shop?filter=new"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1.5 text-[#6C665D]"
+              >
+                New Arrivals
+              </Link>
+              <Link
+                to="/portfolio/ecommerce-demo/shop?filter=featured"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1.5 text-[#6C665D]"
+              >
+                Collections
+              </Link>
+              <Link
+                to="/portfolio/ecommerce-demo/cart"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1.5 text-[#161513] flex items-center justify-between pt-3 border-t border-[#E6DFD3]"
+              >
+                <span>Shopping Bag</span>
+                <span>({itemCount})</span>
+              </Link>
+            </nav>
+          </div>
+        )}
+      </header>
+
+      {/* Minimalist Demo Account Modal */}
+      {accountModalOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setAccountModalOpen(false)}
+        >
+          <div
+            className="bg-[#FAF8F5] border border-[#E6DFD3] max-w-md w-full p-7 sm:p-8 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between mb-4">
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-[#8E7B62] font-medium">
+                  Customer Portal Preview
+                </p>
+                <h3 className="modora-serif text-2xl font-semibold text-[#161513] mt-1">
+                  MODORA Account
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAccountModalOpen(false)}
+                aria-label="Close account modal"
+                className="p-1 text-[#6C665D] hover:text-[#161513] cursor-pointer"
+              >
+                <LuX className="w-5 h-5" />
+              </button>
+            </div>
+            <p className="text-sm text-[#6C665D] leading-relaxed mb-5">
+              You are browsing the interactive <strong>MODORA</strong> storefront demonstration
+              designed by Legacy IT. Shopping bag items are saved automatically in your browser.
+            </p>
+            <div className="bg-[#F2EDE5] border border-[#E6DFD3] p-4 mb-6 text-xs text-[#161513] space-y-1.5">
+              <div className="flex justify-between">
+                <span className="text-[#6C665D]">Session Mode:</span>
+                <span className="font-medium">Guest Demonstration</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#6C665D]">Items in Bag:</span>
+                <span className="font-medium">{itemCount}</span>
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <Link
+                to="/portfolio/ecommerce-demo/shop"
+                onClick={() => setAccountModalOpen(false)}
+                className="modora-btn-primary flex-1 py-2.5 text-center text-xs uppercase tracking-wider font-medium"
+              >
+                Continue Shopping
+              </Link>
+              <Link
+                to="/portfolio/ecommerce-demo/cart"
+                onClick={() => setAccountModalOpen(false)}
+                className="modora-btn-outline flex-1 py-2.5 text-center text-xs uppercase tracking-wider font-medium"
+              >
+                View Bag
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

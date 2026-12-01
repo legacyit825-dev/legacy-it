@@ -18,9 +18,9 @@ const values = [
     number: "01",
     id: "innovation",
     icon: LuLightbulb,
-    title: "Innovation",
+    title: "Practical Engineering",
     description:
-      "We continuously explore better ways to use technology to solve real-world challenges.",
+      "We use proven web and mobile technologies to build reliable, maintainable software.",
   },
   {
     number: "02",
@@ -114,31 +114,21 @@ export default function AboutContent() {
                 "We Create Digital Experiences"
               )}
             </span>
-            <span className="block mt-1 sm:mt-2 bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-400 bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(56,189,248,0.25)]">
+            <span className="block mt-1 sm:mt-2 bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-400 bg-clip-text text-transparent">
               {t(
                 "aboutPage.hero.titleHighlight",
-                "That Move Businesses Forward."
+                "Built for Real Businesses."
               )}
             </span>
           </h1>
 
           {/* Supporting Description */}
-          <p className="text-base sm:text-lg md:text-xl text-slate-300/85 font-normal leading-relaxed max-w-2xl mx-auto mb-10">
+          <p className="text-base sm:text-lg md:text-xl text-slate-300/85 font-normal leading-relaxed max-w-2xl mx-auto">
             {t(
               "aboutPage.hero.description",
-              "Legacy IT is a digital solutions company combining technology, creativity, and innovation to help businesses establish and grow their digital presence."
+              "Legacy IT designs and builds websites, mobile apps, graphic design, video editing, and SEO for businesses."
             )}
           </p>
-
-          {/* Subtle Decorative Scroll Indicator */}
-          <div className="flex flex-col items-center gap-2 text-slate-500 pt-2">
-            <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-400">
-              {t("aboutPage.hero.scroll", "Scroll to explore")}
-            </span>
-            <div className="w-5 h-8 rounded-full border border-white/15 flex items-start justify-center p-1">
-              <span className="w-1 h-2 rounded-full bg-cyan-400 animate-bounce mt-1" />
-            </div>
-          </div>
         </div>
       </section>
 
@@ -171,7 +161,7 @@ export default function AboutContent() {
                 <p>
                   {t(
                     "aboutPage.whoWeAre.p1",
-                    "At Legacy IT, we believe every business deserves the opportunity to thrive in the digital world."
+                    "At Legacy IT, we build practical websites, apps, and digital media for businesses of all sizes."
                   )}
                 </p>
                 <p>
@@ -183,7 +173,7 @@ export default function AboutContent() {
                 <p className="text-slate-400">
                   {t(
                     "aboutPage.whoWeAre.p3",
-                    "Our focus is simple: understand your needs, create meaningful solutions, and help you move forward with confidence."
+                    "Our focus is straightforward: understand your requirements and deliver reliable work on schedule."
                   )}
                 </p>
               </div>
@@ -222,11 +212,9 @@ export default function AboutContent() {
             }`}
           >
             {/* MISSION BLOCK */}
-            <div className="group relative rounded-2xl border border-white/[0.08] bg-[#0c1020]/60 hover:bg-[#0f152a]/85 backdrop-blur-md p-8 sm:p-10 transition-all duration-300 hover:border-cyan-500/40 hover:-translate-y-1 hover:shadow-[0_12px_35px_rgba(6,182,212,0.1)] flex flex-col justify-between overflow-hidden">
-              <div className="absolute -top-20 -right-20 w-40 h-40 rounded-full bg-cyan-500/10 group-hover:bg-cyan-500/20 blur-2xl transition-all duration-500 pointer-events-none" />
-
+            <div className="group relative rounded-2xl border border-white/[0.08] bg-[#0c1020]/60 hover:bg-[#0f152a]/85 backdrop-blur-md p-8 sm:p-10 transition-all duration-300 hover:border-cyan-500/40 hover:-translate-y-1 flex flex-col justify-between overflow-hidden">
               <div>
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-white/[0.04] border border-white/10 group-hover:border-cyan-400/30 group-hover:bg-cyan-950/40 text-cyan-400 transition-all duration-300 shadow-[0_0_15px_rgba(6,182,212,0.1)] mb-6">
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-white/[0.04] border border-white/10 group-hover:border-cyan-400/30 group-hover:bg-cyan-950/40 text-cyan-400 transition-all duration-300 mb-6">
                   <LuTarget className="w-6 h-6 stroke-[1.8]" />
                 </div>
 
@@ -248,11 +236,9 @@ export default function AboutContent() {
             </div>
 
             {/* VISION BLOCK */}
-            <div className="group relative rounded-2xl border border-white/[0.08] bg-[#0c1020]/60 hover:bg-[#0f152a]/85 backdrop-blur-md p-8 sm:p-10 transition-all duration-300 hover:border-cyan-500/40 hover:-translate-y-1 hover:shadow-[0_12px_35px_rgba(6,182,212,0.1)] flex flex-col justify-between overflow-hidden">
-              <div className="absolute -top-20 -right-20 w-40 h-40 rounded-full bg-blue-500/10 group-hover:bg-blue-500/20 blur-2xl transition-all duration-500 pointer-events-none" />
-
+            <div className="group relative rounded-2xl border border-white/[0.08] bg-[#0c1020]/60 hover:bg-[#0f152a]/85 backdrop-blur-md p-8 sm:p-10 transition-all duration-300 hover:border-cyan-500/40 hover:-translate-y-1 flex flex-col justify-between overflow-hidden">
               <div>
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-white/[0.04] border border-white/10 group-hover:border-cyan-400/30 group-hover:bg-cyan-950/40 text-cyan-400 transition-all duration-300 shadow-[0_0_15px_rgba(6,182,212,0.1)] mb-6">
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-white/[0.04] border border-white/10 group-hover:border-cyan-400/30 group-hover:bg-cyan-950/40 text-cyan-400 transition-all duration-300 mb-6">
                   <LuEye className="w-6 h-6 stroke-[1.8]" />
                 </div>
 
@@ -267,7 +253,7 @@ export default function AboutContent() {
                 <p className="text-base sm:text-lg text-slate-300/85 font-normal leading-relaxed">
                   {t(
                     "aboutPage.missionVision.visionText",
-                    "To become a trusted digital technology partner, helping businesses build a stronger presence in an evolving digital world."
+                    "To become a trusted technology partner known for reliable web engineering, design, and measurable delivery."
                   )}
                 </p>
               </div>
@@ -288,7 +274,7 @@ export default function AboutContent() {
           <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.03em] leading-[1.14] mb-5">
               <span className="bg-gradient-to-b from-white via-slate-100 to-slate-300/90 bg-clip-text text-transparent">
-                {t("aboutPage.values.heading", "What Drives Us Forward.")}
+                {t("aboutPage.values.heading", "How We Work")}
               </span>
             </h2>
             <p className="text-base sm:text-lg text-slate-400 font-normal leading-relaxed max-w-xl mx-auto">
@@ -311,13 +297,11 @@ export default function AboutContent() {
               return (
                 <div
                   key={val.id}
-                  className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0c1020]/60 hover:bg-[#0f152a]/90 backdrop-blur-md p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/40 hover:shadow-[0_10px_35px_rgba(6,182,212,0.1)] overflow-hidden"
+                  className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0c1020]/60 hover:bg-[#0f152a]/90 backdrop-blur-md p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/40 overflow-hidden"
                 >
-                  <div className="absolute -top-20 -right-20 w-36 h-36 rounded-full bg-cyan-500/10 group-hover:bg-cyan-500/20 blur-2xl transition-all duration-500 pointer-events-none" />
-
                   <div>
                     <div className="flex items-center justify-between mb-5">
-                      <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-white/[0.04] border border-white/10 group-hover:border-cyan-400/30 group-hover:bg-cyan-950/40 text-cyan-400 transition-all duration-300 shadow-[0_0_12px_rgba(6,182,212,0.08)]">
+                      <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-white/[0.04] border border-white/10 group-hover:border-cyan-400/30 group-hover:bg-cyan-950/40 text-cyan-400 transition-all duration-300">
                         <Icon className="w-5 h-5 stroke-[1.9]" />
                       </div>
                       <span className="font-mono text-xs font-semibold tracking-widest text-slate-500 group-hover:text-cyan-400 transition-colors duration-200">
@@ -378,13 +362,12 @@ export default function AboutContent() {
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <Link
                   to="/contact"
-                  className="group relative inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-sm sm:text-base font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 shadow-[0_0_25px_rgba(56,189,248,0.35)] hover:shadow-[0_0_45px_rgba(56,189,248,0.6)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 overflow-hidden cursor-pointer"
+                  className="group relative inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-sm sm:text-base font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 cursor-pointer"
                 >
                   <span className="relative z-10 font-bold tracking-tight">
                     {t("aboutPage.cta.primaryBtn", "Start a Conversation")}
                   </span>
                   <LuArrowRight className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-in-out pointer-events-none" />
                 </Link>
 
                 <Link
