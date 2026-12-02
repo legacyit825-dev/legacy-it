@@ -391,7 +391,275 @@ export function ModoraShowcaseMockup() {
 }
 
 /* ============================================================================
-   2. GENERIC CARD & DETAIL DEVICE PREVIEW FOR ALL PORTFOLIO CATEGORIES
+   2. FEATURED SAAS LANDING PAGE INTERACTIVE DESKTOP + MOBILE SHOWCASE (NEXORA)
+   ============================================================================ */
+export function NexoraShowcaseMockup() {
+  const { t } = useTranslation();
+  const [activeView, setActiveView] = useState("hero");
+
+  const tabs = [
+    {
+      id: "hero",
+      label: t("portfolioPage.saasFeatured.previewTabs.hero", "Hero & Dashboard"),
+    },
+    {
+      id: "showcase",
+      label: t("portfolioPage.saasFeatured.previewTabs.showcase", "Workspace Views"),
+    },
+    {
+      id: "pricing",
+      label: t("portfolioPage.saasFeatured.previewTabs.pricing", "Sample Pricing"),
+    },
+  ];
+
+  return (
+    <div className="space-y-5">
+      {/* Interactive View Switcher */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-xl bg-white/[0.04] border border-white/10">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveView(tab.id)}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+                activeView === tab.id
+                  ? "bg-cyan-400 text-slate-950 font-semibold shadow-sm"
+                  : "text-slate-300 hover:text-white hover:bg-white/[0.05]"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <Link
+          to="/portfolio/saas-demo"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
+        >
+          <span>{t("portfolioPage.featured.openView", "Open Live View")}</span>
+          <LuArrowUpRight className="w-3.5 h-3.5" />
+        </Link>
+      </div>
+
+      {/* Desktop + Overlapping Mobile Mockup Stage */}
+      <div className="relative pb-6 lg:pb-8 lg:pr-10">
+        {/* DESKTOP BROWSER MOCKUP */}
+        <div className="rounded-2xl border border-white/15 bg-[#0e1424] shadow-[0_25px_70px_rgba(0,0,0,0.65)] overflow-hidden">
+          <div className="px-4 py-2.5 bg-[#0a0f1d] border-b border-white/10 flex items-center justify-between">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-rose-400/80" />
+              <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
+            </div>
+            <div className="px-3 py-1 rounded-md bg-white/[0.05] text-[10px] font-mono text-slate-400 truncate max-w-[220px] sm:max-w-xs">
+              nexora-saas.demo/
+            </div>
+            <span className="text-[10px] font-mono text-cyan-400/80 hidden sm:inline">
+              {t("portfolioPage.saasFeatured.desktopLabel", "Desktop SaaS Landing")}
+            </span>
+          </div>
+
+          {/* Scoped Clean Light NEXORA Screen */}
+          <div className="bg-white text-slate-900 min-h-[340px] sm:min-h-[390px] flex flex-col">
+            {/* Mini NEXORA Navbar */}
+            <div className="px-4 sm:px-6 h-11 border-b border-slate-200 flex items-center justify-between text-[10px]">
+              <div className="flex items-center gap-1.5 font-extrabold tracking-tight text-slate-900">
+                <span className="w-4 h-4 rounded bg-indigo-600 text-white flex items-center justify-center text-[9px]">
+                  N
+                </span>
+                <span>NEXORA</span>
+              </div>
+              <div className="hidden sm:flex items-center gap-3 text-slate-500 font-medium">
+                <span>Product</span>
+                <span>Features</span>
+                <span>Pricing</span>
+              </div>
+              <span className="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-semibold text-[9px]">
+                Start Free Trial
+              </span>
+            </div>
+
+            {activeView === "hero" && (
+              <div className="p-4 sm:p-5 flex-1 bg-gradient-to-b from-slate-50 to-white space-y-4">
+                <div className="text-center max-w-md mx-auto space-y-1.5">
+                  <p className="text-[8px] font-semibold uppercase tracking-widest text-indigo-600">
+                    Work Smarter. Build Faster. Grow Better.
+                  </p>
+                  <h4 className="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
+                    Everything Your Team Needs to Work Smarter.
+                  </h4>
+                  <div className="flex justify-center gap-2 pt-1">
+                    <span className="px-3 py-1 rounded-lg bg-indigo-600 text-white text-[9px] font-semibold">
+                      Start Free Trial
+                    </span>
+                    <span className="px-3 py-1 rounded-lg border border-slate-200 text-slate-700 text-[9px] font-semibold">
+                      Explore Features
+                    </span>
+                  </div>
+                </div>
+
+                {/* Mini Dashboard Card */}
+                <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-xs grid grid-cols-12 gap-2.5">
+                  <div className="col-span-3 bg-slate-50 rounded-lg p-2 space-y-1.5 text-[8px] text-slate-600">
+                    <div className="px-1.5 py-1 rounded bg-indigo-600 text-white font-semibold">
+                      Overview
+                    </div>
+                    <div className="px-1.5 py-0.5">Projects</div>
+                    <div className="px-1.5 py-0.5">Analytics</div>
+                    <div className="px-1.5 py-0.5">Team</div>
+                  </div>
+                  <div className="col-span-9 space-y-2">
+                    <div className="grid grid-cols-3 gap-1.5">
+                      {[
+                        { l: "Projects", v: "14" },
+                        { l: "Tasks Done", v: "128" },
+                        { l: "Velocity", v: "+18%" },
+                      ].map((k) => (
+                        <div key={k.l} className="bg-slate-50 border border-slate-100 rounded p-1.5">
+                          <p className="text-[7px] text-slate-500">{k.l}</p>
+                          <p className="text-[11px] font-bold text-slate-900">{k.v}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="h-16 bg-slate-50 border border-slate-100 rounded p-2 flex items-end gap-1.5">
+                      {[45, 65, 55, 80, 72, 92].map((h, idx) => (
+                        <div
+                          key={idx}
+                          className="flex-1 rounded-t bg-gradient-to-t from-indigo-600 to-violet-400"
+                          style={{ height: `${h}%` }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {activeView === "showcase" && (
+              <div className="p-4 sm:p-5 flex-1 bg-slate-50 space-y-3">
+                <div className="flex items-center justify-between">
+                  <p className="text-xs font-bold text-slate-900">
+                    Workspace &amp; Kanban Roadmap
+                  </p>
+                  <span className="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[9px] font-semibold">
+                    3 Modules
+                  </span>
+                </div>
+                <div className="grid grid-cols-3 gap-2.5">
+                  {[
+                    { col: "Planned", item: "Onboarding Checklist", tag: "Design" },
+                    { col: "In Progress", item: "Analytics CSV Export", tag: "Frontend" },
+                    { col: "Completed", item: "Workspace Search", tag: "UI/UX" },
+                  ].map((c) => (
+                    <div key={c.col} className="bg-white border border-slate-200 rounded-lg p-2.5 space-y-2">
+                      <p className="text-[9px] font-bold text-slate-700 border-b border-slate-100 pb-1">
+                        {c.col}
+                      </p>
+                      <div className="bg-slate-50 border border-slate-100 rounded p-2 space-y-1">
+                        <p className="text-[9px] font-semibold text-slate-900">{c.item}</p>
+                        <span className="inline-block px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[8px]">
+                          {c.tag}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {activeView === "pricing" && (
+              <div className="p-4 sm:p-5 flex-1 bg-slate-50 space-y-3">
+                <div className="text-center">
+                  <p className="text-xs font-bold text-slate-900">
+                    Sample SaaS Pricing Tiers
+                  </p>
+                  <p className="text-[9px] text-slate-500">
+                    Monthly / Yearly billing toggle
+                  </p>
+                </div>
+                <div className="grid grid-cols-3 gap-2.5">
+                  {[
+                    { name: "Starter", price: "Free", highlight: false },
+                    { name: "Professional", price: "$19/mo", highlight: true },
+                    { name: "Business", price: "$49/mo", highlight: false },
+                  ].map((plan) => (
+                    <div
+                      key={plan.name}
+                      className={`rounded-xl bg-white p-3 space-y-2 ${
+                        plan.highlight
+                          ? "border-2 border-indigo-600 shadow-sm"
+                          : "border border-slate-200"
+                      }`}
+                    >
+                      <p className="text-[10px] font-bold text-slate-900">{plan.name}</p>
+                      <p className="text-sm font-extrabold text-indigo-600">{plan.price}</p>
+                      <div className="h-1.5 w-3/4 bg-slate-100 rounded" />
+                      <div className="h-1.5 w-1/2 bg-slate-100 rounded" />
+                      <div
+                        className={`text-center py-1 rounded text-[8px] font-semibold ${
+                          plan.highlight
+                            ? "bg-indigo-600 text-white"
+                            : "bg-slate-900 text-white"
+                        }`}
+                      >
+                        Select
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* MOBILE WEBSITE MOCKUP */}
+        <div className="mt-5 lg:mt-0 lg:absolute lg:-bottom-2 lg:right-0 w-48 sm:w-52 mx-auto lg:mx-0 rounded-[24px] border-[3px] border-slate-700/90 bg-[#0b101d] p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.75)]">
+          <div className="w-12 h-1 bg-slate-700 rounded-full mx-auto mb-1.5" />
+          <div className="rounded-[18px] overflow-hidden bg-white text-slate-900">
+            <div className="px-3 py-2 border-b border-slate-200 flex items-center justify-between">
+              <span className="text-[10px] font-extrabold text-slate-900">NEXORA</span>
+              <span className="px-1.5 py-0.5 rounded bg-indigo-600 text-white text-[8px] font-semibold">
+                Trial
+              </span>
+            </div>
+            {activeView === "pricing" ? (
+              <div className="p-2.5 space-y-2">
+                <p className="text-[9px] font-bold text-slate-900">Professional</p>
+                <p className="text-sm font-extrabold text-indigo-600">$19/mo</p>
+                <div className="bg-indigo-600 text-white text-center py-1.5 rounded text-[8px] font-semibold">
+                  Start Free Trial
+                </div>
+              </div>
+            ) : (
+              <div className="p-2.5 space-y-2">
+                <p className="text-[10px] font-extrabold leading-tight text-slate-900">
+                  Work Smarter Together.
+                </p>
+                <div className="grid grid-cols-2 gap-1.5">
+                  <div className="bg-slate-50 border border-slate-200 rounded p-1.5">
+                    <p className="text-[7px] text-slate-500">Projects</p>
+                    <p className="text-[10px] font-bold">14</p>
+                  </div>
+                  <div className="bg-slate-50 border border-slate-200 rounded p-1.5">
+                    <p className="text-[7px] text-slate-500">Velocity</p>
+                    <p className="text-[10px] font-bold text-indigo-600">+18%</p>
+                  </div>
+                </div>
+                <div className="bg-indigo-600 text-white text-center py-1.5 rounded text-[8px] font-semibold">
+                  Explore Features
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================================
+   3. GENERIC CARD & DETAIL DEVICE PREVIEW FOR ALL PORTFOLIO CATEGORIES
    ============================================================================ */
 export function ProjectDevicePreview({ previewType, variant = "card" }) {
   const isDetail = variant === "detail";

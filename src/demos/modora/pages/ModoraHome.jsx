@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { LuArrowRight, LuCheck } from "react-icons/lu";
 import {
   modoraCategories,
@@ -9,6 +10,7 @@ import {
 import ModoraProductCard from "../components/ModoraProductCard";
 
 export default function ModoraHome() {
+  const { t } = useTranslation();
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterDone, setNewsletterDone] = useState(false);
 
@@ -44,27 +46,30 @@ export default function ModoraHome() {
         <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 py-16 sm:py-24">
           <div className="max-w-xl text-[#FAF8F5] modora-animate-in">
             <p className="text-[11px] sm:text-xs uppercase tracking-[0.24em] text-[#E6DFD3] mb-4 font-medium">
-              MODORA — AUTUMN / WINTER EDITION
+              {t("modoraDemo.home.heroEyebrow", "MODORA — AUTUMN / WINTER EDITION")}
             </p>
             <h1 className="modora-serif text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.08] tracking-tight mb-5">
-              Everyday Essentials. Elevated.
+              {t("modoraDemo.home.heroTitle", "Everyday Essentials. Elevated.")}
             </h1>
             <p className="text-sm sm:text-base text-[#FAF8F5]/90 leading-relaxed max-w-md mb-8 font-light">
-              Discover thoughtfully selected pieces designed for modern living.
+              {t(
+                "modoraDemo.home.heroDesc",
+                "Discover thoughtfully selected pieces designed for modern living."
+              )}
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <Link
                 to="/portfolio/ecommerce-demo/shop"
                 className="inline-flex items-center gap-2.5 bg-[#FAF8F5] text-[#161513] hover:bg-[#EFEAE2] px-7 py-3.5 text-xs uppercase tracking-[0.16em] font-semibold transition-colors"
               >
-                <span>Shop Collection</span>
+                <span>{t("modoraDemo.home.shopCollection", "Shop Collection")}</span>
                 <LuArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/portfolio/ecommerce-demo/shop?filter=new"
                 className="inline-flex items-center gap-2 border border-[#FAF8F5]/70 text-[#FAF8F5] hover:bg-[#FAF8F5]/15 px-6 py-3.5 text-xs uppercase tracking-[0.16em] font-medium transition-colors"
               >
-                <span>New Arrivals</span>
+                <span>{t("modoraDemo.home.newArrivals", "New Arrivals")}</span>
               </Link>
             </div>
           </div>
@@ -78,50 +83,57 @@ export default function ModoraHome() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
           <div>
             <p className="text-[11px] uppercase tracking-[0.2em] text-[#8E7B62] font-medium mb-2">
-              Curated Departments
+              {t("modoraDemo.home.catEyebrow", "Curated Departments")}
             </p>
             <h2 className="modora-serif text-3xl sm:text-4xl font-medium text-[#161513]">
-              Shop by Category
+              {t("modoraDemo.home.catHeading", "Shop by Category")}
             </h2>
           </div>
           <Link
             to="/portfolio/ecommerce-demo/shop"
             className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] font-medium text-[#161513] hover:text-[#6C665D] border-b border-[#161513] pb-0.5 self-start sm:self-auto"
           >
-            <span>Explore All</span>
+            <span>{t("modoraDemo.home.exploreAll", "Explore All")}</span>
             <LuArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {modoraCategories.map((cat) => (
-            <Link
-              key={cat.id}
-              to={`/portfolio/ecommerce-demo/shop?category=${encodeURIComponent(cat.id)}`}
-              className="group block"
-            >
-              <div className="relative aspect-[3/4] bg-[#F2EDE5] overflow-hidden mb-3.5">
-                <img
-                  src={cat.image}
-                  alt={cat.label}
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#161513]/45 via-transparent to-transparent opacity-70 group-hover:opacity-90 transition-opacity" />
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[#FAF8F5]">
-                  <span className="modora-serif text-2xl font-medium">
-                    {cat.label}
-                  </span>
-                  <span className="w-8 h-8 rounded-full bg-[#FAF8F5]/20 backdrop-blur-xs flex items-center justify-center group-hover:bg-[#FAF8F5] group-hover:text-[#161513] transition-colors">
-                    <LuArrowRight className="w-4 h-4" />
-                  </span>
+          {modoraCategories.map((cat) => {
+            const label = t(`modoraDemo.categories.${cat.id}`, cat.label);
+            const subtitle = t(
+              `modoraDemo.categories.subtitles.${cat.id}`,
+              cat.subtitle
+            );
+            return (
+              <Link
+                key={cat.id}
+                to={`/portfolio/ecommerce-demo/shop?category=${encodeURIComponent(cat.id)}`}
+                className="group block"
+              >
+                <div className="relative aspect-[3/4] bg-[#F2EDE5] overflow-hidden mb-3.5">
+                  <img
+                    src={cat.image}
+                    alt={label}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#161513]/45 via-transparent to-transparent opacity-70 group-hover:opacity-90 transition-opacity" />
+                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[#FAF8F5]">
+                    <span className="modora-serif text-2xl font-medium">
+                      {label}
+                    </span>
+                    <span className="w-8 h-8 rounded-full bg-[#FAF8F5]/20 backdrop-blur-xs flex items-center justify-center group-hover:bg-[#FAF8F5] group-hover:text-[#161513] transition-colors">
+                      <LuArrowRight className="w-4 h-4" />
+                    </span>
+                  </div>
                 </div>
-              </div>
-              <p className="text-xs text-[#6C665D] leading-relaxed">
-                {cat.subtitle}
-              </p>
-            </Link>
-          ))}
+                <p className="text-xs text-[#6C665D] leading-relaxed">
+                  {subtitle}
+                </p>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
@@ -133,17 +145,17 @@ export default function ModoraHome() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
             <div>
               <p className="text-[11px] uppercase tracking-[0.2em] text-[#8E7B62] font-medium mb-2">
-                Just Landed
+                {t("modoraDemo.home.newEyebrow", "Just Landed")}
               </p>
               <h2 className="modora-serif text-3xl sm:text-4xl font-medium text-[#161513]">
-                New Arrivals
+                {t("modoraDemo.home.newArrivals", "New Arrivals")}
               </h2>
             </div>
             <Link
               to="/portfolio/ecommerce-demo/shop?filter=new"
               className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] font-medium text-[#161513] hover:text-[#6C665D] border-b border-[#161513] pb-0.5 self-start sm:self-auto"
             >
-              <span>View New Arrivals</span>
+              <span>{t("modoraDemo.home.viewNewArrivals", "View New Arrivals")}</span>
               <LuArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -175,20 +187,22 @@ export default function ModoraHome() {
         />
         <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 py-20 text-center text-[#FAF8F5]">
           <p className="text-[11px] uppercase tracking-[0.22em] text-[#E6DFD3] mb-3">
-            The Signature Edit
+            {t("modoraDemo.home.featuredEyebrow", "The Signature Edit")}
           </p>
           <h2 className="modora-serif text-4xl sm:text-5xl lg:text-6xl font-medium max-w-2xl mx-auto leading-tight mb-5">
-            Designed for Everyday Living.
+            {t("modoraDemo.home.featuredHeading", "Designed for Everyday Living.")}
           </h2>
           <p className="text-sm sm:text-base text-[#FAF8F5]/85 max-w-lg mx-auto mb-8 font-light leading-relaxed">
-            Calm silhouettes, natural textures, and enduring objects made for
-            daily routines at home and in motion.
+            {t(
+              "modoraDemo.home.featuredDesc",
+              "Calm silhouettes, natural textures, and enduring objects made for daily routines at home and in motion."
+            )}
           </p>
           <Link
             to="/portfolio/ecommerce-demo/shop?filter=featured"
             className="inline-flex items-center gap-2 bg-[#FAF8F5] text-[#161513] hover:bg-[#EFEAE2] px-7 py-3.5 text-xs uppercase tracking-[0.16em] font-semibold transition-colors"
           >
-            <span>Explore Signature Edit</span>
+            <span>{t("modoraDemo.home.exploreSignature", "Explore Signature Edit")}</span>
             <LuArrowRight className="w-4 h-4" />
           </Link>
         </div>
@@ -209,21 +223,23 @@ export default function ModoraHome() {
           </div>
           <div className="lg:col-span-6 p-8 sm:p-12 lg:p-16 flex flex-col justify-center">
             <p className="text-[11px] uppercase tracking-[0.2em] text-[#8E7B62] font-medium mb-3">
-              Seasonal Curation
+              {t("modoraDemo.home.promoEyebrow", "Seasonal Curation")}
             </p>
             <h2 className="modora-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium text-[#161513] leading-tight mb-4">
-              Find Your Everyday Favorites.
+              {t("modoraDemo.home.promoHeading", "Find Your Everyday Favorites.")}
             </h2>
             <p className="text-sm sm:text-base text-[#5E584F] leading-relaxed mb-8 max-w-md">
-              Enjoy complimentary shipping on orders over $200 and explore selected
-              seasonal staples with up to 20% off in our minimalist capsule edit.
+              {t(
+                "modoraDemo.home.promoDesc",
+                "Enjoy complimentary shipping on orders over $200 and explore selected seasonal staples with up to 20% off in our minimalist capsule edit."
+              )}
             </p>
             <div>
               <Link
                 to="/portfolio/ecommerce-demo/shop"
                 className="modora-btn-primary inline-flex items-center gap-2.5 px-7 py-3.5 text-xs uppercase tracking-[0.16em] font-semibold"
               >
-                <span>Browse All Pieces</span>
+                <span>{t("modoraDemo.home.browseAll", "Browse All Pieces")}</span>
                 <LuArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -237,20 +253,27 @@ export default function ModoraHome() {
       <section className="border-t border-[#E6DFD3] bg-[#FAF8F5]">
         <div className="max-w-2xl mx-auto px-4 sm:px-8 py-16 sm:py-20 text-center">
           <p className="text-[11px] uppercase tracking-[0.2em] text-[#8E7B62] font-medium mb-2">
-            The MODORA Journal
+            {t("modoraDemo.home.journalEyebrow", "The MODORA Journal")}
           </p>
           <h2 className="modora-serif text-3xl sm:text-4xl font-medium text-[#161513] mb-3">
-            Stay in the Loop.
+            {t("modoraDemo.home.newsletterHeading", "Stay in the Loop.")}
           </h2>
           <p className="text-sm text-[#6C665D] leading-relaxed mb-8">
-            Be the first to discover limited releases, seasonal lookbooks, and quiet
-            craftsmanship stories.
+            {t(
+              "modoraDemo.home.newsletterDesc",
+              "Be the first to discover limited releases, seasonal lookbooks, and quiet craftsmanship stories."
+            )}
           </p>
 
           {newsletterDone ? (
             <div className="inline-flex items-center gap-2 bg-[#F2EDE5] border border-[#D4C9B8] px-5 py-3.5 text-xs text-[#161513]">
               <LuCheck className="w-4 h-4 text-[#8E7B62]" />
-              <span>You are subscribed to the MODORA preview list.</span>
+              <span>
+                {t(
+                  "modoraDemo.home.newsletterSuccess",
+                  "You are subscribed to the MODORA preview list."
+                )}
+              </span>
             </div>
           ) : (
             <form
@@ -262,14 +285,17 @@ export default function ModoraHome() {
                 required
                 value={newsletterEmail}
                 onChange={(e) => setNewsletterEmail(e.target.value)}
-                placeholder="Enter your email address"
+                placeholder={t(
+                  "modoraDemo.home.emailPlaceholder",
+                  "Enter your email address"
+                )}
                 className="modora-input flex-1 px-4 py-3 text-sm"
               />
               <button
                 type="submit"
                 className="modora-btn-primary px-6 py-3 text-xs uppercase tracking-[0.16em] font-semibold cursor-pointer"
               >
-                Subscribe
+                {t("modoraDemo.home.subscribe", "Subscribe")}
               </button>
             </form>
           )}

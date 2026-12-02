@@ -6,6 +6,7 @@ import Footer from "../components/Footer";
 import { portfolioProjects } from "../data/portfolioProjects";
 import {
   ModoraShowcaseMockup,
+  NexoraShowcaseMockup,
   ProjectDevicePreview,
 } from "../components/portfolio/PortfolioMockups";
 import {
@@ -179,6 +180,8 @@ export default function PortfolioProjectDetail() {
 
           {project.previewType === "modora" ? (
             <ModoraShowcaseMockup />
+          ) : project.previewType === "nexora" ? (
+            <NexoraShowcaseMockup />
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               {/* Desktop Mockup Frame */}

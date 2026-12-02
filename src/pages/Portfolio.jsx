@@ -4,7 +4,10 @@ import { useTranslation } from "react-i18next";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import useScrollAnimation from "../hooks/useScrollAnimation";
-import { ModoraShowcaseMockup } from "../components/portfolio/PortfolioMockups";
+import {
+  ModoraShowcaseMockup,
+  NexoraShowcaseMockup,
+} from "../components/portfolio/PortfolioMockups";
 import {
   LuArrowDown,
   LuArrowRight,
@@ -17,6 +20,7 @@ export default function Portfolio() {
 
   const { ref: heroRef, inView: heroInView } = useScrollAnimation(0.08);
   const { ref: featuredRef, inView: featuredInView } = useScrollAnimation(0.06);
+  const { ref: saasRef, inView: saasInView } = useScrollAnimation(0.06);
   const { ref: ctaRef, inView: ctaInView } = useScrollAnimation(0.1);
 
   useEffect(() => {
@@ -34,6 +38,16 @@ export default function Portfolio() {
       "Frontend Development",
       "Responsive Design",
       "E-commerce UI/UX",
+    ],
+  });
+
+  const saasServices = t("portfolioPage.saasFeatured.services", {
+    returnObjects: true,
+    defaultValue: [
+      "Website Design",
+      "SaaS UI/UX",
+      "Frontend Development",
+      "Responsive Design",
     ],
   });
 
@@ -180,13 +194,13 @@ export default function Portfolio() {
                   <p className="text-xs sm:text-sm font-medium text-cyan-400 mb-2">
                     {t(
                       "portfolioPage.featured.category",
-                      "E-commerce Website Design & Development"
+                      "E-commerce Website"
                     )}
                   </p>
                   <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-4">
                     {t(
                       "portfolioPage.featured.title",
-                      "Modern E-commerce Store"
+                      "MODORA – E-commerce Store"
                     )}
                   </h2>
                   <p className="text-sm sm:text-base text-slate-300/90 leading-relaxed">
@@ -248,6 +262,96 @@ export default function Portfolio() {
               {/* Right Column: Interactive Desktop + Mobile Mockup Showcase */}
               <div className="lg:col-span-7">
                 <ModoraShowcaseMockup />
+              </div>
+            </div>
+          </div>
+
+          {/* =================================================================
+              FEATURED PROJECT 2 — NEXORA SAAS STARTUP WEBSITE
+              ================================================================= */}
+          <div
+            ref={saasRef}
+            className={`mt-10 sm:mt-14 rounded-3xl border border-white/10 bg-[#0b1020]/85 backdrop-blur-xl p-6 sm:p-10 lg:p-12 shadow-[0_25px_70px_rgba(0,0,0,0.55)] relative overflow-hidden anim-hidden anim-fade-up ${
+              saasInView ? "anim-visible" : ""
+            }`}
+          >
+            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-indigo-400/40 to-transparent" />
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left Column: Project Metadata & CTAs */}
+              <div className="lg:col-span-5 space-y-6">
+                <div>
+                  <p className="text-xs sm:text-sm font-medium text-cyan-400 mb-2">
+                    {t(
+                      "portfolioPage.saasFeatured.category",
+                      "SaaS Website / Startup Landing Page"
+                    )}
+                  </p>
+                  <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-4">
+                    {t(
+                      "portfolioPage.saasFeatured.title",
+                      "NEXORA – SaaS Startup Website"
+                    )}
+                  </h2>
+                  <p className="text-sm sm:text-base text-slate-300/90 leading-relaxed">
+                    {t(
+                      "portfolioPage.saasFeatured.description",
+                      "A modern SaaS marketing website designed to present a software product, explain its features, communicate its value, and convert visitors into potential customers."
+                    )}
+                  </p>
+                </div>
+
+                {/* Services Provided */}
+                <div className="pt-2 border-t border-white/[0.08]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400 mb-3.5">
+                    {t("portfolioPage.featured.servicesLabel", "Services Provided")}
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {Array.isArray(saasServices) &&
+                      saasServices.map((srv, idx) => (
+                        <div
+                          key={idx}
+                          className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-200 bg-white/[0.03] border border-white/[0.07] rounded-lg px-3 py-2"
+                        >
+                          <span className="w-4 h-4 rounded-full bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+                            <LuCheck className="w-2.5 h-2.5 stroke-[2.5]" />
+                          </span>
+                          <span>{srv}</span>
+                        </div>
+                      ))}
+                  </div>
+                </div>
+
+                {/* Primary Buttons */}
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                  <Link
+                    to="/portfolio/saas-demo"
+                    className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-bold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 hover:scale-[1.02] transition-all duration-300"
+                  >
+                    <span>
+                      {t("portfolioPage.featured.livePreview", "Live Preview")}
+                    </span>
+                    <LuExternalLink className="w-4 h-4" />
+                  </Link>
+
+                  <Link
+                    to="/portfolio/project/nexora-saas"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-medium text-slate-200 hover:text-white bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-cyan-500/40 transition-all duration-300"
+                  >
+                    <span>
+                      {t(
+                        "portfolioPage.featured.viewDetails",
+                        "View Project Details"
+                      )}
+                    </span>
+                    <LuArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Right Column: Interactive Desktop + Mobile Mockup Showcase */}
+              <div className="lg:col-span-7">
+                <NexoraShowcaseMockup />
               </div>
             </div>
           </div>

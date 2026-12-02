@@ -8,6 +8,14 @@ export const portfolioProjects = [
     isLiveDemo: true,
   },
   {
+    id: "nexora-saas",
+    filterKey: "web",
+    previewType: "nexora",
+    liveDemoPath: "/portfolio/saas-demo",
+    hasTechStack: true,
+    isLiveDemo: true,
+  },
+  {
     id: "vertex-saas",
     filterKey: "web",
     previewType: "saas",

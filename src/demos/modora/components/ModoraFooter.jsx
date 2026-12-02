@@ -1,9 +1,11 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { LuArrowRight, LuCheck } from "react-icons/lu";
 import { FaInstagram, FaPinterestP, FaFacebookF } from "react-icons/fa";
 
 export default function ModoraFooter() {
+  const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
@@ -27,11 +29,13 @@ export default function ModoraFooter() {
               MODORA
             </Link>
             <p className="text-xs uppercase tracking-[0.14em] text-[#8E7B62] font-medium">
-              Style That Moves With You.
+              {t("modoraDemo.footer.tagline", "Style That Moves With You.")}
             </p>
             <p className="text-sm text-[#5E584F] leading-relaxed max-w-sm">
-              Thoughtfully curated essentials crafted from natural fibers, full-grain
-              leathers, and tactile ceramics for modern everyday living.
+              {t(
+                "modoraDemo.footer.aboutDesc",
+                "Thoughtfully curated essentials crafted from natural fibers, full-grain leathers, and tactile ceramics for modern everyday living."
+              )}
             </p>
             <div className="flex items-center gap-3 pt-2">
               <a
@@ -64,7 +68,7 @@ export default function ModoraFooter() {
           {/* Shop Links */}
           <div className="lg:col-span-2">
             <h4 className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#161513] mb-4">
-              Shop
+              {t("modoraDemo.footer.shopTitle", "Shop")}
             </h4>
             <ul className="space-y-2.5 text-sm text-[#5E584F]">
               <li>
@@ -72,7 +76,7 @@ export default function ModoraFooter() {
                   to="/portfolio/ecommerce-demo/shop"
                   className="hover:text-[#161513] transition-colors"
                 >
-                  All Products
+                  {t("modoraDemo.footer.allProducts", "All Products")}
                 </Link>
               </li>
               <li>
@@ -80,7 +84,7 @@ export default function ModoraFooter() {
                   to="/portfolio/ecommerce-demo/shop?category=Clothing"
                   className="hover:text-[#161513] transition-colors"
                 >
-                  Clothing
+                  {t("modoraDemo.categories.Clothing", "Clothing")}
                 </Link>
               </li>
               <li>
@@ -88,7 +92,7 @@ export default function ModoraFooter() {
                   to="/portfolio/ecommerce-demo/shop?category=Accessories"
                   className="hover:text-[#161513] transition-colors"
                 >
-                  Accessories
+                  {t("modoraDemo.categories.Accessories", "Accessories")}
                 </Link>
               </li>
               <li>
@@ -96,7 +100,7 @@ export default function ModoraFooter() {
                   to="/portfolio/ecommerce-demo/shop?category=Footwear"
                   className="hover:text-[#161513] transition-colors"
                 >
-                  Footwear
+                  {t("modoraDemo.categories.Footwear", "Footwear")}
                 </Link>
               </li>
               <li>
@@ -104,7 +108,7 @@ export default function ModoraFooter() {
                   to="/portfolio/ecommerce-demo/shop?category=Lifestyle"
                   className="hover:text-[#161513] transition-colors"
                 >
-                  Lifestyle
+                  {t("modoraDemo.categories.Lifestyle", "Lifestyle")}
                 </Link>
               </li>
             </ul>
@@ -113,7 +117,7 @@ export default function ModoraFooter() {
           {/* Customer Support */}
           <div className="lg:col-span-2">
             <h4 className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#161513] mb-4">
-              Support
+              {t("modoraDemo.footer.supportTitle", "Support")}
             </h4>
             <ul className="space-y-2.5 text-sm text-[#5E584F]">
               <li>
@@ -121,7 +125,7 @@ export default function ModoraFooter() {
                   to="/portfolio/ecommerce-demo/shop?filter=new"
                   className="hover:text-[#161513] transition-colors"
                 >
-                  New Arrivals
+                  {t("modoraDemo.nav.newArrivals", "New Arrivals")}
                 </Link>
               </li>
               <li>
@@ -129,7 +133,7 @@ export default function ModoraFooter() {
                   to="/portfolio/ecommerce-demo/cart"
                   className="hover:text-[#161513] transition-colors"
                 >
-                  Shopping Bag
+                  {t("modoraDemo.nav.bag", "Shopping Bag")}
                 </Link>
               </li>
               <li>
@@ -137,7 +141,7 @@ export default function ModoraFooter() {
                   to="/portfolio/ecommerce-demo/checkout"
                   className="hover:text-[#161513] transition-colors"
                 >
-                  Checkout Demo
+                  {t("modoraDemo.footer.checkoutDemo", "Checkout Demo")}
                 </Link>
               </li>
               <li>
@@ -145,7 +149,7 @@ export default function ModoraFooter() {
                   to="/portfolio"
                   className="hover:text-[#161513] transition-colors font-medium text-[#161513]"
                 >
-                  Legacy IT Portfolio
+                  {t("modoraDemo.footer.legacyPortfolio", "Legacy IT Portfolio")}
                 </Link>
               </li>
             </ul>
@@ -154,15 +158,23 @@ export default function ModoraFooter() {
           {/* Newsletter */}
           <div className="lg:col-span-4 space-y-4">
             <h4 className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#161513]">
-              Newsletter
+              {t("modoraDemo.footer.newsletterTitle", "Newsletter")}
             </h4>
             <p className="text-sm text-[#5E584F] leading-relaxed">
-              Receive seasonal lookbooks, early collection access, and quiet studio notes.
+              {t(
+                "modoraDemo.footer.newsletterDesc",
+                "Receive seasonal lookbooks, early collection access, and quiet studio notes."
+              )}
             </p>
             {subscribed ? (
               <div className="flex items-center gap-2 text-xs text-[#161513] bg-[#FAF8F5] border border-[#D4C9B8] px-4 py-3">
                 <LuCheck className="w-4 h-4 text-[#8E7B62] shrink-0" />
-                <span>Thank you for subscribing to MODORA updates (demo).</span>
+                <span>
+                  {t(
+                    "modoraDemo.footer.newsletterSuccess",
+                    "Thank you for subscribing to MODORA updates (demo)."
+                  )}
+                </span>
               </div>
             ) : (
               <form onSubmit={handleSubscribe} className="flex">
@@ -171,7 +183,7 @@ export default function ModoraFooter() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Your email address"
+                  placeholder={t("modoraDemo.footer.emailPlaceholder", "Your email address")}
                   className="modora-input flex-1 px-3.5 py-2.5 text-sm"
                 />
                 <button
@@ -188,9 +200,14 @@ export default function ModoraFooter() {
 
         {/* Bottom Legal / Demo Attribution */}
         <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#6C665D]">
-          <p>© 2026 MODORA — E-Commerce Storefront Template Demonstration.</p>
           <p>
-            Designed & Developed by{" "}
+            {t(
+              "modoraDemo.footer.copyright",
+              "© 2026 MODORA — E-Commerce Storefront Template Demonstration."
+            )}
+          </p>
+          <p>
+            {t("modoraDemo.footer.designedBy", "Designed & Developed by")}{" "}
             <Link to="/portfolio" className="underline text-[#161513] font-medium">
               Legacy IT
             </Link>

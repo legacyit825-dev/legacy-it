@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   LuSearch,
   LuUser,
@@ -7,18 +8,50 @@ import {
   LuMenu,
   LuX,
   LuArrowLeft,
+  LuGlobe,
 } from "react-icons/lu";
 import { useModoraCart } from "../context/ModoraCartContext";
 
+const LANGUAGES = [
+  { code: "en", label: "English (EN)" },
+  { code: "es", label: "Español (ES)" },
+  { code: "pr", label: "Português (PR)" },
+];
+
 export default function ModoraNavbar() {
+  const { t, i18n } = useTranslation();
   const { itemCount } = useModoraCart();
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [accountModalOpen, setAccountModalOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
 
+  const langRef = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
+
+  const currentLang = (i18n.language || "en").slice(0, 2);
+
+  const changeLanguage = (lang) => {
+    i18n.changeLanguage(lang);
+    try {
+      localStorage.setItem("legacy_it_lang", lang);
+    } catch {
+      // Ignore storage errors
+    }
+    setLangOpen(false);
+  };
+
+  useEffect(() => {
+    const onOutsideClick = (e) => {
+      if (langRef.current && !langRef.current.contains(e.target)) {
+        setLangOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onOutsideClick);
+    return () => document.removeEventListener("mousedown", onOutsideClick);
+  }, []);
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
@@ -50,7 +83,8 @@ export default function ModoraNavbar() {
       <div className="bg-[#161513] text-[#FAF8F5] text-[11px] sm:text-xs tracking-wide px-4 sm:px-8 py-2 flex items-center justify-between border-b border-white/10">
         <div className="flex items-center gap-2 truncate">
           <span className="truncate text-[#E6DFD3]">
-            Interactive E-Commerce Demo by <strong className="font-semibold text-white">Legacy IT</strong>
+            {t("modoraDemo.topBar.demoBy", "Interactive E-Commerce Demo by")}{" "}
+            <strong className="font-semibold text-white">Legacy IT</strong>
           </span>
         </div>
         <Link
@@ -58,7 +92,7 @@ export default function ModoraNavbar() {
           className="inline-flex items-center gap-1.5 text-[#FAF8F5] hover:text-[#D6CBB8] transition-colors shrink-0 font-medium"
         >
           <LuArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Portfolio</span>
+          <span>{t("modoraDemo.topBar.backToPortfolio", "Back to Portfolio")}</span>
         </Link>
       </div>
 
@@ -88,7 +122,7 @@ export default function ModoraNavbar() {
                 }`
               }
             >
-              Home
+              {t("modoraDemo.nav.home", "Home")}
             </NavLink>
             <Link
               to="/portfolio/ecommerce-demo/shop"
@@ -98,7 +132,7 @@ export default function ModoraNavbar() {
                   : "text-[#6C665D] hover:text-[#161513]"
               }`}
             >
-              Shop
+              {t("modoraDemo.nav.shop", "Shop")}
             </Link>
             <Link
               to="/portfolio/ecommerce-demo/shop?filter=new"
@@ -108,7 +142,7 @@ export default function ModoraNavbar() {
                   : "text-[#6C665D] hover:text-[#161513]"
               }`}
             >
-              New Arrivals
+              {t("modoraDemo.nav.newArrivals", "New Arrivals")}
             </Link>
             <Link
               to="/portfolio/ecommerce-demo/shop?filter=featured"
@@ -118,7 +152,7 @@ export default function ModoraNavbar() {
                   : "text-[#6C665D] hover:text-[#161513]"
               }`}
             >
-              Collections
+              {t("modoraDemo.nav.collections", "Collections")}
             </Link>
           </nav>
 
@@ -131,7 +165,40 @@ export default function ModoraNavbar() {
           </Link>
 
           {/* Right Utility Actions */}
-          <div className="flex items-center gap-3 sm:gap-5">
+          <div className="flex items-center gap-2 sm:gap-4">
+            {/* Language Switcher */}
+            <div className="relative" ref={langRef}>
+              <button
+                type="button"
+                onClick={() => setLangOpen((prev) => !prev)}
+                aria-label="Translate template"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs uppercase tracking-[0.1em] font-medium text-[#161513] hover:text-[#6C665D] border border-[#E6DFD3] bg-[#FAF8F5] transition-colors cursor-pointer"
+              >
+                <LuGlobe className="w-3.5 h-3.5" />
+                <span>{currentLang}</span>
+              </button>
+
+              {langOpen && (
+                <ul className="absolute right-0 top-10 w-40 bg-[#FAF8F5] border border-[#E6DFD3] shadow-xl py-1 z-50">
+                  {LANGUAGES.map((lang) => (
+                    <li key={lang.code}>
+                      <button
+                        type="button"
+                        onClick={() => changeLanguage(lang.code)}
+                        className={`w-full text-left px-3.5 py-2 text-xs transition-colors cursor-pointer ${
+                          currentLang === lang.code
+                            ? "bg-[#161513] text-[#FAF8F5] font-semibold"
+                            : "text-[#161513] hover:bg-[#F2EDE5]"
+                        }`}
+                      >
+                        {lang.label}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
             <button
               type="button"
               onClick={() => setSearchOpen((prev) => !prev)}
@@ -175,7 +242,10 @@ export default function ModoraNavbar() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search coats, cashmere, footwear, ceramics..."
+                placeholder={t(
+                  "modoraDemo.nav.searchPlaceholder",
+                  "Search coats, cashmere, footwear, ceramics..."
+                )}
                 autoFocus
                 className="w-full bg-transparent text-sm text-[#161513] placeholder:text-[#8C8478] focus:outline-none"
               />
@@ -183,7 +253,7 @@ export default function ModoraNavbar() {
                 type="submit"
                 className="modora-btn-primary px-4 py-1.5 text-xs uppercase tracking-wider font-medium cursor-pointer shrink-0"
               >
-                Search
+                {t("modoraDemo.nav.searchBtn", "Search")}
               </button>
               <button
                 type="button"
@@ -206,35 +276,35 @@ export default function ModoraNavbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1.5 text-[#161513]"
               >
-                Home
+                {t("modoraDemo.nav.home", "Home")}
               </Link>
               <Link
                 to="/portfolio/ecommerce-demo/shop"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1.5 text-[#161513]"
               >
-                Shop All
+                {t("modoraDemo.nav.shopAll", "Shop All")}
               </Link>
               <Link
                 to="/portfolio/ecommerce-demo/shop?filter=new"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1.5 text-[#6C665D]"
               >
-                New Arrivals
+                {t("modoraDemo.nav.newArrivals", "New Arrivals")}
               </Link>
               <Link
                 to="/portfolio/ecommerce-demo/shop?filter=featured"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1.5 text-[#6C665D]"
               >
-                Collections
+                {t("modoraDemo.nav.collections", "Collections")}
               </Link>
               <Link
                 to="/portfolio/ecommerce-demo/cart"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1.5 text-[#161513] flex items-center justify-between pt-3 border-t border-[#E6DFD3]"
               >
-                <span>Shopping Bag</span>
+                <span>{t("modoraDemo.nav.bag", "Shopping Bag")}</span>
                 <span>({itemCount})</span>
               </Link>
             </nav>
@@ -255,10 +325,10 @@ export default function ModoraNavbar() {
             <div className="flex items-start justify-between mb-4">
               <div>
                 <p className="text-[11px] uppercase tracking-[0.18em] text-[#8E7B62] font-medium">
-                  Customer Portal Preview
+                  {t("modoraDemo.nav.accountEyebrow", "Customer Portal Preview")}
                 </p>
                 <h3 className="modora-serif text-2xl font-semibold text-[#161513] mt-1">
-                  MODORA Account
+                  {t("modoraDemo.nav.accountTitle", "MODORA Account")}
                 </h3>
               </div>
               <button
@@ -271,16 +341,24 @@ export default function ModoraNavbar() {
               </button>
             </div>
             <p className="text-sm text-[#6C665D] leading-relaxed mb-5">
-              You are browsing the interactive <strong>MODORA</strong> storefront demonstration
-              designed by Legacy IT. Shopping bag items are saved automatically in your browser.
+              {t(
+                "modoraDemo.nav.accountDesc",
+                "You are browsing the interactive MODORA storefront demonstration designed by Legacy IT. Shopping bag items are saved automatically in your browser."
+              )}
             </p>
             <div className="bg-[#F2EDE5] border border-[#E6DFD3] p-4 mb-6 text-xs text-[#161513] space-y-1.5">
               <div className="flex justify-between">
-                <span className="text-[#6C665D]">Session Mode:</span>
-                <span className="font-medium">Guest Demonstration</span>
+                <span className="text-[#6C665D]">
+                  {t("modoraDemo.nav.sessionMode", "Session Mode:")}
+                </span>
+                <span className="font-medium">
+                  {t("modoraDemo.nav.guestDemo", "Guest Demonstration")}
+                </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6C665D]">Items in Bag:</span>
+                <span className="text-[#6C665D]">
+                  {t("modoraDemo.nav.itemsInBag", "Items in Bag:")}
+                </span>
                 <span className="font-medium">{itemCount}</span>
               </div>
             </div>
@@ -290,14 +368,14 @@ export default function ModoraNavbar() {
                 onClick={() => setAccountModalOpen(false)}
                 className="modora-btn-primary flex-1 py-2.5 text-center text-xs uppercase tracking-wider font-medium"
               >
-                Continue Shopping
+                {t("modoraDemo.nav.continueShopping", "Continue Shopping")}
               </Link>
               <Link
                 to="/portfolio/ecommerce-demo/cart"
                 onClick={() => setAccountModalOpen(false)}
                 className="modora-btn-outline flex-1 py-2.5 text-center text-xs uppercase tracking-wider font-medium"
               >
-                View Bag
+                {t("modoraDemo.nav.viewBag", "View Bag")}
               </Link>
             </div>
           </div>

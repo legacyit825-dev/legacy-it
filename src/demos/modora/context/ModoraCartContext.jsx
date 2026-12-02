@@ -28,8 +28,8 @@ export function ModoraCartProvider({ children }) {
     }
   }, [items]);
 
-  const showToast = (message) => {
-    setToast({ id: Date.now(), message });
+  const showToast = (productId, fallbackName) => {
+    setToast({ id: Date.now(), productId, fallbackName });
   };
 
   useEffect(() => {
@@ -69,7 +69,7 @@ export function ModoraCartProvider({ children }) {
       ];
     });
 
-    showToast(`Added "${product.name}" to your bag`);
+    showToast(product.id, product.name);
   };
 
   const updateQuantity = (cartKey, nextQuantity) => {

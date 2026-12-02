@@ -1,0 +1,51 @@
+/* Scoped styles for the NEXORA SaaS Startup Template Demo.
+   Isolated under .nexora-root so Legacy IT (#070913) and MODORA (#FAF8F5) styles never bleed in. */
+
+.nexora-root {
+  --nx-bg: #ffffff;
+  --nx-bg-subtle: #f8fafc;
+  --nx-bg-muted: #f1f5f9;
+  --nx-border: #e2e8f0;
+  --nx-ink: #0f172a;
+  --nx-navy: #1e1b4b;
+  --nx-muted: #475569;
+  --nx-accent: #4f46e5;
+  --nx-accent-hover: #4338ca;
+  --nx-accent-soft: #eef2ff;
+
+  background-color: var(--nx-bg);
+  color: var(--nx-ink);
+  color-scheme: light;
+  font-family: "Inter", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.nexora-card {
+  background-color: #ffffff;
+  border: 1px solid var(--nx-border);
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.035);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.nexora-card:hover {
+  border-color: #c7d2fe;
+  box-shadow: 0 12px 30px rgba(79, 70, 229, 0.08);
+}
+
+@keyframes nexora-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nexora-animate-in {
+  animation: nexora-fade-in 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}

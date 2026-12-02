@@ -1,10 +1,18 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { LuPlus } from "react-icons/lu";
 import { useModoraCart } from "../context/ModoraCartContext";
 
 export default function ModoraProductCard({ product }) {
+  const { t } = useTranslation();
   const { addItem } = useModoraCart();
+
+  const name = t(`modoraDemo.products.${product.id}.name`, product.name);
+  const category = t(`modoraDemo.categories.${product.category}`, product.category);
+  const badge = product.badge
+    ? t(`modoraDemo.badges.${product.badge}`, product.badge)
+    : null;
 
   return (
     <div className="group flex flex-col">
@@ -16,14 +24,14 @@ export default function ModoraProductCard({ product }) {
         >
           <img
             src={product.images[0]}
-            alt={product.name}
+            alt={name}
             loading="lazy"
             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
         </Link>
 
         {/* Optional NEW / SALE Badge */}
-        {product.badge && (
+        {badge && (
           <span
             className={`absolute top-3 left-3 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] font-semibold ${
               product.badge === "SALE"
@@ -31,7 +39,7 @@ export default function ModoraProductCard({ product }) {
                 : "bg-[#FAF8F5]/95 text-[#161513] border border-[#E6DFD3]"
             }`}
           >
-            {product.badge}
+            {badge}
           </span>
         )}
 
@@ -50,7 +58,7 @@ export default function ModoraProductCard({ product }) {
           "
         >
           <LuPlus className="w-3.5 h-3.5" />
-          <span>Quick Add</span>
+          <span>{t("modoraDemo.card.quickAdd", "Quick Add")}</span>
         </button>
       </div>
 
@@ -61,12 +69,12 @@ export default function ModoraProductCard({ product }) {
             to={`/portfolio/ecommerce-demo/product/${product.id}`}
             className="text-sm font-medium text-[#161513] hover:text-[#6C665D] transition-colors leading-snug"
           >
-            {product.name}
+            {name}
           </Link>
         </div>
 
         <div className="flex items-center justify-between text-xs text-[#6C665D]">
-          <span>{product.category}</span>
+          <span>{category}</span>
           <div className="flex items-center gap-2 font-medium text-[#161513]">
             {product.originalPrice && (
               <span className="line-through text-[#9C9489] font-normal">

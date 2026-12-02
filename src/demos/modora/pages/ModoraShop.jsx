@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { LuSearch, LuSlidersHorizontal, LuX } from "react-icons/lu";
 import { modoraProducts } from "../data/products";
 import ModoraProductCard from "../components/ModoraProductCard";
@@ -7,6 +8,7 @@ import ModoraProductCard from "../components/ModoraProductCard";
 const CATEGORIES = ["All", "Clothing", "Accessories", "Footwear", "Lifestyle"];
 
 export default function ModoraShop() {
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const [sortBy, setSortBy] = useState("featured");
 
@@ -54,8 +56,13 @@ export default function ModoraShop() {
       return false;
     }
     if (q) {
+      const translatedName = t(`modoraDemo.products.${product.id}.name`, product.name);
+      const translatedDesc = t(
+        `modoraDemo.products.${product.id}.description`,
+        product.description
+      );
       const haystack =
-        `${product.name} ${product.category} ${product.description}`.toLowerCase();
+        `${product.name} ${translatedName} ${product.category} ${product.description} ${translatedDesc}`.toLowerCase();
       if (!haystack.includes(q)) return false;
     }
     return true;
@@ -74,12 +81,12 @@ export default function ModoraShop() {
 
   const pageHeading =
     collectionFilter === "new"
-      ? "New Arrivals"
+      ? t("modoraDemo.shop.newArrivals", "New Arrivals")
       : collectionFilter === "featured"
-      ? "Signature Collections"
+      ? t("modoraDemo.shop.signatureCollections", "Signature Collections")
       : selectedCategory !== "All"
-      ? selectedCategory
-      : "All Products";
+      ? t(`modoraDemo.categories.${selectedCategory}`, selectedCategory)
+      : t("modoraDemo.shop.allProducts", "All Products");
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16 modora-animate-in">
@@ -87,15 +94,18 @@ export default function ModoraShop() {
       <div className="border-b border-[#E6DFD3] pb-8 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <p className="text-[11px] uppercase tracking-[0.2em] text-[#8E7B62] font-medium mb-2">
-            MODORA Catalog
+            {t("modoraDemo.shop.eyebrow", "MODORA Catalog")}
           </p>
           <h1 className="modora-serif text-3xl sm:text-5xl font-medium text-[#161513]">
             {pageHeading}
           </h1>
         </div>
         <p className="text-xs sm:text-sm text-[#6C665D]">
-          Showing <strong className="text-[#161513]">{filteredProducts.length}</strong>{" "}
-          {filteredProducts.length === 1 ? "piece" : "pieces"}
+          {t("modoraDemo.shop.showing", "Showing")}{" "}
+          <strong className="text-[#161513]">{filteredProducts.length}</strong>{" "}
+          {filteredProducts.length === 1
+            ? t("modoraDemo.shop.piece", "piece")
+            : t("modoraDemo.shop.pieces", "pieces")}
         </p>
       </div>
 
@@ -116,7 +126,7 @@ export default function ModoraShop() {
                     : "bg-transparent text-[#6C665D] border-[#DFD7C9] hover:border-[#161513] hover:text-[#161513]"
                 }`}
               >
-                {cat}
+                {t(`modoraDemo.categories.${cat}`, cat)}
               </button>
             );
           })}
@@ -128,7 +138,9 @@ export default function ModoraShop() {
               className="inline-flex items-center gap-1.5 px-3 py-2 text-xs bg-[#EFEAE2] text-[#161513] border border-[#D4C9B8] cursor-pointer"
             >
               <span>
-                {collectionFilter === "new" ? "New Arrivals" : "Signature Edit"}
+                {collectionFilter === "new"
+                  ? t("modoraDemo.shop.newArrivals", "New Arrivals")
+                  : t("modoraDemo.shop.signatureEdit", "Signature Edit")}
               </span>
               <LuX className="w-3.5 h-3.5" />
             </button>
@@ -143,7 +155,7 @@ export default function ModoraShop() {
               type="text"
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
-              placeholder="Search products..."
+              placeholder={t("modoraDemo.shop.searchPlaceholder", "Search products...")}
               className="modora-input pl-9 pr-8 py-2 text-sm w-full sm:w-56"
             />
             {searchQuery && (
@@ -166,10 +178,18 @@ export default function ModoraShop() {
               onChange={(e) => setSortBy(e.target.value)}
               className="modora-input pl-8 pr-8 py-2 text-sm cursor-pointer appearance-none bg-white"
             >
-              <option value="featured">Sort: Featured</option>
-              <option value="newest">Sort: Newest</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
+              <option value="featured">
+                {t("modoraDemo.shop.sortFeatured", "Sort: Featured")}
+              </option>
+              <option value="newest">
+                {t("modoraDemo.shop.sortNewest", "Sort: Newest")}
+              </option>
+              <option value="price-asc">
+                {t("modoraDemo.shop.sortLowHigh", "Price: Low to High")}
+              </option>
+              <option value="price-desc">
+                {t("modoraDemo.shop.sortHighLow", "Price: High to Low")}
+              </option>
             </select>
           </div>
         </div>
@@ -185,17 +205,20 @@ export default function ModoraShop() {
       ) : (
         <div className="bg-[#F2EDE5] border border-[#E6DFD3] py-16 px-6 text-center max-w-lg mx-auto my-8">
           <h2 className="modora-serif text-2xl font-medium text-[#161513] mb-2">
-            No matching pieces found
+            {t("modoraDemo.shop.noMatchTitle", "No matching pieces found")}
           </h2>
           <p className="text-sm text-[#6C665D] mb-6">
-            Try adjusting your category filter or clearing your search query.
+            {t(
+              "modoraDemo.shop.noMatchDesc",
+              "Try adjusting your category filter or clearing your search query."
+            )}
           </p>
           <button
             type="button"
             onClick={resetFilters}
             className="modora-btn-primary px-6 py-2.5 text-xs uppercase tracking-[0.14em] font-semibold cursor-pointer"
           >
-            Reset Filters
+            {t("modoraDemo.shop.resetFilters", "Reset Filters")}
           </button>
         </div>
       )}

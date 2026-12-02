@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   LuArrowLeft,
   LuCircleCheck,
@@ -12,6 +13,7 @@ import {
 import { useModoraCart } from "../context/ModoraCartContext";
 
 export default function ModoraCheckout() {
+  const { t } = useTranslation();
   const { items, subtotal, shipping, total, clearCart } = useModoraCart();
 
   const [customer, setCustomer] = useState({
@@ -53,38 +55,47 @@ export default function ModoraCheckout() {
             <LuCircleCheck className="w-7 h-7" />
           </div>
           <p className="text-[11px] uppercase tracking-[0.2em] text-[#8E7B62] font-semibold mb-2">
-            Demo Order Completed
+            {t("modoraDemo.checkout.confirmedEyebrow", "Demo Order Completed")}
           </p>
           <h1 className="modora-serif text-3xl sm:text-4xl font-medium text-[#161513] mb-3">
-            Thank you, {orderConfirmation.customerName}
+            {t("modoraDemo.checkout.thankYou", "Thank you,")} {orderConfirmation.customerName}
           </h1>
           <p className="text-sm text-[#5E584F] leading-relaxed mb-7">
-            This is a simulated order confirmation for the{" "}
-            <strong>MODORA</strong> e-commerce storefront demonstration by Legacy IT. No
-            real payment was processed and no order was dispatched.
+            {t(
+              "modoraDemo.checkout.confirmedDesc",
+              "This is a simulated order confirmation for the MODORA e-commerce storefront demonstration by Legacy IT. No real payment was processed and no order was dispatched."
+            )}
           </p>
 
           <div className="bg-[#FAF8F5] border border-[#E6DFD3] p-5 text-left text-xs space-y-2.5 mb-8">
             <div className="flex justify-between">
-              <span className="text-[#6C665D]">Demo Reference:</span>
+              <span className="text-[#6C665D]">
+                {t("modoraDemo.checkout.refLabel", "Demo Reference:")}
+              </span>
               <span className="font-mono font-semibold text-[#161513]">
                 {orderConfirmation.reference}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#6C665D]">Confirmation Sent To (Simulated):</span>
+              <span className="text-[#6C665D]">
+                {t("modoraDemo.checkout.sentToLabel", "Confirmation Sent To (Simulated):")}
+              </span>
               <span className="font-medium text-[#161513]">
                 {orderConfirmation.customerEmail}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#6C665D]">Items Ordered:</span>
+              <span className="text-[#6C665D]">
+                {t("modoraDemo.checkout.itemsOrderedLabel", "Items Ordered:")}
+              </span>
               <span className="font-medium text-[#161513]">
                 {orderConfirmation.itemCount}
               </span>
             </div>
             <div className="flex justify-between pt-2 border-t border-[#E6DFD3]">
-              <span className="text-[#6C665D]">Demo Order Total:</span>
+              <span className="text-[#6C665D]">
+                {t("modoraDemo.checkout.demoTotalLabel", "Demo Order Total:")}
+              </span>
               <span className="font-semibold text-[#161513]">
                 ${orderConfirmation.totalPaid}
               </span>
@@ -96,13 +107,13 @@ export default function ModoraCheckout() {
               to="/portfolio/ecommerce-demo/shop"
               className="modora-btn-primary px-7 py-3 text-xs uppercase tracking-[0.16em] font-semibold"
             >
-              Continue Browsing Store
+              {t("modoraDemo.checkout.continueBrowsing", "Continue Browsing Store")}
             </Link>
             <Link
               to="/portfolio"
               className="modora-btn-outline px-7 py-3 text-xs uppercase tracking-[0.16em] font-medium"
             >
-              Back to Legacy IT Portfolio
+              {t("modoraDemo.checkout.backPortfolio", "Back to Legacy IT Portfolio")}
             </Link>
           </div>
         </div>
@@ -116,19 +127,23 @@ export default function ModoraCheckout() {
       <div className="bg-[#EFEAE2] border border-[#D4C9B8] px-5 py-4 mb-10 flex items-start gap-3">
         <LuInfo className="w-5 h-5 text-[#8E7B62] shrink-0 mt-0.5" />
         <div className="text-xs sm:text-sm text-[#161513]">
-          <strong className="font-semibold">Checkout Interface Demonstration Only:</strong>{" "}
-          This page illustrates MODORA&apos;s user experience and layout. Do not enter real
-          payment card credentials — no payments or real transactions are processed.
+          <strong className="font-semibold">
+            {t("modoraDemo.checkout.demoNoticeTitle", "Checkout Interface Demonstration Only:")}
+          </strong>{" "}
+          {t(
+            "modoraDemo.checkout.demoNoticeBody",
+            "This page illustrates MODORA's user experience and layout. Do not enter real payment card credentials — no payments or real transactions are processed."
+          )}
         </div>
       </div>
 
       <div className="flex items-center justify-between border-b border-[#E6DFD3] pb-6 mb-10">
         <div>
           <p className="text-[11px] uppercase tracking-[0.2em] text-[#8E7B62] font-medium mb-1">
-            MODORA Checkout
+            {t("modoraDemo.checkout.eyebrow", "MODORA Checkout")}
           </p>
           <h1 className="modora-serif text-3xl sm:text-4xl font-medium text-[#161513]">
-            Complete Demo Order
+            {t("modoraDemo.checkout.heading", "Complete Demo Order")}
           </h1>
         </div>
         <Link
@@ -136,23 +151,26 @@ export default function ModoraCheckout() {
           className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-[#6C665D] hover:text-[#161513]"
         >
           <LuArrowLeft className="w-3.5 h-3.5" />
-          <span>Return to Bag</span>
+          <span>{t("modoraDemo.checkout.returnToBag", "Return to Bag")}</span>
         </Link>
       </div>
 
       {items.length === 0 ? (
         <div className="bg-[#F2EDE5] border border-[#E6DFD3] p-12 text-center max-w-lg mx-auto">
           <h2 className="modora-serif text-2xl font-medium text-[#161513] mb-2">
-            Your bag is currently empty
+            {t("modoraDemo.checkout.emptyTitle", "Your bag is currently empty")}
           </h2>
           <p className="text-sm text-[#6C665D] mb-6">
-            Add at least one piece from the catalog to preview the checkout experience.
+            {t(
+              "modoraDemo.checkout.emptyDesc",
+              "Add at least one piece from the catalog to preview the checkout experience."
+            )}
           </p>
           <Link
             to="/portfolio/ecommerce-demo/shop"
             className="modora-btn-primary inline-block px-7 py-3 text-xs uppercase tracking-[0.16em] font-semibold"
           >
-            Browse Catalog
+            {t("modoraDemo.checkout.browseCatalog", "Browse Catalog")}
           </Link>
         </div>
       ) : (
@@ -165,12 +183,12 @@ export default function ModoraCheckout() {
             {/* 1. Customer Information */}
             <section>
               <h2 className="modora-serif text-2xl font-medium text-[#161513] mb-5">
-                1. Customer Information
+                {t("modoraDemo.checkout.step1", "1. Customer Information")}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="sm:col-span-2">
                   <label className="block text-xs uppercase tracking-[0.12em] text-[#6C665D] mb-1.5">
-                    Full Name
+                    {t("modoraDemo.checkout.fullName", "Full Name")}
                   </label>
                   <input
                     type="text"
@@ -184,7 +202,7 @@ export default function ModoraCheckout() {
                 </div>
                 <div>
                   <label className="block text-xs uppercase tracking-[0.12em] text-[#6C665D] mb-1.5">
-                    Email Address
+                    {t("modoraDemo.checkout.emailAddress", "Email Address")}
                   </label>
                   <input
                     type="email"
@@ -198,7 +216,7 @@ export default function ModoraCheckout() {
                 </div>
                 <div>
                   <label className="block text-xs uppercase tracking-[0.12em] text-[#6C665D] mb-1.5">
-                    Phone Number
+                    {t("modoraDemo.checkout.phoneNumber", "Phone Number")}
                   </label>
                   <input
                     type="tel"
@@ -216,12 +234,12 @@ export default function ModoraCheckout() {
             {/* 2. Shipping Address */}
             <section className="pt-8 border-t border-[#E6DFD3]">
               <h2 className="modora-serif text-2xl font-medium text-[#161513] mb-5">
-                2. Shipping Address
+                {t("modoraDemo.checkout.step2", "2. Shipping Address")}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="sm:col-span-2">
                   <label className="block text-xs uppercase tracking-[0.12em] text-[#6C665D] mb-1.5">
-                    Street Address
+                    {t("modoraDemo.checkout.streetAddress", "Street Address")}
                   </label>
                   <input
                     type="text"
@@ -235,7 +253,7 @@ export default function ModoraCheckout() {
                 </div>
                 <div>
                   <label className="block text-xs uppercase tracking-[0.12em] text-[#6C665D] mb-1.5">
-                    City
+                    {t("modoraDemo.checkout.city", "City")}
                   </label>
                   <input
                     type="text"
@@ -249,7 +267,7 @@ export default function ModoraCheckout() {
                 </div>
                 <div>
                   <label className="block text-xs uppercase tracking-[0.12em] text-[#6C665D] mb-1.5">
-                    Postal Code
+                    {t("modoraDemo.checkout.postalCode", "Postal Code")}
                   </label>
                   <input
                     type="text"
@@ -263,7 +281,7 @@ export default function ModoraCheckout() {
                 </div>
                 <div className="sm:col-span-2">
                   <label className="block text-xs uppercase tracking-[0.12em] text-[#6C665D] mb-1.5">
-                    Country / Region
+                    {t("modoraDemo.checkout.country", "Country / Region")}
                   </label>
                   <select
                     name="country"
@@ -285,31 +303,51 @@ export default function ModoraCheckout() {
             {/* 3. Payment Method Selection (Demo UI Only) */}
             <section className="pt-8 border-t border-[#E6DFD3]">
               <h2 className="modora-serif text-2xl font-medium text-[#161513] mb-2">
-                3. Payment Method (Demo Selection)
+                {t("modoraDemo.checkout.step3", "3. Payment Method (Demo Selection)")}
               </h2>
               <p className="text-xs text-[#6C665D] mb-5">
-                Select a simulated payment option below. No card numbers or sensitive
-                financial data are collected.
+                {t(
+                  "modoraDemo.checkout.paymentHint",
+                  "Select a simulated payment option below. No card numbers or sensitive financial data are collected."
+                )}
               </p>
 
               <div className="space-y-3">
                 {[
                   {
                     id: "card-demo",
-                    title: "Credit / Debit Card (Simulated)",
-                    subtitle: "Demonstrates card checkout integration UI",
+                    title: t(
+                      "modoraDemo.checkout.paymentCardTitle",
+                      "Credit / Debit Card (Simulated)"
+                    ),
+                    subtitle: t(
+                      "modoraDemo.checkout.paymentCardSub",
+                      "Demonstrates card checkout integration UI"
+                    ),
                     icon: LuCreditCard,
                   },
                   {
                     id: "wallet-demo",
-                    title: "Express Digital Wallet (Simulated)",
-                    subtitle: "One-tap digital wallet selection flow",
+                    title: t(
+                      "modoraDemo.checkout.paymentWalletTitle",
+                      "Express Digital Wallet (Simulated)"
+                    ),
+                    subtitle: t(
+                      "modoraDemo.checkout.paymentWalletSub",
+                      "One-tap digital wallet selection flow"
+                    ),
                     icon: LuWallet,
                   },
                   {
                     id: "cod-demo",
-                    title: "Cash on Delivery (Simulated)",
-                    subtitle: "Pay upon courier arrival",
+                    title: t(
+                      "modoraDemo.checkout.paymentCodTitle",
+                      "Cash on Delivery (Simulated)"
+                    ),
+                    subtitle: t(
+                      "modoraDemo.checkout.paymentCodSub",
+                      "Pay upon courier arrival"
+                    ),
                     icon: LuBanknote,
                   },
                 ].map((option) => {
@@ -350,49 +388,55 @@ export default function ModoraCheckout() {
           <div className="lg:col-span-5">
             <div className="bg-[#F2EDE5] border border-[#E6DFD3] p-6 sm:p-8 sticky top-24">
               <h2 className="modora-serif text-2xl font-medium text-[#161513] mb-6">
-                Order Summary
+                {t("modoraDemo.checkout.summaryTitle", "Order Summary")}
               </h2>
 
               <div className="space-y-4 max-h-80 overflow-y-auto pr-1 pb-5 border-b border-[#DCD3C4]">
-                {items.map((item) => (
-                  <div key={item.cartKey} className="flex items-center gap-3.5">
-                    <div className="w-14 aspect-[3/4] bg-[#FAF8F5] shrink-0 overflow-hidden">
-                      <img
-                        src={item.image}
-                        alt={item.name}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-[#161513] truncate">
-                        {item.name}
+                {items.map((item) => {
+                  const itemName = t(`modoraDemo.products.${item.id}.name`, item.name);
+                  return (
+                    <div key={item.cartKey} className="flex items-center gap-3.5">
+                      <div className="w-14 aspect-[3/4] bg-[#FAF8F5] shrink-0 overflow-hidden">
+                        <img
+                          src={item.image}
+                          alt={itemName}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium text-[#161513] truncate">
+                          {itemName}
+                        </p>
+                        <p className="text-xs text-[#6C665D]">
+                          {item.size} · {item.color} · {t("modoraDemo.checkout.qty", "Qty")}{" "}
+                          {item.quantity}
+                        </p>
+                      </div>
+                      <p className="text-sm font-medium text-[#161513] shrink-0">
+                        ${item.price * item.quantity}
                       </p>
-                      <p className="text-xs text-[#6C665D]">
-                        {item.size} · {item.color} · Qty {item.quantity}
-                      </p>
                     </div>
-                    <p className="text-sm font-medium text-[#161513] shrink-0">
-                      ${item.price * item.quantity}
-                    </p>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
 
               <div className="space-y-2.5 text-sm py-5 border-b border-[#DCD3C4]">
                 <div className="flex justify-between text-[#5E584F]">
-                  <span>Subtotal</span>
+                  <span>{t("modoraDemo.checkout.subtotal", "Subtotal")}</span>
                   <span className="font-medium text-[#161513]">${subtotal}</span>
                 </div>
                 <div className="flex justify-between text-[#5E584F]">
-                  <span>Shipping</span>
+                  <span>{t("modoraDemo.checkout.shipping", "Shipping")}</span>
                   <span className="font-medium text-[#161513]">
-                    {shipping === 0 ? "Complimentary" : `$${shipping}`}
+                    {shipping === 0
+                      ? t("modoraDemo.checkout.complimentary", "Complimentary")
+                      : `$${shipping}`}
                   </span>
                 </div>
               </div>
 
               <div className="flex justify-between items-baseline py-5 text-base font-semibold text-[#161513]">
-                <span>Total</span>
+                <span>{t("modoraDemo.checkout.total", "Total")}</span>
                 <span>${total}</span>
               </div>
 
@@ -400,12 +444,17 @@ export default function ModoraCheckout() {
                 type="submit"
                 className="modora-btn-primary w-full py-4 px-6 text-xs uppercase tracking-[0.16em] font-semibold cursor-pointer"
               >
-                Place Demo Order
+                {t("modoraDemo.checkout.placeOrder", "Place Demo Order")}
               </button>
 
               <div className="mt-4 flex items-center justify-center gap-2 text-[11px] text-[#6C665D]">
                 <LuShieldCheck className="w-4 h-4 text-[#8E7B62]" />
-                <span>Simulated Demo Checkout — No Real Charge</span>
+                <span>
+                  {t(
+                    "modoraDemo.checkout.simulatedNote",
+                    "Simulated Demo Checkout — No Real Charge"
+                  )}
+                </span>
               </div>
             </div>
           </div>

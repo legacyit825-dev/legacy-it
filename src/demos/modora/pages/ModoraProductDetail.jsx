@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   LuArrowLeft,
   LuCheck,
@@ -14,6 +15,7 @@ import { useModoraCart } from "../context/ModoraCartContext";
 import ModoraProductCard from "../components/ModoraProductCard";
 
 function ProductDetailContent({ product }) {
+  const { t } = useTranslation();
   const { addItem } = useModoraCart();
 
   const [selectedImage, setSelectedImage] = useState(0);
@@ -25,6 +27,20 @@ function ProductDetailContent({ product }) {
   );
   const [quantity, setQuantity] = useState(1);
   const [addedFeedback, setAddedFeedback] = useState(false);
+
+  const name = t(`modoraDemo.products.${product.id}.name`, product.name);
+  const category = t(`modoraDemo.categories.${product.category}`, product.category);
+  const description = t(
+    `modoraDemo.products.${product.id}.description`,
+    product.description
+  );
+  const badge = product.badge
+    ? t(`modoraDemo.badges.${product.badge}`, product.badge)
+    : null;
+  const details = t(`modoraDemo.products.${product.id}.details`, {
+    returnObjects: true,
+    defaultValue: product.details,
+  });
 
   const relatedProducts = modoraProducts
     .filter((p) => p.id !== product.id && p.category === product.category)
@@ -50,11 +66,11 @@ function ProductDetailContent({ product }) {
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-xs text-[#6C665D] mb-8 flex-wrap">
         <Link to="/portfolio/ecommerce-demo" className="hover:text-[#161513]">
-          Home
+          {t("modoraDemo.nav.home", "Home")}
         </Link>
         <span>/</span>
         <Link to="/portfolio/ecommerce-demo/shop" className="hover:text-[#161513]">
-          Shop
+          {t("modoraDemo.nav.shop", "Shop")}
         </Link>
         <span>/</span>
         <Link
@@ -63,10 +79,10 @@ function ProductDetailContent({ product }) {
           )}`}
           className="hover:text-[#161513]"
         >
-          {product.category}
+          {category}
         </Link>
         <span>/</span>
-        <span className="text-[#161513] font-medium">{product.name}</span>
+        <span className="text-[#161513] font-medium">{name}</span>
       </nav>
 
       {/* Main Product Grid */}
@@ -88,7 +104,7 @@ function ProductDetailContent({ product }) {
               >
                 <img
                   src={img}
-                  alt={`${product.name} angle ${idx + 1}`}
+                  alt={`${name} ${idx + 1}`}
                   className="w-full h-full object-cover"
                 />
               </button>
@@ -99,10 +115,10 @@ function ProductDetailContent({ product }) {
           <div className="flex-1 relative aspect-[3/4] bg-[#F2EDE5] overflow-hidden">
             <img
               src={product.images[selectedImage] || product.images[0]}
-              alt={product.name}
+              alt={name}
               className="w-full h-full object-cover"
             />
-            {product.badge && (
+            {badge && (
               <span
                 className={`absolute top-4 left-4 px-3 py-1 text-[10px] uppercase tracking-[0.18em] font-semibold ${
                   product.badge === "SALE"
@@ -110,7 +126,7 @@ function ProductDetailContent({ product }) {
                     : "bg-[#FAF8F5]/95 text-[#161513] border border-[#E6DFD3]"
                 }`}
               >
-                {product.badge}
+                {badge}
               </span>
             )}
           </div>
@@ -119,12 +135,12 @@ function ProductDetailContent({ product }) {
         {/* Right: Product Info & Controls */}
         <div className="lg:col-span-5 flex flex-col">
           <div className="flex items-center justify-between gap-2 text-xs text-[#8E7B62] uppercase tracking-[0.16em] font-medium mb-2">
-            <span>{product.category}</span>
+            <span>{category}</span>
             <span className="text-[#9C9489]">{product.sku}</span>
           </div>
 
           <h1 className="modora-serif text-3xl sm:text-4xl font-medium text-[#161513] leading-tight mb-3">
-            {product.name}
+            {name}
           </h1>
 
           {/* Price & Rating */}
@@ -142,12 +158,14 @@ function ProductDetailContent({ product }) {
             <div className="flex items-center gap-1.5 text-xs text-[#6C665D]">
               <LuStar className="w-3.5 h-3.5 fill-[#161513] text-[#161513]" />
               <span className="font-medium text-[#161513]">{product.rating}</span>
-              <span>({product.reviewsCount} reviews)</span>
+              <span>
+                ({product.reviewsCount} {t("modoraDemo.productDetail.reviews", "reviews")})
+              </span>
             </div>
           </div>
 
           <p className="text-sm text-[#5E584F] leading-relaxed mb-7">
-            {product.description}
+            {description}
           </p>
 
           {/* Color Variant Selector */}
@@ -155,7 +173,7 @@ function ProductDetailContent({ product }) {
             <div className="mb-6">
               <div className="flex justify-between text-xs mb-2.5">
                 <span className="uppercase tracking-[0.14em] text-[#6C665D] font-medium">
-                  Shade
+                  {t("modoraDemo.productDetail.shade", "Shade")}
                 </span>
                 <span className="font-medium text-[#161513]">{selectedColor}</span>
               </div>
@@ -183,7 +201,7 @@ function ProductDetailContent({ product }) {
             <div className="mb-7">
               <div className="flex justify-between text-xs mb-2.5">
                 <span className="uppercase tracking-[0.14em] text-[#6C665D] font-medium">
-                  Size
+                  {t("modoraDemo.productDetail.size", "Size")}
                 </span>
                 <span className="font-medium text-[#161513]">{selectedSize}</span>
               </div>
@@ -238,10 +256,13 @@ function ProductDetailContent({ product }) {
               {addedFeedback ? (
                 <>
                   <LuCheck className="w-4 h-4" />
-                  <span>Added to Bag</span>
+                  <span>{t("modoraDemo.productDetail.addedToBag", "Added to Bag")}</span>
                 </>
               ) : (
-                <span>Add to Cart — ${product.price * quantity}</span>
+                <span>
+                  {t("modoraDemo.productDetail.addToCart", "Add to Cart")} — $
+                  {product.price * quantity}
+                </span>
               )}
             </button>
           </div>
@@ -250,26 +271,38 @@ function ProductDetailContent({ product }) {
           <div className="bg-[#F2EDE5] border border-[#E6DFD3] p-4 space-y-2.5 text-xs text-[#5E584F] mb-7">
             <div className="flex items-center gap-2.5">
               <LuTruck className="w-4 h-4 text-[#161513] shrink-0" />
-              <span>Complimentary express shipping on orders over $200</span>
+              <span>
+                {t(
+                  "modoraDemo.productDetail.shippingAssurance",
+                  "Complimentary express shipping on orders over $200"
+                )}
+              </span>
             </div>
             <div className="flex items-center gap-2.5">
               <LuRefreshCw className="w-4 h-4 text-[#161513] shrink-0" />
-              <span>30-day effortless returns & size exchanges (Demo Policy)</span>
+              <span>
+                {t(
+                  "modoraDemo.productDetail.returnsAssurance",
+                  "30-day effortless returns & size exchanges (Demo Policy)"
+                )}
+              </span>
             </div>
           </div>
 
           {/* Craft & Material Details */}
           <div>
             <h3 className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#161513] mb-3">
-              Materials & Care
+              {t("modoraDemo.productDetail.materialsTitle", "Materials & Care")}
             </h3>
             <ul className="space-y-2 text-xs sm:text-sm text-[#5E584F]">
-              {product.details.map((detail, idx) => (
-                <li key={idx} className="flex items-start gap-2">
-                  <span className="w-1 h-1 rounded-full bg-[#8E7B62] mt-2 shrink-0" />
-                  <span>{detail}</span>
-                </li>
-              ))}
+              {(Array.isArray(details) ? details : product.details).map(
+                (detail, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <span className="w-1 h-1 rounded-full bg-[#8E7B62] mt-2 shrink-0" />
+                    <span>{detail}</span>
+                  </li>
+                )
+              )}
             </ul>
           </div>
         </div>
@@ -280,17 +313,17 @@ function ProductDetailContent({ product }) {
         <div className="flex items-end justify-between mb-8">
           <div>
             <p className="text-[11px] uppercase tracking-[0.2em] text-[#8E7B62] font-medium mb-1">
-              Complete the Edit
+              {t("modoraDemo.productDetail.relatedEyebrow", "Complete the Edit")}
             </p>
             <h2 className="modora-serif text-2xl sm:text-3xl font-medium text-[#161513]">
-              Related Products
+              {t("modoraDemo.productDetail.relatedHeading", "Related Products")}
             </h2>
           </div>
           <Link
             to="/portfolio/ecommerce-demo/shop"
             className="text-xs uppercase tracking-[0.14em] font-medium border-b border-[#161513] pb-0.5 text-[#161513]"
           >
-            View All
+            {t("modoraDemo.productDetail.viewAll", "View All")}
           </Link>
         </div>
 
@@ -305,6 +338,7 @@ function ProductDetailContent({ product }) {
 }
 
 export default function ModoraProductDetail() {
+  const { t } = useTranslation();
   const { id } = useParams();
   const product = modoraProducts.find((p) => p.id === id);
 
@@ -312,17 +346,20 @@ export default function ModoraProductDetail() {
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-8 py-24 text-center">
         <h1 className="modora-serif text-3xl font-medium text-[#161513] mb-3">
-          Piece Not Found
+          {t("modoraDemo.productDetail.notFoundTitle", "Piece Not Found")}
         </h1>
         <p className="text-sm text-[#6C665D] mb-8">
-          The product you are looking for may have moved or is no longer available.
+          {t(
+            "modoraDemo.productDetail.notFoundDesc",
+            "The product you are looking for may have moved or is no longer available."
+          )}
         </p>
         <Link
           to="/portfolio/ecommerce-demo/shop"
           className="modora-btn-primary inline-flex items-center gap-2 px-6 py-3 text-xs uppercase tracking-[0.14em] font-semibold"
         >
           <LuArrowLeft className="w-4 h-4" />
-          <span>Return to Shop</span>
+          <span>{t("modoraDemo.productDetail.returnToShop", "Return to Shop")}</span>
         </Link>
       </div>
     );

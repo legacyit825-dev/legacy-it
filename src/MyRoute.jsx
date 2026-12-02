@@ -25,6 +25,8 @@ import ModoraProductDetail from "./demos/modora/pages/ModoraProductDetail";
 import ModoraCart from "./demos/modora/pages/ModoraCart";
 import ModoraCheckout from "./demos/modora/pages/ModoraCheckout";
 
+import NexoraLanding from "./demos/nexora/pages/NexoraLanding";
+
 const MyRoute = () => {
   return (
     <Routes>
@@ -45,6 +47,9 @@ const MyRoute = () => {
         <Route path="checkout" element={<ModoraCheckout />} />
         <Route path="*" element={<Navigate to="/portfolio/ecommerce-demo" replace />} />
       </Route>
+
+      {/* Isolated SaaS Startup Template Demo (NEXORA) */}
+      <Route path="/portfolio/saas-demo" element={<NexoraLanding />} />
 
       {/* Individual Services */}
       <Route path="/services/web-development" element={<WebDevelopment />} />

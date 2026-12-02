@@ -1700,8 +1700,8 @@
       "cta": "Explore Our Work"
     },
     "featured": {
-      "title": "Modern E-commerce Store",
-      "category": "E-commerce Website Design & Development",
+      "title": "MODORA – E-commerce Store",
+      "category": "E-commerce Website",
       "description": "A modern online shopping experience designed to make product discovery, browsing, and purchasing simple and enjoyable.",
       "servicesLabel": "Services Provided",
       "services": [
@@ -1896,12 +1896,60 @@
           "Consistent cinematic teal-and-slate color grade across all scenes",
           "Frame-accurate rhythm synced to beat markers for maximum retention"
         ]
+      },
+      "nexora-saas": {
+        "title": "NEXORA – SaaS Startup Website",
+        "category": "SaaS Website / Startup Landing Page",
+        "badge": "Interactive Live Demo",
+        "shortDesc": "Conversion-focused SaaS landing page template featuring an interactive dashboard preview, product showcase tabs, monthly/yearly pricing toggle, and FAQ accordion.",
+        "overview": "NEXORA is an interactive SaaS startup landing page demonstration built to show how Legacy IT designs and structures high-clarity marketing websites for software products. Using a crisp light visual system of white, cool slate, deep indigo, and violet accents, visitors can explore interactive product previews, compare sample pricing plans, and test responsive navigation across desktop and mobile.",
+        "objectives": [
+          "Present a software product clearly through an interactive hero dashboard preview.",
+          "Communicate features, workflows, and team use cases in scannable sections.",
+          "Demonstrate interactive pricing toggles, comparison tables, and FAQ accordions.",
+          "Maintain responsive readability and zero horizontal overflow on mobile viewports."
+        ],
+        "services": [
+          "Website Design",
+          "SaaS UI/UX",
+          "Frontend Development",
+          "Responsive Design"
+        ],
+        "highlights": [
+          "Independent light cool-gray and indigo visual system isolated from Legacy IT and MODORA",
+          "Interactive hero workspace mockup with switchable sidebar views and activity charts",
+          "Monthly/Yearly sample billing toggle paired with a full feature comparison table",
+          "Smooth section scrolling, accessible FAQ accordion, and non-transactional demo modals"
+        ],
+        "technologies": [
+          "React 19",
+          "React Router",
+          "Scoped CSS & Tailwind",
+          "Responsive UI Components"
+        ]
       }
     },
     "cta": {
       "headline": "Have an Idea Worth Building?",
       "description": "Let's create something meaningful for your business. Tell us about your project and we'll help bring it to life.",
       "button": "Start Your Project"
+    },
+    "saasFeatured": {
+      "title": "NEXORA – SaaS Startup Website",
+      "category": "SaaS Website / Startup Landing Page",
+      "description": "A modern SaaS marketing website designed to present a software product, explain its features, communicate its value, and convert visitors into potential customers.",
+      "services": [
+        "Website Design",
+        "SaaS UI/UX",
+        "Frontend Development",
+        "Responsive Design"
+      ],
+      "desktopLabel": "Desktop SaaS Landing",
+      "previewTabs": {
+        "hero": "Hero & Dashboard",
+        "showcase": "Workspace Views",
+        "pricing": "Sample Pricing"
+      }
     }
   }
 }
