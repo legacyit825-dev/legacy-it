@@ -243,19 +243,6 @@ export default function Portfolio() {
                     </span>
                     <LuExternalLink className="w-4 h-4" />
                   </Link>
-
-                  <Link
-                    to="/portfolio/project/modora-ecommerce"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-medium text-slate-200 hover:text-white bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-cyan-500/40 transition-all duration-300"
-                  >
-                    <span>
-                      {t(
-                        "portfolioPage.featured.viewDetails",
-                        "View Project Details"
-                      )}
-                    </span>
-                    <LuArrowRight className="w-4 h-4" />
-                  </Link>
                 </div>
               </div>
 
@@ -332,19 +319,6 @@ export default function Portfolio() {
                       {t("portfolioPage.featured.livePreview", "Live Preview")}
                     </span>
                     <LuExternalLink className="w-4 h-4" />
-                  </Link>
-
-                  <Link
-                    to="/portfolio/project/nexora-saas"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-medium text-slate-200 hover:text-white bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-cyan-500/40 transition-all duration-300"
-                  >
-                    <span>
-                      {t(
-                        "portfolioPage.featured.viewDetails",
-                        "View Project Details"
-                      )}
-                    </span>
-                    <LuArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
               </div>

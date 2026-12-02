@@ -7,7 +7,6 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Services from "./pages/Services";
 import Portfolio from "./pages/Portfolio";
-import PortfolioProjectDetail from "./pages/PortfolioProjectDetail";
 
 import WebDevelopment from "./pages/WebDevelopment";
 import MobileDevelopment from "./pages/MobileDevelopment";
@@ -36,7 +35,6 @@ const MyRoute = () => {
       <Route path="/contact" element={<Contact />} />
       <Route path="/services" element={<Services />} />
       <Route path="/portfolio" element={<Portfolio />} />
-      <Route path="/portfolio/project/:projectId" element={<PortfolioProjectDetail />} />
 
       {/* Isolated E-Commerce Demo Store (MODORA) */}
       <Route path="/portfolio/ecommerce-demo" element={<ModoraLayout />}>
