@@ -1,13 +1,22 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { LuArrowRight, LuCheck } from "react-icons/lu";
 import { FaInstagram, FaPinterestP, FaFacebookF } from "react-icons/fa";
+import { useGsapStagger } from "../animations/useModoraAnimations";
 
 export default function ModoraFooter() {
   const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const footerGridRef = useRef(null);
+
+  useGsapStagger(footerGridRef, ".modora-footer-col", {
+    y: 18,
+    stagger: 0.08,
+    duration: 0.65,
+    start: "top 90%",
+  });
 
   const handleSubscribe = (e) => {
     e.preventDefault();
@@ -19,9 +28,12 @@ export default function ModoraFooter() {
   return (
     <footer className="bg-[#EFEAE2] text-[#161513] border-t border-[#E1D8CA] mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#DCD3C4]">
+        <div
+          ref={footerGridRef}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#DCD3C4]"
+        >
           {/* About MODORA */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="lg:col-span-4 space-y-4 modora-footer-col">
             <Link
               to="/portfolio/ecommerce-demo"
               className="modora-serif text-2xl font-semibold tracking-[0.18em] text-[#161513] inline-block"
@@ -42,7 +54,7 @@ export default function ModoraFooter() {
                 href="#instagram-demo"
                 onClick={(e) => e.preventDefault()}
                 aria-label="Instagram (Demo)"
-                className="w-8 h-8 rounded-full border border-[#D4C9B8] flex items-center justify-center text-[#161513] hover:bg-[#161513] hover:text-[#FAF8F5] transition-colors text-xs"
+                className="w-8 h-8 rounded-full border border-[#D4C9B8] flex items-center justify-center text-[#161513] hover:bg-[#161513] hover:text-[#FAF8F5] transition-all duration-200 hover:scale-105 text-xs"
               >
                 <FaInstagram />
               </a>
@@ -50,7 +62,7 @@ export default function ModoraFooter() {
                 href="#pinterest-demo"
                 onClick={(e) => e.preventDefault()}
                 aria-label="Pinterest (Demo)"
-                className="w-8 h-8 rounded-full border border-[#D4C9B8] flex items-center justify-center text-[#161513] hover:bg-[#161513] hover:text-[#FAF8F5] transition-colors text-xs"
+                className="w-8 h-8 rounded-full border border-[#D4C9B8] flex items-center justify-center text-[#161513] hover:bg-[#161513] hover:text-[#FAF8F5] transition-all duration-200 hover:scale-105 text-xs"
               >
                 <FaPinterestP />
               </a>
@@ -58,7 +70,7 @@ export default function ModoraFooter() {
                 href="#facebook-demo"
                 onClick={(e) => e.preventDefault()}
                 aria-label="Facebook (Demo)"
-                className="w-8 h-8 rounded-full border border-[#D4C9B8] flex items-center justify-center text-[#161513] hover:bg-[#161513] hover:text-[#FAF8F5] transition-colors text-xs"
+                className="w-8 h-8 rounded-full border border-[#D4C9B8] flex items-center justify-center text-[#161513] hover:bg-[#161513] hover:text-[#FAF8F5] transition-all duration-200 hover:scale-105 text-xs"
               >
                 <FaFacebookF />
               </a>
@@ -66,7 +78,7 @@ export default function ModoraFooter() {
           </div>
 
           {/* Shop Links */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 modora-footer-col">
             <h4 className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#161513] mb-4">
               {t("modoraDemo.footer.shopTitle", "Shop")}
             </h4>
@@ -74,7 +86,7 @@ export default function ModoraFooter() {
               <li>
                 <Link
                   to="/portfolio/ecommerce-demo/shop"
-                  className="hover:text-[#161513] transition-colors"
+                  className="modora-nav-link inline-block py-0.5 hover:text-[#161513] transition-colors"
                 >
                   {t("modoraDemo.footer.allProducts", "All Products")}
                 </Link>
@@ -82,7 +94,7 @@ export default function ModoraFooter() {
               <li>
                 <Link
                   to="/portfolio/ecommerce-demo/shop?category=Clothing"
-                  className="hover:text-[#161513] transition-colors"
+                  className="modora-nav-link inline-block py-0.5 hover:text-[#161513] transition-colors"
                 >
                   {t("modoraDemo.categories.Clothing", "Clothing")}
                 </Link>
@@ -90,7 +102,7 @@ export default function ModoraFooter() {
               <li>
                 <Link
                   to="/portfolio/ecommerce-demo/shop?category=Accessories"
-                  className="hover:text-[#161513] transition-colors"
+                  className="modora-nav-link inline-block py-0.5 hover:text-[#161513] transition-colors"
                 >
                   {t("modoraDemo.categories.Accessories", "Accessories")}
                 </Link>
@@ -98,7 +110,7 @@ export default function ModoraFooter() {
               <li>
                 <Link
                   to="/portfolio/ecommerce-demo/shop?category=Footwear"
-                  className="hover:text-[#161513] transition-colors"
+                  className="modora-nav-link inline-block py-0.5 hover:text-[#161513] transition-colors"
                 >
                   {t("modoraDemo.categories.Footwear", "Footwear")}
                 </Link>
@@ -106,7 +118,7 @@ export default function ModoraFooter() {
               <li>
                 <Link
                   to="/portfolio/ecommerce-demo/shop?category=Lifestyle"
-                  className="hover:text-[#161513] transition-colors"
+                  className="modora-nav-link inline-block py-0.5 hover:text-[#161513] transition-colors"
                 >
                   {t("modoraDemo.categories.Lifestyle", "Lifestyle")}
                 </Link>
@@ -115,7 +127,7 @@ export default function ModoraFooter() {
           </div>
 
           {/* Customer Support */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 modora-footer-col">
             <h4 className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#161513] mb-4">
               {t("modoraDemo.footer.supportTitle", "Support")}
             </h4>
@@ -123,7 +135,7 @@ export default function ModoraFooter() {
               <li>
                 <Link
                   to="/portfolio/ecommerce-demo/shop?filter=new"
-                  className="hover:text-[#161513] transition-colors"
+                  className="modora-nav-link inline-block py-0.5 hover:text-[#161513] transition-colors"
                 >
                   {t("modoraDemo.nav.newArrivals", "New Arrivals")}
                 </Link>
@@ -131,7 +143,7 @@ export default function ModoraFooter() {
               <li>
                 <Link
                   to="/portfolio/ecommerce-demo/cart"
-                  className="hover:text-[#161513] transition-colors"
+                  className="modora-nav-link inline-block py-0.5 hover:text-[#161513] transition-colors"
                 >
                   {t("modoraDemo.nav.bag", "Shopping Bag")}
                 </Link>
@@ -139,7 +151,7 @@ export default function ModoraFooter() {
               <li>
                 <Link
                   to="/portfolio/ecommerce-demo/checkout"
-                  className="hover:text-[#161513] transition-colors"
+                  className="modora-nav-link inline-block py-0.5 hover:text-[#161513] transition-colors"
                 >
                   {t("modoraDemo.footer.checkoutDemo", "Checkout Demo")}
                 </Link>
@@ -147,7 +159,7 @@ export default function ModoraFooter() {
               <li>
                 <Link
                   to="/portfolio"
-                  className="hover:text-[#161513] transition-colors font-medium text-[#161513]"
+                  className="modora-nav-link inline-block py-0.5 hover:text-[#161513] transition-colors font-medium text-[#161513]"
                 >
                   {t("modoraDemo.footer.legacyPortfolio", "Legacy IT Portfolio")}
                 </Link>
@@ -156,7 +168,7 @@ export default function ModoraFooter() {
           </div>
 
           {/* Newsletter */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="lg:col-span-4 space-y-4 modora-footer-col">
             <h4 className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#161513]">
               {t("modoraDemo.footer.newsletterTitle", "Newsletter")}
             </h4>
@@ -189,7 +201,7 @@ export default function ModoraFooter() {
                 <button
                   type="submit"
                   aria-label="Subscribe"
-                  className="modora-btn-primary px-4 py-2.5 inline-flex items-center justify-center cursor-pointer"
+                  className="modora-btn-primary px-4 py-2.5 inline-flex items-center justify-center cursor-pointer active:scale-95"
                 >
                   <LuArrowRight className="w-4 h-4" />
                 </button>

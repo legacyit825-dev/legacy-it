@@ -1,9 +1,14 @@
-import React, { useState } from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { LuSearch, LuSlidersHorizontal, LuX } from "react-icons/lu";
 import { modoraProducts } from "../data/products";
 import ModoraProductCard from "../components/ModoraProductCard";
+import {
+  gsap,
+  MODORA_EASE,
+  MODORA_MM_QUERIES,
+} from "../animations/gsapConfig";
 
 const CATEGORIES = ["All", "Clothing", "Accessories", "Footwear", "Lifestyle"];
 
@@ -11,6 +16,10 @@ export default function ModoraShop() {
   const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const [sortBy, setSortBy] = useState("featured");
+
+  const shopRef = useRef(null);
+  const gridRef = useRef(null);
+  const emptyRef = useRef(null);
 
   const rawCategory = searchParams.get("category") || "All";
   const selectedCategory = CATEGORIES.includes(rawCategory)
@@ -88,10 +97,74 @@ export default function ModoraShop() {
       ? t(`modoraDemo.categories.${selectedCategory}`, selectedCategory)
       : t("modoraDemo.shop.allProducts", "All Products");
 
+  // Header & filter bar initial entrance
+  useLayoutEffect(() => {
+    const root = shopRef.current;
+    if (!root) return undefined;
+
+    const mm = gsap.matchMedia();
+    mm.add(MODORA_MM_QUERIES.motionOk, () => {
+      const ctx = gsap.context(() => {
+        gsap.from(".modora-shop-chrome", {
+          y: 16,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: MODORA_EASE.editorial,
+          clearProps: "transform,opacity",
+        });
+      }, root);
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, []);
+
+  // Product grid staggered reveal on filter / sort changes (instant while typing search)
+  useLayoutEffect(() => {
+    const grid = gridRef.current;
+    const empty = emptyRef.current;
+    const mm = gsap.matchMedia();
+
+    mm.add(MODORA_MM_QUERIES.motionOk, () => {
+      if (grid) {
+        const cards = grid.querySelectorAll(".modora-product-card");
+        if (cards.length) {
+          gsap.fromTo(
+            cards,
+            { y: 20, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.55,
+              stagger: { amount: 0.35, from: "start" },
+              ease: MODORA_EASE.editorial,
+              clearProps: "transform,opacity",
+            }
+          );
+        }
+      } else if (empty) {
+        gsap.fromTo(
+          empty,
+          { y: 16, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.45,
+            ease: MODORA_EASE.editorial,
+            clearProps: "transform,opacity",
+          }
+        );
+      }
+    });
+
+    return () => mm.revert();
+  }, [selectedCategory, collectionFilter, sortBy, filteredProducts.length]);
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16 modora-animate-in">
+    <div ref={shopRef} className="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
       {/* Page Title */}
-      <div className="border-b border-[#E6DFD3] pb-8 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="modora-shop-chrome border-b border-[#E6DFD3] pb-8 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <p className="text-[11px] uppercase tracking-[0.2em] text-[#8E7B62] font-medium mb-2">
             {t("modoraDemo.shop.eyebrow", "MODORA Catalog")}
@@ -110,7 +183,7 @@ export default function ModoraShop() {
       </div>
 
       {/* Filter & Search Toolbar */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-10">
+      <div className="modora-shop-chrome flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-10">
         {/* Category Pills */}
         <div className="flex flex-wrap items-center gap-2">
           {CATEGORIES.map((cat) => {
@@ -120,7 +193,7 @@ export default function ModoraShop() {
                 key={cat}
                 type="button"
                 onClick={() => handleCategoryChange(cat)}
-                className={`px-4 py-2 text-xs uppercase tracking-[0.12em] font-medium transition-colors cursor-pointer border ${
+                className={`px-4 py-2 text-xs uppercase tracking-[0.12em] font-medium transition-all duration-200 active:scale-95 cursor-pointer border ${
                   active
                     ? "bg-[#161513] text-[#FAF8F5] border-[#161513]"
                     : "bg-transparent text-[#6C665D] border-[#DFD7C9] hover:border-[#161513] hover:text-[#161513]"
@@ -135,7 +208,7 @@ export default function ModoraShop() {
             <button
               type="button"
               onClick={() => handleCollectionChange("all")}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs bg-[#EFEAE2] text-[#161513] border border-[#D4C9B8] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs bg-[#EFEAE2] text-[#161513] border border-[#D4C9B8] cursor-pointer active:scale-95"
             >
               <span>
                 {collectionFilter === "new"
@@ -197,13 +270,19 @@ export default function ModoraShop() {
 
       {/* Product Grid or Empty State */}
       {filteredProducts.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
+        <div
+          ref={gridRef}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10"
+        >
           {filteredProducts.map((product) => (
             <ModoraProductCard key={product.id} product={product} />
           ))}
         </div>
       ) : (
-        <div className="bg-[#F2EDE5] border border-[#E6DFD3] py-16 px-6 text-center max-w-lg mx-auto my-8">
+        <div
+          ref={emptyRef}
+          className="bg-[#F2EDE5] border border-[#E6DFD3] py-16 px-6 text-center max-w-lg mx-auto my-8"
+        >
           <h2 className="modora-serif text-2xl font-medium text-[#161513] mb-2">
             {t("modoraDemo.shop.noMatchTitle", "No matching pieces found")}
           </h2>
@@ -216,7 +295,7 @@ export default function ModoraShop() {
           <button
             type="button"
             onClick={resetFilters}
-            className="modora-btn-primary px-6 py-2.5 text-xs uppercase tracking-[0.14em] font-semibold cursor-pointer"
+            className="modora-btn-primary px-6 py-2.5 text-xs uppercase tracking-[0.14em] font-semibold cursor-pointer active:scale-95"
           >
             {t("modoraDemo.shop.resetFilters", "Reset Filters")}
           </button>

@@ -1742,6 +1742,54 @@
         "showcase": "Workspace Views",
         "pricing": "Sample Pricing"
       }
+    },
+    "cafeFeatured": {
+      "category": "Restaurant / Café Website · Fictional Concept",
+      "title": "BREW & BLOOM – Café Website",
+      "description": "A fictional café concept combining editorial design, warm food photography, fluid scroll choreography, and an interactive digital menu experience.",
+      "services": [
+        "Editorial Web Design",
+        "Editorial Motion Design",
+        "Interactive Digital Menu",
+        "Responsive Concept Build"
+      ],
+      "previewTabs": {
+        "hero": "Hero & Story",
+        "menu": "Signature Menu",
+        "gallery": "Atmosphere"
+      }
+    },
+    "agencyFeatured": {
+      "category": "Creative Agency / Portfolio Website · Fictional Concept",
+      "title": "FORME STUDIO – Creative Agency Portfolio",
+      "description": "An experimental digital studio website concept showcasing creative direction, branding, web design, and digital experiences through bold typography, immersive visuals, and sophisticated motion design.",
+      "services": [
+        "Art Direction & UI",
+        "Expressive Typography",
+        "Interactive Motion & Cursor",
+        "Responsive Studio Concept"
+      ],
+      "previewTabs": {
+        "hero": "Hero & Manifesto",
+        "work": "Selected Work",
+        "services": "Capabilities"
+      }
+    },
+    "coachFeatured": {
+      "category": "Personal Brand / Coaching Website · Fictional Concept",
+      "title": "ELEVATE – Personal Brand & Coaching Platform",
+      "description": "A serene editorial coaching website concept combining warm portraiture, bespoke serif typography, structured program details, and an interactive discovery call booking flow.",
+      "services": [
+        "Editorial Brand Design",
+        "Coaching Program Flows",
+        "Discovery Call Booking UI",
+        "Responsive Concept Build"
+      ],
+      "previewTabs": {
+        "hero": "Hero & Coach",
+        "programs": "Coaching Programs",
+        "booking": "Discovery Booking"
+      }
     }
   }
 }

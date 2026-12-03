@@ -1,5 +1,5 @@
 /* Scoped styles for the NEXORA SaaS Startup Template Demo.
-   Isolated under .nexora-root so Legacy IT (#070913) and MODORA (#FAF8F5) styles never bleed in. */
+   Isolated under .nexora-root so Legacy IT (#070913) and other templates never bleed in. */
 
 .nexora-root {
   --nx-bg: #ffffff;
@@ -27,25 +27,65 @@
   border: 1px solid var(--nx-border);
   border-radius: 1rem;
   box-shadow: 0 4px 20px rgba(15, 23, 42, 0.035);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.24s ease, box-shadow 0.24s ease, transform 0.24s ease;
 }
 
 .nexora-card:hover {
-  border-color: #c7d2fe;
-  box-shadow: 0 12px 30px rgba(79, 70, 229, 0.08);
+  border-color: #a5b4fc;
+  box-shadow: 0 16px 36px -8px rgba(79, 70, 229, 0.11);
 }
 
-@keyframes nexora-fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
+/* Crisp SaaS underline indicator for navbar links */
+.nexora-nav-link {
+  position: relative;
+}
+
+.nexora-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background-color: var(--nx-accent);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nexora-nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Restrained live status pulse ring */
+@keyframes nx-status-pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  50% {
+    transform: scale(1.45);
+    opacity: 0.25;
   }
 }
 
-.nexora-animate-in {
-  animation: nexora-fade-in 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+.nx-status-ring {
+  animation: nx-status-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nexora-card,
+  .nexora-nav-link::after {
+    transition-duration: 0.01ms !important;
+  }
+
+  .nx-status-ring {
+    animation: none !important;
+  }
 }

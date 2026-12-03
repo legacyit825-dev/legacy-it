@@ -14,10 +14,9 @@ export const nexoraTranslations = {
       startTrial: "Start Free Trial",
     },
     hero: {
-      tagline: "NEXORA — Work Smarter. Build Faster. Grow Better.",
-      headline: "Everything Your Team Needs to Work Smarter.",
+      headline: "Everything Your Team Needs to Work Together.",
       subtext:
-        "Bring your team's workflow, collaboration, and productivity into one powerful platform. Simplify everyday work and focus on what matters most.",
+        "Bring your team's tasks, project schedules, and status updates into one workspace.",
       primaryCta: "Start Free Trial",
       secondaryCta: "Explore Features",
     },
@@ -77,11 +76,7 @@ export const nexoraTranslations = {
         tasksWord: "tasks",
       },
     },
-    trustedBy: {
-      caption: "Illustrative Placeholder Partner Logos (Template Demonstration)",
-    },
     features: {
-      eyebrow: "Core Capabilities",
       heading: "Everything You Need to Move Forward",
       subtext:
         "Structured workflows, collaborative discussions, and operational reporting arranged in one focused workspace.",
@@ -125,7 +120,6 @@ export const nexoraTranslations = {
       ],
     },
     showcase: {
-      eyebrow: "Product Interface",
       heading: "Built for Clarity Across Every View",
       subtext:
         "Switch between sample workspace modules to inspect how NEXORA organizes projects, conversations, and analytics.",
@@ -136,7 +130,6 @@ export const nexoraTranslations = {
       },
     },
     howItWorks: {
-      eyebrow: "How It Works",
       heading: "Up and Running in Three Steps",
       steps: [
         {
@@ -160,7 +153,6 @@ export const nexoraTranslations = {
       ],
     },
     solutions: {
-      eyebrow: "Solutions by Team Type",
       heading: "Structured for Teams at Every Stage",
       items: [
         {
@@ -294,7 +286,6 @@ export const nexoraTranslations = {
       ],
     },
     faq: {
-      eyebrow: "Frequently Asked Questions",
       heading: "Common Questions About NEXORA",
       items: [
         {
@@ -325,14 +316,14 @@ export const nexoraTranslations = {
       ],
     },
     cta: {
-      heading: "Ready to Transform the Way Your Team Works?",
+      heading: "Organize Your Team's Projects and Tasks in One Place",
       subtext:
-        "Explore how Legacy IT designs and engineers clean, conversion-focused SaaS landing pages for modern software products.",
+        "Explore how Legacy IT designs and engineers clean, conversion-focused SaaS landing pages for software products.",
       primaryBtn: "Start Your Free Trial",
       secondaryBtn: "Build a SaaS Site With Legacy IT",
     },
     footer: {
-      tagline: "Work Smarter. Build Faster. Grow Better.",
+      tagline: "Project Tracking, Team Chat & Sprint Analytics",
       desc: "A fictional SaaS workspace template demonstrating modern software landing page structure, interactive product previews, and conversion-focused UI.",
       productTitle: "Product",
       overview: "Overview",
@@ -384,10 +375,9 @@ export const nexoraTranslations = {
       startTrial: "Prueba Gratis",
     },
     hero: {
-      tagline: "NEXORA — Trabaja Mejor. Construye Más Rápido. Crece Mejor.",
-      headline: "Todo Lo Que Tu Equipo Necesita Para Trabajar Mejor.",
+      headline: "Todo Lo Que Tu Equipo Necesita Para Trabajar Junto.",
       subtext:
-        "Reúne el flujo de trabajo, la colaboración y la productividad de tu equipo en una sola plataforma. Simplifica el trabajo diario y enfócate en lo importante.",
+        "Reúne las tareas, cronogramas y avances de tu equipo en un solo espacio de trabajo.",
       primaryCta: "Iniciar Prueba Gratis",
       secondaryCta: "Explorar Funciones",
     },
@@ -447,11 +437,7 @@ export const nexoraTranslations = {
         tasksWord: "tareas",
       },
     },
-    trustedBy: {
-      caption: "Logotipos de Socios Ilustrativos (Demostración de Plantilla)",
-    },
     features: {
-      eyebrow: "Capacidades Principales",
       heading: "Todo Lo Que Necesitas Para Avanzar",
       subtext:
         "Flujos estructurados, discusiones colaborativas y reportes operativos organizados en un solo espacio.",
@@ -495,7 +481,6 @@ export const nexoraTranslations = {
       ],
     },
     showcase: {
-      eyebrow: "Interfaz del Producto",
       heading: "Diseñado Para Claridad en Cada Vista",
       subtext:
         "Cambia entre módulos de muestra para ver cómo NEXORA organiza proyectos, conversaciones y analítica.",
@@ -506,7 +491,6 @@ export const nexoraTranslations = {
       },
     },
     howItWorks: {
-      eyebrow: "Cómo Funciona",
       heading: "En Marcha en Tres Pasos",
       steps: [
         {
@@ -530,7 +514,6 @@ export const nexoraTranslations = {
       ],
     },
     solutions: {
-      eyebrow: "Soluciones por Tipo de Equipo",
       heading: "Estructurado Para Equipos en Cada Etapa",
       items: [
         {
@@ -664,7 +647,6 @@ export const nexoraTranslations = {
       ],
     },
     faq: {
-      eyebrow: "Preguntas Frecuentes",
       heading: "Dudas Comunes Sobre NEXORA",
       items: [
         {
@@ -695,14 +677,14 @@ export const nexoraTranslations = {
       ],
     },
     cta: {
-      heading: "¿Listo Para Transformar La Forma En Que Trabaja Tu Equipo?",
+      heading: "Organiza Los Proyectos y Tareas de Tu Equipo en Un Solo Lugar",
       subtext:
-        "Explora cómo Legacy IT diseña y desarrolla páginas SaaS limpias y orientadas a conversión para productos de software modernos.",
+        "Explora cómo Legacy IT diseña y desarrolla páginas SaaS limpias y orientadas a conversión para productos de software.",
       primaryBtn: "Iniciar Tu Prueba Gratis",
       secondaryBtn: "Construye un Sitio SaaS con Legacy IT",
     },
     footer: {
-      tagline: "Trabaja Mejor. Construye Más Rápido. Crece Mejor.",
+      tagline: "Seguimiento de Proyectos, Chat y Analítica de Sprints",
       desc: "Plantilla ficticia de espacio SaaS que demuestra estructura moderna de landing page, vistas previas interactivas y UI enfocada en conversión.",
       productTitle: "Producto",
       overview: "Resumen",
@@ -754,10 +736,9 @@ export const nexoraTranslations = {
       startTrial: "Teste Grátis",
     },
     hero: {
-      tagline: "NEXORA — Trabalhe Melhor. Construa Mais Rápido. Cresça Melhor.",
-      headline: "Tudo Que Sua Equipe Precisa Para Trabalhar Melhor.",
+      headline: "Tudo Que Sua Equipe Precisa Para Trabalhar Junto.",
       subtext:
-        "Reúna o fluxo de trabalho, a colaboração e a produtividade da sua equipe em uma única plataforma. Simplifique o dia a dia e foque no que importa.",
+        "Reúna as tarefas, cronogramas e atualizações da sua equipe em um único espaço de trabalho.",
       primaryCta: "Iniciar Teste Grátis",
       secondaryCta: "Explorar Recursos",
     },
@@ -817,11 +798,7 @@ export const nexoraTranslations = {
         tasksWord: "tarefas",
       },
     },
-    trustedBy: {
-      caption: "Logotipos de Parceiros Ilustrativos (Demonstração de Modelo)",
-    },
     features: {
-      eyebrow: "Capacidades Principais",
       heading: "Tudo Que Você Precisa Para Avançar",
       subtext:
         "Fluxos estruturados, discussões colaborativas e relatórios operacionais organizados em um único espaço.",
@@ -865,7 +842,6 @@ export const nexoraTranslations = {
       ],
     },
     showcase: {
-      eyebrow: "Interface do Produto",
       heading: "Feito Para Clareza em Cada Visão",
       subtext:
         "Alterne entre módulos de exemplo para inspecionar como a NEXORA organiza projetos, conversas e análises.",
@@ -876,7 +852,6 @@ export const nexoraTranslations = {
       },
     },
     howItWorks: {
-      eyebrow: "Como Funciona",
       heading: "No Ar em Três Passos",
       steps: [
         {
@@ -900,7 +875,6 @@ export const nexoraTranslations = {
       ],
     },
     solutions: {
-      eyebrow: "Soluções por Tipo de Equipe",
       heading: "Estruturado Para Equipes em Cada Fase",
       items: [
         {
@@ -1034,7 +1008,6 @@ export const nexoraTranslations = {
       ],
     },
     faq: {
-      eyebrow: "Perguntas Frequentes",
       heading: "Dúvidas Comuns Sobre a NEXORA",
       items: [
         {
@@ -1065,14 +1038,14 @@ export const nexoraTranslations = {
       ],
     },
     cta: {
-      heading: "Pronto Para Transformar a Forma Como Sua Equipe Trabalha?",
+      heading: "Organize os Projetos e Tarefas da Sua Equipe em Um Só Lugar",
       subtext:
-        "Explore como a Legacy IT projeta e desenvolve páginas SaaS limpas e focadas em conversão para produtos de software modernos.",
+        "Explore como a Legacy IT projeta e desenvolve páginas SaaS limpas e focadas em conversão para produtos de software.",
       primaryBtn: "Iniciar Seu Teste Grátis",
       secondaryBtn: "Criar um Site SaaS com a Legacy IT",
     },
     footer: {
-      tagline: "Trabalhe Melhor. Construa Mais Rápido. Cresça Melhor.",
+      tagline: "Gestão de Projetos, Chat de Equipe e Análises de Sprints",
       desc: "Modelo fictício de espaço SaaS demonstrando estrutura moderna de landing page, prévias interativas e UI focada em conversão.",
       productTitle: "Produto",
       overview: "Visão Geral",

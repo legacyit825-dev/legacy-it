@@ -1,0 +1,102 @@
+/* Scoped styles for the ELEVATE Personal Brand & Coaching Website Template.
+   Isolated under .coach-root so Legacy IT, MODORA, NEXORA, BREW & BLOOM, and FORME STUDIO never bleed in. */
+
+.coach-root {
+  --coach-ivory: #f7f4ee;
+  --coach-charcoal: #22211f;
+  --coach-gold: #b69a68;
+  --coach-beige: #e9e2d7;
+  --coach-white: #ffffff;
+  --coach-muted: #77736d;
+
+  background-color: var(--coach-ivory);
+  color: var(--coach-charcoal);
+  color-scheme: light;
+  font-family: "Inter", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.coach-serif {
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+.coach-btn-primary {
+  background-color: var(--coach-charcoal);
+  color: var(--coach-white);
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.coach-btn-primary:hover {
+  background-color: #363431;
+}
+
+.coach-btn-gold {
+  background-color: var(--coach-gold);
+  color: var(--coach-white);
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.coach-btn-gold:hover {
+  background-color: #a38756;
+}
+
+.coach-btn-outline {
+  border: 1px solid var(--coach-charcoal);
+  color: var(--coach-charcoal);
+  background-color: transparent;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.coach-btn-outline:hover {
+  background-color: var(--coach-charcoal);
+  color: var(--coach-white);
+}
+
+.coach-input {
+  background-color: var(--coach-white);
+  border: 1px solid #dcd4c6;
+  color: var(--coach-charcoal);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.coach-input:focus {
+  outline: none;
+  border-color: var(--coach-gold);
+  box-shadow: 0 0 0 1px var(--coach-gold);
+}
+
+.coach-input::placeholder {
+  color: #9b958e;
+}
+
+.coach-nav-link {
+  position: relative;
+}
+
+.coach-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--coach-gold);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.coach-nav-link:hover::after,
+.coach-nav-link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coach-btn-primary,
+  .coach-btn-gold,
+  .coach-btn-outline,
+  .coach-input,
+  .coach-nav-link::after {
+    transition-duration: 0.01ms !important;
+  }
+}

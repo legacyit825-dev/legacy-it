@@ -1,0 +1,112 @@
+/* Scoped styles for the BREW & BLOOM Specialty Café Website Template.
+   Isolated under .cafe-root so Legacy IT, MODORA, and NEXORA styles never bleed in. */
+
+.cafe-root {
+  --cafe-cream: #f5f0e8;
+  --cafe-espresso: #382820;
+  --cafe-deep: #211915;
+  --cafe-sage: #89917a;
+  --cafe-caramel: #b98255;
+  --cafe-soft: #fffdf8;
+  --cafe-border: #e4dacb;
+
+  background-color: var(--cafe-cream);
+  color: var(--cafe-espresso);
+  color-scheme: light;
+  font-family: "Inter", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.cafe-serif {
+  font-family: "Playfair Display", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+.cafe-editorial-serif {
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+}
+
+/* Primary & Secondary Editorial Café Buttons */
+.cafe-btn-primary {
+  background-color: var(--cafe-deep);
+  color: var(--cafe-soft);
+  transition: background-color 0.28s ease, transform 0.22s ease;
+}
+
+.cafe-btn-primary:hover {
+  background-color: var(--cafe-espresso);
+}
+
+.cafe-btn-caramel {
+  background-color: var(--cafe-caramel);
+  color: var(--cafe-soft);
+  transition: background-color 0.28s ease, transform 0.22s ease;
+}
+
+.cafe-btn-caramel:hover {
+  background-color: #a67145;
+}
+
+.cafe-btn-outline {
+  border: 1px solid var(--cafe-espresso);
+  color: var(--cafe-espresso);
+  background-color: transparent;
+  transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease;
+}
+
+.cafe-btn-outline:hover {
+  background-color: var(--cafe-deep);
+  border-color: var(--cafe-deep);
+  color: var(--cafe-soft);
+}
+
+.cafe-input {
+  background-color: var(--cafe-soft);
+  border: 1px solid var(--cafe-border);
+  color: var(--cafe-espresso);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.cafe-input:focus {
+  outline: none;
+  border-color: var(--cafe-caramel);
+  box-shadow: 0 0 0 1px var(--cafe-caramel);
+}
+
+.cafe-input::placeholder {
+  color: #8f7f72;
+}
+
+/* Editorial underline for café nav links */
+.cafe-nav-link {
+  position: relative;
+}
+
+.cafe-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cafe-nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cafe-btn-primary,
+  .cafe-btn-caramel,
+  .cafe-btn-outline,
+  .cafe-input,
+  .cafe-nav-link::after {
+    transition-duration: 0.01ms !important;
+  }
+}

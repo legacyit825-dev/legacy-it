@@ -7,6 +7,9 @@ import useScrollAnimation from "../hooks/useScrollAnimation";
 import {
   ModoraShowcaseMockup,
   NexoraShowcaseMockup,
+  BrewBloomShowcaseMockup,
+  FormeStudioShowcaseMockup,
+  ElevateShowcaseMockup,
 } from "../components/portfolio/PortfolioMockups";
 import {
   LuArrowDown,
@@ -21,6 +24,9 @@ export default function Portfolio() {
   const { ref: heroRef, inView: heroInView } = useScrollAnimation(0.08);
   const { ref: featuredRef, inView: featuredInView } = useScrollAnimation(0.06);
   const { ref: saasRef, inView: saasInView } = useScrollAnimation(0.06);
+  const { ref: cafeRef, inView: cafeInView } = useScrollAnimation(0.06);
+  const { ref: agencyRef, inView: agencyInView } = useScrollAnimation(0.06);
+  const { ref: coachRef, inView: coachInView } = useScrollAnimation(0.06);
   const { ref: ctaRef, inView: ctaInView } = useScrollAnimation(0.1);
 
   useEffect(() => {
@@ -48,6 +54,36 @@ export default function Portfolio() {
       "SaaS UI/UX",
       "Frontend Development",
       "Responsive Design",
+    ],
+  });
+
+  const cafeServices = t("portfolioPage.cafeFeatured.services", {
+    returnObjects: true,
+    defaultValue: [
+      "Editorial Web Design",
+      "Editorial Motion Design",
+      "Interactive Digital Menu",
+      "Responsive Concept Build",
+    ],
+  });
+
+  const agencyServices = t("portfolioPage.agencyFeatured.services", {
+    returnObjects: true,
+    defaultValue: [
+      "Art Direction & UI",
+      "Expressive Typography",
+      "Interactive Motion & Cursor",
+      "Responsive Studio Concept",
+    ],
+  });
+
+  const coachServices = t("portfolioPage.coachFeatured.services", {
+    returnObjects: true,
+    defaultValue: [
+      "Editorial Brand Design",
+      "Coaching Program Flows",
+      "Discovery Call Booking UI",
+      "Responsive Concept Build",
     ],
   });
 
@@ -132,9 +168,8 @@ export default function Portfolio() {
 
         <div
           ref={heroRef}
-          className={`relative z-10 max-w-4xl mx-auto flex flex-col items-center anim-hidden anim-fade-up ${
-            heroInView ? "anim-visible" : ""
-          }`}
+          className={`relative z-10 max-w-4xl mx-auto flex flex-col items-center anim-hidden anim-fade-up ${heroInView ? "anim-visible" : ""
+            }`}
         >
           {/* TODO: Replace with verified client project summary once client case studies are published */}
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-extrabold tracking-[-0.035em] leading-[1.08] mb-6">
@@ -179,9 +214,8 @@ export default function Portfolio() {
       >
         <div
           ref={featuredRef}
-          className={`max-w-7xl mx-auto anim-hidden anim-fade-up ${
-            featuredInView ? "anim-visible" : ""
-          }`}
+          className={`max-w-7xl mx-auto anim-hidden anim-fade-up ${featuredInView ? "anim-visible" : ""
+            }`}
         >
           <div className="rounded-3xl border border-white/10 bg-[#0b1020]/85 backdrop-blur-xl p-6 sm:p-10 lg:p-12 shadow-[0_25px_70px_rgba(0,0,0,0.55)] relative overflow-hidden">
             {/* Subtle top cyan accent */}
@@ -258,9 +292,8 @@ export default function Portfolio() {
               ================================================================= */}
           <div
             ref={saasRef}
-            className={`mt-10 sm:mt-14 rounded-3xl border border-white/10 bg-[#0b1020]/85 backdrop-blur-xl p-6 sm:p-10 lg:p-12 shadow-[0_25px_70px_rgba(0,0,0,0.55)] relative overflow-hidden anim-hidden anim-fade-up ${
-              saasInView ? "anim-visible" : ""
-            }`}
+            className={`mt-10 sm:mt-14 rounded-3xl border border-white/10 bg-[#0b1020]/85 backdrop-blur-xl p-6 sm:p-10 lg:p-12 shadow-[0_25px_70px_rgba(0,0,0,0.55)] relative overflow-hidden anim-hidden anim-fade-up ${saasInView ? "anim-visible" : ""
+              }`}
           >
             <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-indigo-400/40 to-transparent" />
 
@@ -329,6 +362,236 @@ export default function Portfolio() {
               </div>
             </div>
           </div>
+
+          {/* =================================================================
+              FEATURED PROJECT 3 — BREW & BLOOM CAFÉ WEBSITE (CONCEPT)
+              ================================================================= */}
+          <div
+            ref={cafeRef}
+            className={`mt-10 sm:mt-14 rounded-3xl border border-white/10 bg-[#0b1020]/85 backdrop-blur-xl p-6 sm:p-10 lg:p-12 shadow-[0_25px_70px_rgba(0,0,0,0.55)] relative overflow-hidden anim-hidden anim-fade-up ${cafeInView ? "anim-visible" : ""
+              }`}
+          >
+            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-amber-400/40 to-transparent" />
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left Column: Project Metadata & Live Preview CTA */}
+              <div className="lg:col-span-5 space-y-6">
+                <div>
+                  <p className="text-xs sm:text-sm font-medium text-cyan-400 mb-2">
+                    {t(
+                      "portfolioPage.cafeFeatured.category",
+                      "Restaurant / Café Website · Fictional Concept"
+                    )}
+                  </p>
+                  <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-4">
+                    {t(
+                      "portfolioPage.cafeFeatured.title",
+                      "BREW & BLOOM – Café Website"
+                    )}
+                  </h2>
+                  <p className="text-sm sm:text-base text-slate-300/90 leading-relaxed">
+                    {t(
+                      "portfolioPage.cafeFeatured.description",
+                      "A fictional café concept combining editorial design, warm food photography, fluid scroll choreography, and an interactive digital menu experience."
+                    )}
+                  </p>
+                </div>
+
+                {/* Services Demonstrated */}
+                <div className="pt-2 border-t border-white/[0.08]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400 mb-3.5">
+                    {t("portfolioPage.featured.servicesLabel", "Services Provided")}
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {Array.isArray(cafeServices) &&
+                      cafeServices.map((srv, idx) => (
+                        <div
+                          key={idx}
+                          className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-200 bg-white/[0.03] border border-white/[0.07] rounded-lg px-3 py-2"
+                        >
+                          <span className="w-4 h-4 rounded-full bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+                            <LuCheck className="w-2.5 h-2.5 stroke-[2.5]" />
+                          </span>
+                          <span>{srv}</span>
+                        </div>
+                      ))}
+                  </div>
+                </div>
+
+                {/* Live Preview CTA */}
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                  <Link
+                    to="/portfolio/cafe-demo"
+                    className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-bold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 hover:scale-[1.02] transition-all duration-300"
+                  >
+                    <span>
+                      {t("portfolioPage.featured.livePreview", "Live Preview")}
+                    </span>
+                    <LuExternalLink className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Right Column: Interactive Desktop + Mobile Mockup Showcase */}
+              <div className="lg:col-span-7">
+                <BrewBloomShowcaseMockup />
+              </div>
+            </div>
+          </div>
+
+          {/* =================================================================
+              FEATURED PROJECT 4 — FORME STUDIO CREATIVE AGENCY (CONCEPT)
+              ================================================================= */}
+          <div
+            ref={agencyRef}
+            className={`mt-10 sm:mt-14 rounded-3xl border border-white/10 bg-[#0b1020]/85 backdrop-blur-xl p-6 sm:p-10 lg:p-12 shadow-[0_25px_70px_rgba(0,0,0,0.55)] relative overflow-hidden anim-hidden anim-fade-up ${
+              agencyInView ? "anim-visible" : ""
+            }`}
+          >
+            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-lime-400/40 to-transparent" />
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left Column: Project Metadata & Live Preview CTA */}
+              <div className="lg:col-span-5 space-y-6">
+                <div>
+                  <p className="text-xs sm:text-sm font-medium text-cyan-400 mb-2">
+                    {t(
+                      "portfolioPage.agencyFeatured.category",
+                      "Creative Agency / Portfolio Website · Fictional Concept"
+                    )}
+                  </p>
+                  <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-4">
+                    {t(
+                      "portfolioPage.agencyFeatured.title",
+                      "FORME STUDIO – Creative Agency Portfolio"
+                    )}
+                  </h2>
+                  <p className="text-sm sm:text-base text-slate-300/90 leading-relaxed">
+                    {t(
+                      "portfolioPage.agencyFeatured.description",
+                      "An experimental digital studio website concept showcasing creative direction, branding, web design, and digital experiences through bold typography, immersive visuals, and sophisticated motion design."
+                    )}
+                  </p>
+                </div>
+
+                {/* Services Demonstrated */}
+                <div className="pt-2 border-t border-white/[0.08]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400 mb-3.5">
+                    {t("portfolioPage.featured.servicesLabel", "Services Provided")}
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {Array.isArray(agencyServices) &&
+                      agencyServices.map((srv, idx) => (
+                        <div
+                          key={idx}
+                          className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-200 bg-white/[0.03] border border-white/[0.07] rounded-lg px-3 py-2"
+                        >
+                          <span className="w-4 h-4 rounded-full bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+                            <LuCheck className="w-2.5 h-2.5 stroke-[2.5]" />
+                          </span>
+                          <span>{srv}</span>
+                        </div>
+                      ))}
+                  </div>
+                </div>
+
+                {/* Live Preview CTA */}
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                  <Link
+                    to="/portfolio/agency-demo"
+                    className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-bold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 hover:scale-[1.02] transition-all duration-300"
+                  >
+                    <span>
+                      {t("portfolioPage.featured.livePreview", "Live Preview")}
+                    </span>
+                    <LuExternalLink className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Right Column: Interactive Desktop + Mobile Mockup Showcase */}
+              <div className="lg:col-span-7">
+                <FormeStudioShowcaseMockup />
+              </div>
+            </div>
+          </div>
+
+          {/* =================================================================
+              FEATURED PROJECT 5 — ELEVATE PERSONAL BRAND & COACHING (CONCEPT)
+              ================================================================= */}
+          <div
+            ref={coachRef}
+            className={`mt-10 sm:mt-14 rounded-3xl border border-white/10 bg-[#0b1020]/85 backdrop-blur-xl p-6 sm:p-10 lg:p-12 shadow-[0_25px_70px_rgba(0,0,0,0.55)] relative overflow-hidden anim-hidden anim-fade-up ${
+              coachInView ? "anim-visible" : ""
+            }`}
+          >
+            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-amber-300/40 to-transparent" />
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left Column: Project Metadata & Live Preview CTA */}
+              <div className="lg:col-span-5 space-y-6">
+                <div>
+                  <p className="text-xs sm:text-sm font-medium text-cyan-400 mb-2">
+                    {t(
+                      "portfolioPage.coachFeatured.category",
+                      "Personal Brand / Coaching Website · Fictional Concept"
+                    )}
+                  </p>
+                  <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-4">
+                    {t(
+                      "portfolioPage.coachFeatured.title",
+                      "ELEVATE – Personal Brand & Coaching Platform"
+                    )}
+                  </h2>
+                  <p className="text-sm sm:text-base text-slate-300/90 leading-relaxed">
+                    {t(
+                      "portfolioPage.coachFeatured.description",
+                      "A serene editorial coaching website concept combining warm portraiture, bespoke serif typography, structured program details, and an interactive discovery call booking flow."
+                    )}
+                  </p>
+                </div>
+
+                {/* Services Demonstrated */}
+                <div className="pt-2 border-t border-white/[0.08]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400 mb-3.5">
+                    {t("portfolioPage.featured.servicesLabel", "Services Provided")}
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {Array.isArray(coachServices) &&
+                      coachServices.map((srv, idx) => (
+                        <div
+                          key={idx}
+                          className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-200 bg-white/[0.03] border border-white/[0.07] rounded-lg px-3 py-2"
+                        >
+                          <span className="w-4 h-4 rounded-full bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+                            <LuCheck className="w-2.5 h-2.5 stroke-[2.5]" />
+                          </span>
+                          <span>{srv}</span>
+                        </div>
+                      ))}
+                  </div>
+                </div>
+
+                {/* Live Preview CTA */}
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                  <Link
+                    to="/portfolio/coach-demo"
+                    className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-bold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 hover:scale-[1.02] transition-all duration-300"
+                  >
+                    <span>
+                      {t("portfolioPage.featured.livePreview", "Live Preview")}
+                    </span>
+                    <LuExternalLink className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Right Column: Interactive Desktop + Mobile Mockup Showcase */}
+              <div className="lg:col-span-7">
+                <ElevateShowcaseMockup />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -339,9 +602,8 @@ export default function Portfolio() {
         <div className="max-w-5xl mx-auto">
           <div
             ref={ctaRef}
-            className={`relative rounded-3xl border border-white/10 bg-gradient-to-b from-[#0e1428]/90 to-[#070913]/95 backdrop-blur-xl p-8 sm:p-12 lg:p-14 text-center overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.6)] anim-hidden anim-fade-up ${
-              ctaInView ? "anim-visible" : ""
-            }`}
+            className={`relative rounded-3xl border border-white/10 bg-gradient-to-b from-[#0e1428]/90 to-[#070913]/95 backdrop-blur-xl p-8 sm:p-12 lg:p-14 text-center overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.6)] anim-hidden anim-fade-up ${ctaInView ? "anim-visible" : ""
+              }`}
           >
             <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[550px] h-[280px] bg-gradient-to-b from-cyan-500/20 via-sky-400/10 to-transparent blur-3xl pointer-events-none" />
 

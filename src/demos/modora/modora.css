@@ -63,17 +63,35 @@
   color: #9c9489;
 }
 
-@keyframes modora-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Editorial hairline underline micro-interaction for nav & collection links */
+.modora-nav-link {
+  position: relative;
 }
 
-.modora-animate-in {
-  animation: modora-fade-up 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+.modora-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--modora-ink);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modora-nav-link:hover::after,
+.modora-nav-link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modora-btn-primary,
+  .modora-btn-outline,
+  .modora-input,
+  .modora-nav-link::after {
+    transition-duration: 0.01ms !important;
+  }
 }

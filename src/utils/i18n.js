@@ -6,6 +6,9 @@ import es from "../locales/es.json";
 import pr from "../locales/pr.json";
 import { modoraTranslations } from "../demos/modora/locales/modoraTranslations";
 import { nexoraTranslations } from "../demos/nexora/locales/nexoraTranslations";
+import { cafeTranslations } from "../demos/cafe/locales/cafeTranslations";
+import { agencyTranslations } from "../demos/agency/locales/agencyTranslations";
+import { coachTranslations } from "../demos/coach/locales/coachTranslations";
 
 const savedLang = typeof window !== "undefined" ? localStorage.getItem("legacy_it_lang") : null;
 
@@ -18,6 +21,9 @@ i18n
           ...en,
           modoraDemo: modoraTranslations.en,
           nexoraDemo: nexoraTranslations.en,
+          cafeDemo: cafeTranslations.en,
+          agencyDemo: agencyTranslations.en,
+          coachDemo: coachTranslations.en,
         },
       },
       es: {
@@ -25,6 +31,9 @@ i18n
           ...es,
           modoraDemo: modoraTranslations.es,
           nexoraDemo: nexoraTranslations.es,
+          cafeDemo: cafeTranslations.es,
+          agencyDemo: agencyTranslations.es,
+          coachDemo: coachTranslations.es,
         },
       },
       pr: {
@@ -32,6 +41,9 @@ i18n
           ...pr,
           modoraDemo: modoraTranslations.pr,
           nexoraDemo: nexoraTranslations.pr,
+          cafeDemo: cafeTranslations.pr,
+          agencyDemo: agencyTranslations.pr,
+          coachDemo: coachTranslations.pr,
         },
       },
     },

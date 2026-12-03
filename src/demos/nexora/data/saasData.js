@@ -1,11 +1,3 @@
-export const nexoraTrustedBrands = [
-  { id: "northstar", name: "Northstar Labs", shape: "diamond" },
-  { id: "kestrel", name: "Kestrel Cloud", shape: "hex" },
-  { id: "loomis", name: "Loomis Grid", shape: "rings" },
-  { id: "verve", name: "Verve Metrics", shape: "bars" },
-  { id: "arbor", name: "Arbor Systems", shape: "grid" },
-];
-
 export const nexoraFeatures = [
   {
     id: "project-management",

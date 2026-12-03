@@ -1742,6 +1742,54 @@
         "showcase": "Vistas del Producto",
         "pricing": "Precios de Muestra"
       }
+    },
+    "cafeFeatured": {
+      "category": "Sitio Web de Cafetería · Concepto Ficticio",
+      "title": "BREW & BLOOM – Sitio Web de Cafetería",
+      "description": "Concepto ficticio de cafetería que combina diseño editorial, fotografía gastronómica cálida, coreografía de desplazamiento fluida y menú digital interactivo.",
+      "services": [
+        "Diseño Web Editorial",
+        "Diseño Motion Editorial",
+        "Menú Digital Interactivo",
+        "Desarrollo Conceptual Responsivo"
+      ],
+      "previewTabs": {
+        "hero": "Hero e Historia",
+        "menu": "Menú Exclusivo",
+        "gallery": "Atmósfera"
+      }
+    },
+    "agencyFeatured": {
+      "category": "Agencia Creativa / Portafolio Web · Concepto Ficticio",
+      "title": "FORME STUDIO – Portafolio de Agencia Creativa",
+      "description": "Concepto experimental de estudio digital que presenta dirección creativa, branding, diseño web y motion design avanzado mediante tipografía audaz y contrastes editoriales.",
+      "services": [
+        "Dirección de Arte y UI",
+        "Tipografía Expresiva",
+        "Motion Interactivo y Cursor",
+        "Concepto Responsivo"
+      ],
+      "previewTabs": {
+        "hero": "Hero y Manifiesto",
+        "work": "Trabajo Selecto",
+        "services": "Capacidades"
+      }
+    },
+    "coachFeatured": {
+      "category": "Marca Personal / Web de Coaching · Concepto Ficticio",
+      "title": "ELEVATE – Plataforma de Marca Personal y Coaching",
+      "description": "Concepto editorial sereno para marca de coaching que combina retratos cálidos, tipografía serif refinada, páginas de programas y reserva interactiva de llamadas.",
+      "services": [
+        "Diseño Editorial de Marca",
+        "Flujos de Programas",
+        "Reserva de Llamadas UI",
+        "Concepto Responsivo"
+      ],
+      "previewTabs": {
+        "hero": "Hero y Coach",
+        "programs": "Programas",
+        "booking": "Reserva Demo"
+      }
     }
   }
 }

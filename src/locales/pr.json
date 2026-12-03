@@ -1742,6 +1742,54 @@
         "showcase": "Visões do Produto",
         "pricing": "Preços de Exemplo"
       }
+    },
+    "cafeFeatured": {
+      "category": "Site de Cafeteria · Conceito Fictício",
+      "title": "BREW & BLOOM – Site de Cafeteria",
+      "description": "Conceito fictício de cafeteria que combina design editorial, fotografia gastronômica acolhedora, coreografia de rolagem fluida e menu digital interativo.",
+      "services": [
+        "Design Web Editorial",
+        "Design Motion Editorial",
+        "Menu Digital Interativo",
+        "Desenvolvimento Conceitual Responsivo"
+      ],
+      "previewTabs": {
+        "hero": "Hero e História",
+        "menu": "Menu Assinatura",
+        "gallery": "Atmosfera"
+      }
+    },
+    "agencyFeatured": {
+      "category": "Agência Criativa / Portfólio Web · Conceito Fictício",
+      "title": "FORME STUDIO – Portfólio de Agência Criativa",
+      "description": "Conceito experimental de estúdio digital que apresenta direção criativa, branding, web design e motion design sofisticado por meio de tipografia marcante e visuais imersivos.",
+      "services": [
+        "Direção de Arte & UI",
+        "Tipografia Expressiva",
+        "Motion Interativo & Cursor",
+        "Conceito Responsivo"
+      ],
+      "previewTabs": {
+        "hero": "Hero & Manifesto",
+        "work": "Obras Seletas",
+        "services": "Capacidades"
+      }
+    },
+    "coachFeatured": {
+      "category": "Marca Pessoal / Site de Coaching · Conceito Fictício",
+      "title": "ELEVATE – Plataforma de Marca Pessoal e Coaching",
+      "description": "Conceito editorial sereno para coaching que reúne retratos acolhedores, tipografia serif elegante, páginas de programas e fluxo interativo de agendamento.",
+      "services": [
+        "Design Editorial de Marca",
+        "Fluxos de Programas",
+        "Interface de Agendamento",
+        "Conceito Responsivo"
+      ],
+      "previewTabs": {
+        "hero": "Hero & Coach",
+        "programs": "Programas",
+        "booking": "Agendamento Demo"
+      }
     }
   }
 }

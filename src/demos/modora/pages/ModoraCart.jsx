@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -10,6 +10,12 @@ import {
   LuTrash2,
 } from "react-icons/lu";
 import { useModoraCart } from "../context/ModoraCartContext";
+import {
+  gsap,
+  MODORA_EASE,
+  MODORA_MM_QUERIES,
+  prefersReducedMotion,
+} from "../animations/gsapConfig";
 
 export default function ModoraCart() {
   const { t } = useTranslation();
@@ -23,8 +29,187 @@ export default function ModoraCart() {
     itemCount,
   } = useModoraCart();
 
+  const cartPageRef = useRef(null);
+  const emptyStateRef = useRef(null);
+  const summaryRef = useRef(null);
+  const subtotalRef = useRef(null);
+  const totalRef = useRef(null);
+  const rowRefs = useRef({});
+  const qtyRefs = useRef({});
+  const linePriceRefs = useRef({});
+  const removingKeysRef = useRef(new Set());
+  const prevTotalsRef = useRef({ subtotal, total, mounted: false });
+
+  const isEmpty = items.length === 0;
+
+  // Initial stagger entrance for cart rows + summary sidebar
+  useLayoutEffect(() => {
+    const root = cartPageRef.current;
+    if (!root || isEmpty) return undefined;
+
+    const mm = gsap.matchMedia();
+    mm.add(MODORA_MM_QUERIES.motionOk, () => {
+      const ctx = gsap.context(() => {
+        gsap.from(".modora-cart-row", {
+          y: 18,
+          opacity: 0,
+          duration: 0.52,
+          stagger: 0.07,
+          ease: MODORA_EASE.editorial,
+          clearProps: "transform,opacity",
+        });
+
+        if (summaryRef.current) {
+          gsap.from(summaryRef.current, {
+            x: 18,
+            opacity: 0,
+            duration: 0.6,
+            delay: 0.12,
+            ease: MODORA_EASE.editorial,
+            clearProps: "transform,opacity",
+          });
+        }
+      }, root);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, [isEmpty]);
+
+  // Gentle entrance for empty cart view
+  useLayoutEffect(() => {
+    const el = emptyStateRef.current;
+    if (!el || !isEmpty) return undefined;
+
+    const mm = gsap.matchMedia();
+    mm.add(MODORA_MM_QUERIES.motionOk, () => {
+      const ctx = gsap.context(() => {
+        const tl = gsap.timeline({ defaults: { ease: MODORA_EASE.editorial } });
+        tl.fromTo(
+          el,
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, clearProps: "transform,opacity" }
+        ).from(
+          ".modora-empty-bag-icon",
+          {
+            scale: 0.8,
+            opacity: 0,
+            duration: 0.5,
+            ease: "back.out(1.7)",
+            clearProps: "transform,opacity",
+          },
+          "-=0.4"
+        );
+      }, el);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, [isEmpty]);
+
+  // Tactile highlight when subtotal or total changes
+  useLayoutEffect(() => {
+    if (!prevTotalsRef.current.mounted) {
+      prevTotalsRef.current = { subtotal, total, mounted: true };
+      return undefined;
+    }
+
+    const changed =
+      prevTotalsRef.current.subtotal !== subtotal ||
+      prevTotalsRef.current.total !== total;
+    prevTotalsRef.current = { subtotal, total, mounted: true };
+
+    if (!changed || prefersReducedMotion()) return undefined;
+
+    const ctx = gsap.context(() => {
+      [subtotalRef.current, totalRef.current].forEach((node) => {
+        if (!node) return;
+        gsap.fromTo(
+          node,
+          { scale: 1.07, color: "#8E7B62" },
+          {
+            scale: 1,
+            color: "#161513",
+            duration: 0.34,
+            ease: MODORA_EASE.micro,
+            clearProps: "transform,color",
+          }
+        );
+      });
+    });
+
+    return () => ctx.revert();
+  }, [subtotal, total]);
+
+  const pulseQuantityFeedback = (cartKey) => {
+    if (prefersReducedMotion()) return;
+    const qtyEl = qtyRefs.current[cartKey];
+    const priceEl = linePriceRefs.current[cartKey];
+
+    if (qtyEl) {
+      gsap.fromTo(
+        qtyEl,
+        { scale: 1.24 },
+        { scale: 1, duration: 0.24, ease: MODORA_EASE.micro, clearProps: "scale" }
+      );
+    }
+    if (priceEl) {
+      gsap.fromTo(
+        priceEl,
+        { opacity: 0.6, scale: 1.06 },
+        {
+          opacity: 1,
+          scale: 1,
+          duration: 0.28,
+          ease: MODORA_EASE.micro,
+          clearProps: "transform,opacity",
+        }
+      );
+    }
+  };
+
+  const animateAndRemoveItem = (cartKey) => {
+    if (removingKeysRef.current.has(cartKey)) return;
+    const rowEl = rowRefs.current[cartKey];
+
+    if (!rowEl || prefersReducedMotion()) {
+      removeItem(cartKey);
+      return;
+    }
+
+    removingKeysRef.current.add(cartKey);
+    gsap.set(rowEl, { height: rowEl.offsetHeight, overflow: "hidden" });
+    gsap.to(rowEl, {
+      opacity: 0,
+      x: -18,
+      height: 0,
+      paddingTop: 0,
+      paddingBottom: 0,
+      duration: 0.32,
+      ease: "power2.inOut",
+      onComplete: () => {
+        removingKeysRef.current.delete(cartKey);
+        removeItem(cartKey);
+      },
+    });
+  };
+
+  const handleStepQuantity = (item, nextQty) => {
+    if (nextQty <= 0) {
+      animateAndRemoveItem(item.cartKey);
+      return;
+    }
+    updateQuantity(item.cartKey, nextQty);
+    pulseQuantityFeedback(item.cartKey);
+  };
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16 modora-animate-in">
+    <div
+      ref={cartPageRef}
+      className="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16"
+    >
       {/* Header */}
       <div className="border-b border-[#E6DFD3] pb-6 mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
@@ -44,9 +229,12 @@ export default function ModoraCart() {
         </p>
       </div>
 
-      {items.length === 0 ? (
-        <div className="bg-[#F2EDE5] border border-[#E6DFD3] max-w-xl mx-auto py-16 px-6 text-center my-8">
-          <div className="w-12 h-12 rounded-full bg-[#FAF8F5] border border-[#E6DFD3] flex items-center justify-center mx-auto mb-5 text-[#6C665D]">
+      {isEmpty ? (
+        <div
+          ref={emptyStateRef}
+          className="bg-[#F2EDE5] border border-[#E6DFD3] max-w-xl mx-auto py-16 px-6 text-center my-8"
+        >
+          <div className="modora-empty-bag-icon w-12 h-12 rounded-full bg-[#FAF8F5] border border-[#E6DFD3] flex items-center justify-center mx-auto mb-5 text-[#6C665D]">
             <LuShoppingBag className="w-5 h-5" />
           </div>
           <h2 className="modora-serif text-2xl sm:text-3xl font-medium text-[#161513] mb-2">
@@ -60,7 +248,7 @@ export default function ModoraCart() {
           </p>
           <Link
             to="/portfolio/ecommerce-demo/shop"
-            className="modora-btn-primary inline-flex items-center gap-2 px-7 py-3.5 text-xs uppercase tracking-[0.16em] font-semibold"
+            className="modora-btn-primary inline-flex items-center gap-2 px-7 py-3.5 text-xs uppercase tracking-[0.16em] font-semibold active:scale-[0.98]"
           >
             <span>{t("modoraDemo.cart.continueShopping", "Continue Shopping")}</span>
             <LuArrowRight className="w-4 h-4" />
@@ -79,16 +267,20 @@ export default function ModoraCart() {
               return (
                 <div
                   key={item.cartKey}
-                  className="py-6 flex flex-col sm:flex-row gap-5 items-start sm:items-center"
+                  ref={(el) => {
+                    if (el) rowRefs.current[item.cartKey] = el;
+                    else delete rowRefs.current[item.cartKey];
+                  }}
+                  className="modora-cart-row py-6 flex flex-col sm:flex-row gap-5 items-start sm:items-center"
                 >
                   <Link
                     to={`/portfolio/ecommerce-demo/product/${item.id}`}
-                    className="w-24 sm:w-28 aspect-[3/4] bg-[#F2EDE5] shrink-0 overflow-hidden"
+                    className="w-24 sm:w-28 aspect-[3/4] bg-[#F2EDE5] shrink-0 overflow-hidden group"
                   >
                     <img
                       src={item.image}
                       alt={itemName}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </Link>
 
@@ -111,7 +303,13 @@ export default function ModoraCart() {
                           <span className="text-[#161513]">{item.color}</span>
                         </p>
                       </div>
-                      <p className="text-sm font-semibold text-[#161513] shrink-0">
+                      <p
+                        ref={(el) => {
+                          if (el) linePriceRefs.current[item.cartKey] = el;
+                          else delete linePriceRefs.current[item.cartKey];
+                        }}
+                        className="text-sm font-semibold text-[#161513] shrink-0"
+                      >
                         ${item.price * item.quantity}
                       </p>
                     </div>
@@ -122,22 +320,28 @@ export default function ModoraCart() {
                           type="button"
                           aria-label="Decrease quantity"
                           onClick={() =>
-                            updateQuantity(item.cartKey, item.quantity - 1)
+                            handleStepQuantity(item, item.quantity - 1)
                           }
-                          className="px-3 py-1.5 text-[#161513] hover:bg-[#F2EDE5] cursor-pointer"
+                          className="px-3 py-1.5 text-[#161513] hover:bg-[#F2EDE5] transition-colors cursor-pointer active:scale-90"
                         >
                           <LuMinus className="w-3 h-3" />
                         </button>
-                        <span className="w-9 text-center text-xs font-medium text-[#161513]">
+                        <span
+                          ref={(el) => {
+                            if (el) qtyRefs.current[item.cartKey] = el;
+                            else delete qtyRefs.current[item.cartKey];
+                          }}
+                          className="w-9 text-center text-xs font-medium text-[#161513] inline-block"
+                        >
                           {item.quantity}
                         </span>
                         <button
                           type="button"
                           aria-label="Increase quantity"
                           onClick={() =>
-                            updateQuantity(item.cartKey, item.quantity + 1)
+                            handleStepQuantity(item, item.quantity + 1)
                           }
-                          className="px-3 py-1.5 text-[#161513] hover:bg-[#F2EDE5] cursor-pointer"
+                          className="px-3 py-1.5 text-[#161513] hover:bg-[#F2EDE5] transition-colors cursor-pointer active:scale-90"
                         >
                           <LuPlus className="w-3 h-3" />
                         </button>
@@ -145,8 +349,8 @@ export default function ModoraCart() {
 
                       <button
                         type="button"
-                        onClick={() => removeItem(item.cartKey)}
-                        className="inline-flex items-center gap-1.5 text-xs text-[#6C665D] hover:text-[#161513] transition-colors cursor-pointer"
+                        onClick={() => animateAndRemoveItem(item.cartKey)}
+                        className="inline-flex items-center gap-1.5 text-xs text-[#6C665D] hover:text-[#161513] transition-colors cursor-pointer active:scale-95"
                       >
                         <LuTrash2 className="w-3.5 h-3.5" />
                         <span>{t("modoraDemo.cart.remove", "Remove")}</span>
@@ -160,7 +364,10 @@ export default function ModoraCart() {
 
           {/* Order Summary Sidebar */}
           <div className="lg:col-span-4">
-            <div className="bg-[#F2EDE5] border border-[#E6DFD3] p-6 sm:p-8 sticky top-24">
+            <div
+              ref={summaryRef}
+              className="bg-[#F2EDE5] border border-[#E6DFD3] p-6 sm:p-8 sticky top-24"
+            >
               <h2 className="modora-serif text-2xl font-medium text-[#161513] mb-6">
                 {t("modoraDemo.cart.summaryTitle", "Order Summary")}
               </h2>
@@ -168,7 +375,12 @@ export default function ModoraCart() {
               <div className="space-y-3 text-sm pb-5 border-b border-[#DCD3C4]">
                 <div className="flex justify-between text-[#5E584F]">
                   <span>{t("modoraDemo.cart.subtotal", "Subtotal")}</span>
-                  <span className="font-medium text-[#161513]">${subtotal}</span>
+                  <span
+                    ref={subtotalRef}
+                    className="font-medium text-[#161513] inline-block origin-right"
+                  >
+                    ${subtotal}
+                  </span>
                 </div>
                 <div className="flex justify-between text-[#5E584F]">
                   <span>{t("modoraDemo.cart.shipping", "Estimated Shipping")}</span>
@@ -182,7 +394,12 @@ export default function ModoraCart() {
 
               <div className="flex justify-between items-baseline py-5 text-base font-semibold text-[#161513]">
                 <span>{t("modoraDemo.cart.total", "Total")}</span>
-                <span>${total}</span>
+                <span
+                  ref={totalRef}
+                  className="inline-block origin-right"
+                >
+                  ${total}
+                </span>
               </div>
 
               {subtotal < 200 && (
@@ -199,7 +416,7 @@ export default function ModoraCart() {
               <div className="space-y-3">
                 <Link
                   to="/portfolio/ecommerce-demo/checkout"
-                  className="modora-btn-primary w-full py-3.5 px-6 text-xs uppercase tracking-[0.16em] font-semibold inline-flex items-center justify-center gap-2"
+                  className="modora-btn-primary w-full py-3.5 px-6 text-xs uppercase tracking-[0.16em] font-semibold inline-flex items-center justify-center gap-2 active:scale-[0.99]"
                 >
                   <span>{t("modoraDemo.cart.proceedCheckout", "Proceed to Checkout")}</span>
                   <LuArrowRight className="w-4 h-4" />
@@ -207,7 +424,7 @@ export default function ModoraCart() {
 
                 <Link
                   to="/portfolio/ecommerce-demo/shop"
-                  className="modora-btn-outline w-full py-3 px-6 text-xs uppercase tracking-[0.16em] font-medium inline-flex items-center justify-center gap-2"
+                  className="modora-btn-outline w-full py-3 px-6 text-xs uppercase tracking-[0.16em] font-medium inline-flex items-center justify-center gap-2 active:scale-[0.99]"
                 >
                   <LuArrowLeft className="w-3.5 h-3.5" />
                   <span>{t("modoraDemo.cart.continueShopping", "Continue Shopping")}</span>

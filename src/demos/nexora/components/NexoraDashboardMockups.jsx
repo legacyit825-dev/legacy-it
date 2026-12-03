@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   LuActivity,
@@ -15,13 +15,27 @@ import {
   LuTrendingUp,
   LuUsers,
 } from "react-icons/lu";
+import {
+  gsap,
+  NX_EASE,
+  NX_QUERIES,
+  nxPrefersReducedMotion,
+} from "../animations/nexoraGsap";
+import { useGsapDashboardAnimation } from "../animations/useNexoraAnimations";
 
 /* ============================================================================
-   HERO PRODUCT DASHBOARD MOCKUP (Interactive Visual Product Preview)
+   HERO PRODUCT DASHBOARD MOCKUP (Living Interactive Visual Product Preview)
    ============================================================================ */
 export function NexoraHeroDashboard() {
   const { t } = useTranslation();
   const [activeNav, setActiveNav] = useState("overview");
+  const [hoveredBarIdx, setHoveredBarIdx] = useState(null);
+
+  const dashRef = useRef(null);
+  const headingRef = useRef(null);
+  const didSwitchNavRef = useRef(false);
+
+  useGsapDashboardAnimation(dashRef);
 
   const sidebarItems = [
     { id: "overview", label: t("nexoraDemo.dashboard.nav.overview", "Overview"), icon: LuLayoutDashboard },
@@ -37,6 +51,7 @@ export function NexoraHeroDashboard() {
   });
 
   const barHeights = [48, 64, 56, 82, 74, 42, 90];
+  const sampleTasksPerDay = [14, 19, 17, 24, 22, 12, 27];
 
   const recentProjects = [
     {
@@ -83,8 +98,36 @@ export function NexoraHeroDashboard() {
   const activeNavLabel =
     sidebarItems.find((item) => item.id === activeNav)?.label || activeNav;
 
+  // Subtle view header micro-transition on sidebar tab change
+  useLayoutEffect(() => {
+    if (!didSwitchNavRef.current) {
+      didSwitchNavRef.current = true;
+      return undefined;
+    }
+    if (nxPrefersReducedMotion() || !headingRef.current) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        headingRef.current,
+        { opacity: 0.35, x: -8 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.26,
+          ease: NX_EASE.micro,
+          clearProps: "transform,opacity",
+        }
+      );
+    });
+
+    return () => ctx.revert();
+  }, [activeNav]);
+
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white shadow-[0_24px_70px_rgba(15,23,42,0.1)] overflow-hidden text-left">
+    <div
+      ref={dashRef}
+      className="rounded-2xl border border-slate-200 bg-white shadow-[0_24px_70px_rgba(15,23,42,0.1)] overflow-hidden text-left"
+    >
       {/* Top Browser / App Window Bar */}
       <div className="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-3">
         <div className="flex items-center gap-1.5">
@@ -103,7 +146,7 @@ export function NexoraHeroDashboard() {
       {/* Dashboard Body */}
       <div className="grid grid-cols-12 min-h-[380px] sm:min-h-[420px]">
         {/* Left Sidebar */}
-        <aside className="col-span-4 sm:col-span-3 bg-slate-50/80 border-r border-slate-200 p-3 sm:p-4 flex flex-col justify-between">
+        <aside className="nx-dash-sidebar col-span-4 sm:col-span-3 bg-slate-50/80 border-r border-slate-200 p-3 sm:p-4 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 px-2 py-1.5 mb-4">
               <div className="w-6 h-6 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs font-bold">
@@ -123,11 +166,10 @@ export function NexoraHeroDashboard() {
                     key={item.id}
                     type="button"
                     onClick={() => setActiveNav(item.id)}
-                    className={`w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-[11px] sm:text-xs font-medium transition-colors cursor-pointer ${
-                      active
-                        ? "bg-indigo-600 text-white shadow-xs"
-                        : "text-slate-600 hover:bg-slate-200/60 hover:text-slate-900"
-                    }`}
+                    className={`w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-[11px] sm:text-xs font-medium transition-all duration-200 cursor-pointer ${active
+                      ? "bg-indigo-600 text-white shadow-xs"
+                      : "text-slate-600 hover:bg-slate-200/60 hover:text-slate-900"
+                      }`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" />
                     <span className="truncate">{item.label}</span>
@@ -148,17 +190,20 @@ export function NexoraHeroDashboard() {
         {/* Main Workspace Canvas */}
         <div className="col-span-8 sm:col-span-9 p-4 sm:p-5 bg-white space-y-4">
           {/* Top Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
-            <div>
+          <div className="nx-dash-header flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div ref={headingRef}>
               <h4 className="text-sm font-bold text-slate-900">
                 {activeNavLabel}{" "}
                 {t("nexoraDemo.dashboard.dashboardSuffix", "Dashboard")}
               </h4>
-              <p className="text-[11px] text-slate-500">
-                {t(
-                  "nexoraDemo.dashboard.sprintMeta",
-                  "Sample Sprint #14 · Updated just now"
-                )}
+              <p className="text-[11px] text-slate-500 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" />
+                <span>
+                  {t(
+                    "nexoraDemo.dashboard.sprintMeta",
+                    "Sample Sprint #14 · Updated just now"
+                  )}
+                </span>
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -166,7 +211,7 @@ export function NexoraHeroDashboard() {
                 <LuSearch className="w-3 h-3" />
                 <span>{t("nexoraDemo.dashboard.quickSearch", "Quick search...")}</span>
               </div>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-semibold">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold transition-colors">
                 <LuPlus className="w-3 h-3" />{" "}
                 {t("nexoraDemo.dashboard.newTask", "New Task")}
               </span>
@@ -175,7 +220,7 @@ export function NexoraHeroDashboard() {
 
           {/* 3 Overview Stat Cards */}
           <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 sm:p-3">
+            <div className="nx-dash-stat rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-indigo-200 hover:shadow-sm transition-all duration-200 p-2.5 sm:p-3">
               <p className="text-[10px] text-slate-500 font-medium">
                 {t("nexoraDemo.dashboard.stats.activeProjects", "Active Projects")}
               </p>
@@ -184,7 +229,7 @@ export function NexoraHeroDashboard() {
                 <span className="text-[10px] font-semibold text-indigo-600">+3</span>
               </div>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 sm:p-3">
+            <div className="nx-dash-stat rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-indigo-200 hover:shadow-sm transition-all duration-200 p-2.5 sm:p-3">
               <p className="text-[10px] text-slate-500 font-medium">
                 {t("nexoraDemo.dashboard.stats.tasksDone", "Tasks Done")}
               </p>
@@ -193,7 +238,7 @@ export function NexoraHeroDashboard() {
                 <span className="text-[10px] font-semibold text-emerald-600">85%</span>
               </div>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 sm:p-3">
+            <div className="nx-dash-stat rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-indigo-200 hover:shadow-sm transition-all duration-200 p-2.5 sm:p-3">
               <p className="text-[10px] text-slate-500 font-medium">
                 {t("nexoraDemo.dashboard.stats.sprintVelocity", "Sprint Velocity")}
               </p>
@@ -210,8 +255,8 @@ export function NexoraHeroDashboard() {
 
           {/* Activity Chart + Team Activity */}
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-            {/* Activity Chart */}
-            <div className="sm:col-span-7 rounded-xl border border-slate-200 p-3">
+            {/* Activity Chart with SVG Trend Line + Interactive Tooltips */}
+            <div className="sm:col-span-7 rounded-xl border border-slate-200 hover:border-indigo-200 transition-colors p-3 relative">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-xs font-semibold text-slate-800 inline-flex items-center gap-1.5">
                   <LuActivity className="w-3.5 h-3.5 text-indigo-600" />
@@ -221,32 +266,74 @@ export function NexoraHeroDashboard() {
                   {t("nexoraDemo.dashboard.sampleData", "Sample Data")}
                 </span>
               </div>
-              <div className="flex items-end gap-2 h-24 pt-2">
-                {barHeights.map((val, idx) => (
-                  <div
-                    key={idx}
-                    className="flex-1 flex flex-col items-center gap-1 h-full justify-end"
-                  >
-                    <div
-                      className="w-full rounded-t-md bg-gradient-to-t from-indigo-600 to-violet-400 transition-all"
-                      style={{ height: `${val}%` }}
-                    />
-                    <span className="text-[9px] text-slate-400">
-                      {(Array.isArray(days) && days[idx]) || idx + 1}
-                    </span>
-                  </div>
-                ))}
+
+              <div className="relative h-24 pt-4">
+                {/* Overlaid Progressive Trend Line */}
+                <svg
+                  viewBox="0 0 210 60"
+                  preserveAspectRatio="none"
+                  className="absolute inset-x-2 top-3 h-14 w-[calc(100%-1rem)] pointer-events-none z-10"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M8 38 L40 26 L72 30 L105 14 L138 19 L170 42 L202 8"
+                    className="nx-dash-trend-path"
+                    stroke="#6366F1"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+
+                <div className="flex items-end gap-2 h-full relative z-20">
+                  {barHeights.map((val, idx) => {
+                    const dayLabel = (Array.isArray(days) && days[idx]) || idx + 1;
+                    const isHovered = hoveredBarIdx === idx;
+                    return (
+                      <div
+                        key={idx}
+                        tabIndex={0}
+                        onMouseEnter={() => setHoveredBarIdx(idx)}
+                        onMouseLeave={() => setHoveredBarIdx(null)}
+                        onFocus={() => setHoveredBarIdx(idx)}
+                        onBlur={() => setHoveredBarIdx(null)}
+                        className="relative flex-1 flex flex-col items-center gap-1 h-full justify-end outline-none cursor-pointer group"
+                      >
+                        {isHovered && (
+                          <div className="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap bg-slate-900 text-white text-[9px] font-semibold px-2 py-0.5 rounded shadow-md pointer-events-none">
+                            {dayLabel}: {sampleTasksPerDay[idx]}{" "}
+                            {t("nexoraDemo.dashboard.stats.velocityUnit", "pts")}
+                          </div>
+                        )}
+                        <div
+                          className={`nx-dash-bar w-full rounded-t-md transition-colors duration-200 ${isHovered
+                            ? "bg-indigo-600"
+                            : "bg-gradient-to-t from-indigo-600/85 to-violet-400/85"
+                            }`}
+                          style={{ height: `${val}%` }}
+                        />
+                        <span className="text-[9px] text-slate-400 group-hover:text-slate-700">
+                          {dayLabel}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
             {/* Team Activity */}
-            <div className="sm:col-span-5 rounded-xl border border-slate-200 p-3 space-y-2.5">
+            <div className="sm:col-span-5 rounded-xl border border-slate-200 hover:border-indigo-200 transition-colors p-3 space-y-2.5">
               <span className="text-xs font-semibold text-slate-800 block">
                 {t("nexoraDemo.dashboard.teamActivity", "Team Activity")}
               </span>
               <div className="space-y-2">
                 {teamActivity.map((act) => (
-                  <div key={act.name} className="flex items-start gap-2 text-[10px]">
+                  <div
+                    key={act.name}
+                    className="nx-dash-activity flex items-start gap-2 text-[10px]"
+                  >
                     <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center shrink-0 text-[9px]">
                       {act.initials}
                     </span>
@@ -264,7 +351,7 @@ export function NexoraHeroDashboard() {
           </div>
 
           {/* Recent Projects & Task Progress */}
-          <div className="rounded-xl border border-slate-200 p-3">
+          <div className="rounded-xl border border-slate-200 hover:border-indigo-200 transition-colors p-3">
             <div className="flex items-center justify-between mb-2.5">
               <span className="text-xs font-semibold text-slate-800">
                 {t(
@@ -291,7 +378,7 @@ export function NexoraHeroDashboard() {
                   <div className="col-span-5 sm:col-span-3 flex items-center gap-2">
                     <div className="flex-1 h-1.5 rounded-full bg-slate-100 overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-indigo-600"
+                        className="nx-dash-progress h-full rounded-full bg-indigo-600"
                         style={{ width: `${proj.progress}%` }}
                       />
                     </div>
@@ -315,10 +402,93 @@ export function NexoraHeroDashboard() {
 }
 
 /* ============================================================================
-   PRODUCT SHOWCASE PREVIEWS (Project Overview / Team Workspace / Analytics)
+   PRODUCT SHOWCASE PREVIEWS (Distinct Motion Per Story Stage)
    ============================================================================ */
 export function NexoraProductShowcasePanel({ activeTab }) {
   const { t } = useTranslation();
+  const panelRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+    if (!panel) return undefined;
+
+    const mm = gsap.matchMedia();
+    mm.add(NX_QUERIES.motionOk, () => {
+      const ctx = gsap.context(() => {
+        if (activeTab === "projects") {
+          gsap.fromTo(
+            panel,
+            { opacity: 0.4, y: 10 },
+            { opacity: 1, y: 0, duration: 0.34, ease: NX_EASE.out, clearProps: "transform,opacity" }
+          );
+          gsap.fromTo(
+            ".nx-tab-stagger",
+            { y: 16, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.42,
+              stagger: 0.08,
+              ease: NX_EASE.out,
+              clearProps: "transform,opacity",
+            }
+          );
+        } else if (activeTab === "workspace") {
+          gsap.fromTo(
+            panel,
+            { opacity: 0.4, x: 10 },
+            { opacity: 1, x: 0, duration: 0.34, ease: NX_EASE.out, clearProps: "transform,opacity" }
+          );
+          gsap.fromTo(
+            ".nx-tab-stagger",
+            { x: -14, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              duration: 0.44,
+              stagger: 0.08,
+              ease: NX_EASE.out,
+              clearProps: "transform,opacity",
+            }
+          );
+        } else {
+          gsap.fromTo(
+            panel,
+            { opacity: 0.4, scale: 0.985 },
+            { opacity: 1, scale: 1, duration: 0.36, ease: NX_EASE.out, clearProps: "transform,opacity" }
+          );
+          gsap.fromTo(
+            ".nx-tab-stagger",
+            { y: 12, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.4,
+              stagger: 0.06,
+              ease: NX_EASE.out,
+              clearProps: "transform,opacity",
+            }
+          );
+          gsap.fromTo(
+            ".nx-analytics-bar",
+            { scaleX: 0, transformOrigin: "left center" },
+            {
+              scaleX: 1,
+              duration: 0.8,
+              stagger: 0.08,
+              delay: 0.14,
+              ease: NX_EASE.reveal,
+              clearProps: "transform",
+            }
+          );
+        }
+      }, panel);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, [activeTab]);
 
   if (activeTab === "projects") {
     const columns = [
@@ -349,7 +519,7 @@ export function NexoraProductShowcasePanel({ activeTab }) {
     ];
 
     return (
-      <div className="p-5 sm:p-7 bg-slate-50/70 space-y-5 nexora-animate-in">
+      <div ref={panelRef} className="p-5 sm:p-7 bg-slate-50/70 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h4 className="text-sm sm:text-base font-bold text-slate-900">
@@ -374,7 +544,7 @@ export function NexoraProductShowcasePanel({ activeTab }) {
           {columns.map((col) => (
             <div
               key={col.title}
-              className="rounded-xl bg-white border border-slate-200 p-3.5 space-y-3"
+              className="nx-tab-stagger rounded-xl bg-white border border-slate-200 p-3.5 space-y-3"
             >
               <div className="flex items-center justify-between text-xs font-semibold text-slate-800 pb-2 border-b border-slate-100">
                 <span>{col.title}</span>
@@ -386,7 +556,7 @@ export function NexoraProductShowcasePanel({ activeTab }) {
                 {col.cards.map((card) => (
                   <div
                     key={card.title}
-                    className="rounded-lg border border-slate-200 bg-slate-50/60 p-3 space-y-2"
+                    className="rounded-lg border border-slate-200 bg-slate-50/60 p-3 space-y-2 transition-colors hover:border-indigo-300"
                   >
                     <p className="text-xs font-semibold text-slate-900">
                       {card.title}
@@ -411,9 +581,12 @@ export function NexoraProductShowcasePanel({ activeTab }) {
 
   if (activeTab === "workspace") {
     return (
-      <div className="p-5 sm:p-7 bg-slate-50/70 grid grid-cols-1 lg:grid-cols-12 gap-5 nexora-animate-in">
+      <div
+        ref={panelRef}
+        className="p-5 sm:p-7 bg-slate-50/70 grid grid-cols-1 lg:grid-cols-12 gap-5"
+      >
         {/* Shared Discussion Thread */}
-        <div className="lg:col-span-7 rounded-xl bg-white border border-slate-200 p-4 sm:p-5 space-y-4">
+        <div className="nx-tab-stagger lg:col-span-7 rounded-xl bg-white border border-slate-200 p-4 sm:p-5 space-y-4">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <div className="flex items-center gap-2">
               <LuMessageSquare className="w-4 h-4 text-indigo-600" />
@@ -461,7 +634,7 @@ export function NexoraProductShowcasePanel({ activeTab }) {
 
         {/* Active Members & Shared Files */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="rounded-xl bg-white border border-slate-200 p-4 space-y-3">
+          <div className="nx-tab-stagger rounded-xl bg-white border border-slate-200 p-4 space-y-3">
             <h5 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
               {t("nexoraDemo.dashboard.showcase.teamOnline", "Team Online (Sample)")}
             </h5>
@@ -483,7 +656,8 @@ export function NexoraProductShowcasePanel({ activeTab }) {
                       <p className="text-[10px] text-slate-500">{member.role}</p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-medium text-emerald-600">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-600">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                     {t("nexoraDemo.dashboard.showcase.activeLabel", "Active")}
                   </span>
                 </div>
@@ -491,7 +665,7 @@ export function NexoraProductShowcasePanel({ activeTab }) {
             </div>
           </div>
 
-          <div className="rounded-xl bg-white border border-slate-200 p-4 space-y-2 text-xs">
+          <div className="nx-tab-stagger rounded-xl bg-white border border-slate-200 p-4 space-y-2 text-xs">
             <h5 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2">
               {t("nexoraDemo.dashboard.showcase.pinnedTitle", "Pinned Deliverables")}
             </h5>
@@ -529,10 +703,13 @@ export function NexoraProductShowcasePanel({ activeTab }) {
   const tasksWord = t("nexoraDemo.dashboard.showcase.tasksWord", "tasks");
 
   return (
-    <div className="p-5 sm:p-7 bg-slate-50/70 space-y-5 nexora-animate-in">
+    <div ref={panelRef} className="p-5 sm:p-7 bg-slate-50/70 space-y-5">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {(Array.isArray(kpis) ? kpis : []).map((kpi) => (
-          <div key={kpi.label} className="rounded-xl bg-white border border-slate-200 p-4">
+          <div
+            key={kpi.label}
+            className="nx-tab-stagger rounded-xl bg-white border border-slate-200 hover:border-indigo-200 transition-colors p-4"
+          >
             <p className="text-xs text-slate-500">{kpi.label}</p>
             <p className="text-2xl font-bold text-slate-900 mt-1">{kpi.value}</p>
             <p className="text-[11px] font-medium text-indigo-600 mt-1">{kpi.delta}</p>
@@ -540,7 +717,7 @@ export function NexoraProductShowcasePanel({ activeTab }) {
         ))}
       </div>
 
-      <div className="rounded-xl bg-white border border-slate-200 p-5 space-y-4">
+      <div className="nx-tab-stagger rounded-xl bg-white border border-slate-200 p-5 space-y-4">
         <div className="flex items-center justify-between">
           <h4 className="text-sm font-bold text-slate-900">
             {t(
@@ -563,7 +740,7 @@ export function NexoraProductShowcasePanel({ activeTab }) {
               </div>
               <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-indigo-600 to-violet-500"
+                  className="nx-analytics-bar h-full rounded-full bg-gradient-to-r from-indigo-600 to-violet-500"
                   style={{ width: `${d.pct}%` }}
                 />
               </div>

@@ -25,6 +25,19 @@ import ModoraCart from "./demos/modora/pages/ModoraCart";
 import ModoraCheckout from "./demos/modora/pages/ModoraCheckout";
 
 import NexoraLanding from "./demos/nexora/pages/NexoraLanding";
+import BrewBloomLanding from "./demos/cafe/pages/BrewBloomLanding";
+import AgencyLayout from "./demos/agency/AgencyLayout";
+import AgencyLanding from "./demos/agency/pages/AgencyLanding";
+import AgencyProjectDetail from "./demos/agency/pages/AgencyProjectDetail";
+import CoachLayout from "./demos/coach/CoachLayout";
+import CoachHome from "./demos/coach/pages/CoachHome";
+import CoachAbout from "./demos/coach/pages/CoachAbout";
+import CoachPrograms from "./demos/coach/pages/CoachPrograms";
+import CoachProgramDetail from "./demos/coach/pages/CoachProgramDetail";
+import CoachResources from "./demos/coach/pages/CoachResources";
+import CoachResourceDetail from "./demos/coach/pages/CoachResourceDetail";
+import CoachBooking from "./demos/coach/pages/CoachBooking";
+import CoachContact from "./demos/coach/pages/CoachContact";
 
 const MyRoute = () => {
   return (
@@ -48,6 +61,30 @@ const MyRoute = () => {
 
       {/* Isolated SaaS Startup Template Demo (NEXORA) */}
       <Route path="/portfolio/saas-demo" element={<NexoraLanding />} />
+
+      {/* Isolated Specialty Café Template Demo (BREW & BLOOM) */}
+      <Route path="/portfolio/cafe-demo" element={<BrewBloomLanding />} />
+      <Route path="/portfolio/cafe-demo/*" element={<Navigate to="/portfolio/cafe-demo" replace />} />
+
+      {/* Isolated Creative Agency Portfolio Demo (FORME STUDIO) */}
+      <Route path="/portfolio/agency-demo" element={<AgencyLayout />}>
+        <Route index element={<AgencyLanding />} />
+        <Route path="work/:projectId" element={<AgencyProjectDetail />} />
+        <Route path="*" element={<Navigate to="/portfolio/agency-demo" replace />} />
+      </Route>
+
+      {/* Isolated Personal Brand & Coaching Demo (ELEVATE) */}
+      <Route path="/portfolio/coach-demo" element={<CoachLayout />}>
+        <Route index element={<CoachHome />} />
+        <Route path="about" element={<CoachAbout />} />
+        <Route path="coaching" element={<CoachPrograms />} />
+        <Route path="coaching/:programId" element={<CoachProgramDetail />} />
+        <Route path="resources" element={<CoachResources />} />
+        <Route path="resources/:slug" element={<CoachResourceDetail />} />
+        <Route path="book" element={<CoachBooking />} />
+        <Route path="contact" element={<CoachContact />} />
+        <Route path="*" element={<Navigate to="/portfolio/coach-demo" replace />} />
+      </Route>
 
       {/* Individual Services */}
       <Route path="/services/web-development" element={<WebDevelopment />} />
