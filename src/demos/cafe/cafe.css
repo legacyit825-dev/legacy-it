@@ -101,6 +101,27 @@
   transform-origin: left center;
 }
 
+/* Progressive viewport heights for the coffee bean scatter stage (vh fallback + svh) */
+.cafe-scatter-section {
+  height: 175vh;
+  height: 175svh;
+}
+
+.cafe-scatter-stage {
+  height: 100vh;
+  height: 100svh;
+}
+
+@media (min-width: 1024px) {
+  .cafe-scatter-section {
+    height: 100vh;
+  }
+
+  .cafe-scatter-stage {
+    height: 100vh;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cafe-btn-primary,
   .cafe-btn-caramel,

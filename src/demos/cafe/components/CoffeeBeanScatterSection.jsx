@@ -5,7 +5,7 @@ import bean2 from "../../../assets/cafe/beans/bean-2.png";
 import bean3 from "../../../assets/cafe/beans/bean-3.png";
 import bean4 from "../../../assets/cafe/beans/bean-4.png";
 import bean5 from "../../../assets/cafe/beans/bean-5.png";
-import { CAFE_QUERIES, gsap } from "../animations/cafeGsap";
+import { CAFE_QUERIES, gsap, ScrollTrigger } from "../animations/cafeGsap";
 
 const BEAN_IMAGES = [bean1, bean2, bean3, bean4, bean5];
 
@@ -184,153 +184,99 @@ export default function CoffeeBeanScatterSection() {
       return () => ctx.revert();
     });
 
-    // 2. Tablet: Pinned scatter (12 beans) with lighter paths
-    mm.add(
-      "(min-width: 768px) and (max-width: 1023px) and (prefers-reduced-motion: no-preference)",
-      () => {
-        const ctx = gsap.context(() => {
-          const masterTl = gsap.timeline({
-            scrollTrigger: {
-              trigger: section,
-              start: "top top",
-              end: "+=1050",
-              pin: true,
-              scrub: 0.9,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-            },
-          });
+    // 2. Shared Sticky Scatter for Portrait Phones (<= 767px) & Landscape Phones / Tablets (768px - 1023px)
+    const runStickyScatter = (isTabletViewport) => {
+      const ctx = gsap.context(() => {
+        const mobileTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: "top 68%",
+            end: "bottom 32%",
+            scrub: 0.45,
+            invalidateOnRefresh: true,
+          },
+        });
 
-          masterTl.to(
+        mobileTl
+          .to(stage, { backgroundColor: "#EDE3D3", duration: 0.45, ease: "none" }, 0.15)
+          .to(stage, { backgroundColor: "#F5F0E8", duration: 0.35, ease: "none" }, 0.65)
+          .to(
             [headingRef.current, captionRef.current],
             { y: -20, opacity: 0, duration: 0.22, ease: "power2.in" },
             0.78
           );
 
-          BEAN_CLUSTER.forEach((b, idx) => {
-            const el = beanRefs.current[idx];
-            if (!el || !b.tablet) return;
+        BEAN_CLUSTER.forEach((b, idx) => {
+          const el = beanRefs.current[idx];
+          const activeForViewport = isTabletViewport ? b.tablet : b.mobile;
+          if (!el || !activeForViewport) return;
 
-            gsap.set(el, {
-              x: b.initX * 0.8,
-              y: b.initY * 0.8,
-              rotation: b.initRot,
-              scale: b.initScale * 0.88,
-              opacity: 1,
-            });
+          const startX = isTabletViewport ? b.initX * 0.8 : b.mInitX;
+          const startY = isTabletViewport ? b.initY * 0.8 : b.mInitY;
+          const baseScale = isTabletViewport ? b.initScale * 0.85 : 0.68;
 
-            masterTl
-              .to(
-                el,
-                {
-                  x: () => toPxX(b.spreadX * 0.85),
-                  y: () => toPxY(b.spreadY * 0.85),
-                  rotation: b.initRot + b.rotDelta * 0.65,
-                  scale: b.endScale * 0.92,
-                  duration: 0.65,
-                  ease: "power2.out",
-                },
-                0
-              )
-              .to(
-                el,
-                {
-                  x: () => toPxX(b.exitX * 0.9),
-                  y: () => toPxY(b.exitY * 0.9),
-                  opacity: 0,
-                  duration: 0.3,
-                  ease: "power1.in",
-                },
-                0.65
-              );
-          });
-        }, section);
-
-        return () => ctx.revert();
-      }
-    );
-
-    // 3. Mobile: Native CSS-sticky inner viewport with 10 beans (no JS pinning lockup, smooth burst)
-    mm.add(
-      "(max-width: 767px) and (prefers-reduced-motion: no-preference)",
-      () => {
-        const ctx = gsap.context(() => {
-          const mobileTl = gsap.timeline({
-            scrollTrigger: {
-              trigger: section,
-              start: "top top",
-              end: "bottom bottom",
-              scrub: 0.55,
-              invalidateOnRefresh: true,
-            },
+          gsap.set(el, {
+            x: startX,
+            y: startY,
+            rotation: b.initRot,
+            scale: baseScale,
+            opacity: b.layer === "back" ? 0.85 : 1,
           });
 
           mobileTl
-            .to(stage, { backgroundColor: "#EDE3D3", duration: 0.45, ease: "none" }, 0.15)
-            .to(stage, { backgroundColor: "#F5F0E8", duration: 0.35, ease: "none" }, 0.65)
             .to(
-              [headingRef.current, captionRef.current],
-              { y: -20, opacity: 0, duration: 0.22, ease: "power2.in" },
-              0.78
+              el,
+              {
+                x: () => toPxX(b.midX * (isTabletViewport ? 0.95 : 1.1)),
+                y: () => toPxY(b.midY * (isTabletViewport ? 0.9 : 0.95)),
+                rotation: b.initRot + b.rotDelta * 0.25,
+                scale: isTabletViewport ? b.initScale * 0.95 : 0.76,
+                duration: 0.25,
+                ease: "power2.out",
+              },
+              0
+            )
+            .to(
+              el,
+              {
+                x: () => toPxX(b.spreadX * (isTabletViewport ? 0.85 : 0.9)),
+                y: () => toPxY(b.spreadY * (isTabletViewport ? 0.8 : 0.85)),
+                rotation: b.initRot + b.rotDelta * 0.7,
+                scale: b.endScale * (isTabletViewport ? 0.9 : 0.75),
+                duration: 0.42,
+                ease: b.ease,
+              },
+              0.25
+            )
+            .to(
+              el,
+              {
+                x: () => toPxX(b.exitX * (isTabletViewport ? 0.9 : 0.95)),
+                y: () => toPxY(b.exitY * (isTabletViewport ? 0.85 : 0.9)),
+                rotation: b.initRot + b.rotDelta,
+                opacity: 0,
+                duration: 0.3,
+                ease: "power1.in",
+              },
+              0.67
             );
+        });
+      }, section);
 
-          BEAN_CLUSTER.forEach((b, idx) => {
-            const el = beanRefs.current[idx];
-            if (!el || !b.mobile) return;
+      return () => ctx.revert();
+    };
 
-            gsap.set(el, {
-              x: b.mInitX,
-              y: b.mInitY,
-              rotation: b.initRot,
-              scale: 0.68,
-              opacity: b.layer === "back" ? 0.85 : 1,
-            });
-
-            mobileTl
-              .to(
-                el,
-                {
-                  x: () => toPxX(b.midX * 1.1),
-                  y: () => toPxY(b.midY * 0.95),
-                  rotation: b.initRot + b.rotDelta * 0.25,
-                  scale: 0.76,
-                  duration: 0.25,
-                  ease: "power2.out",
-                },
-                0
-              )
-              .to(
-                el,
-                {
-                  x: () => toPxX(b.spreadX * 0.9),
-                  y: () => toPxY(b.spreadY * 0.85),
-                  rotation: b.initRot + b.rotDelta * 0.7,
-                  scale: b.endScale * 0.75,
-                  duration: 0.42,
-                  ease: b.ease,
-                },
-                0.25
-              )
-              .to(
-                el,
-                {
-                  x: () => toPxX(b.exitX * 0.95),
-                  y: () => toPxY(b.exitY * 0.9),
-                  rotation: b.initRot + b.rotDelta,
-                  opacity: 0,
-                  duration: 0.3,
-                  ease: "power1.in",
-                },
-                0.67
-              );
-          });
-        }, section);
-
-        return () => ctx.revert();
-      }
+    mm.add(
+      "(max-width: 767px) and (prefers-reduced-motion: no-preference)",
+      () => runStickyScatter(false)
     );
 
-    // 4. Reduced Motion: Static balanced framing around the editorial heading
+    mm.add(
+      "(min-width: 768px) and (max-width: 1023px) and (prefers-reduced-motion: no-preference)",
+      () => runStickyScatter(true)
+    );
+
+    // 3. Reduced Motion: Static balanced framing around the editorial heading
     mm.add(CAFE_QUERIES.reduced, () => {
       const ctx = gsap.context(() => {
         BEAN_CLUSTER.forEach((b, idx) => {
@@ -349,19 +295,29 @@ export default function CoffeeBeanScatterSection() {
       return () => ctx.revert();
     });
 
-    return () => mm.revert();
+    const rafId = window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+    const onLoadRefresh = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onLoadRefresh);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("load", onLoadRefresh);
+      mm.revert();
+    };
   }, []);
 
   return (
     <section
       ref={sectionRef}
       aria-label={t("cafeDemo.beanScatter.ariaLabel", "Coffee roast craft showcase")}
-      className="relative w-full h-[170svh] md:h-screen bg-[#F5F0E8] text-[#382820] border-b border-[#E4DACB]"
+      className="cafe-scatter-section relative w-full bg-[#F5F0E8] text-[#382820] border-b border-[#E4DACB]"
     >
-      {/* Inner Stage: Sticky on mobile (for natural thumb scroll without overflow lock), Full Viewport on md+ */}
+      {/* Inner Stage: Sticky on mobile/tablet (for natural thumb scroll without overflow lock), Full Viewport on lg+ */}
       <div
         ref={stageRef}
-        className="sticky top-0 w-full h-[100svh] md:h-screen bg-[#F5F0E8] overflow-hidden flex items-center justify-center"
+        className="cafe-scatter-stage sticky top-0 w-full bg-[#F5F0E8] overflow-hidden flex items-center justify-center"
       >
         {/* Subtle Ambient Warm Vignette */}
         <div
